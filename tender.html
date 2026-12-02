@@ -56,7 +56,7 @@
         <div class="panel chart"><h3 class="pt" data-i="scT"></h3><svg id="sc" viewBox="0 0 640 300" role="img" aria-label="S-curve"></svg>
           <div class="legend"><span><i style="background:var(--accent)"></i><span data-i="lgCum"></span></span><span><i style="background:var(--accent-soft);height:10px"></i><span data-i="lgMon"></span></span><span><i style="background:var(--crit)"></i><span data-i="lgCd"></span></span></div></div>
       </div>
-      <div class="nextlinks"><a class="btn btn-primary" href="article-boq.html" data-i="goArt"></a><a class="btn btn-line" href="index.html#contact" data-i="goContact"></a></div>
+      <div class="nextlinks"><a class="btn btn-primary" href="article-boq.html" data-i="goArt"></a><a class="btn btn-line" href="article-tender.html" data-i="goArt2"></a><a class="btn btn-line" href="index.html#contact" data-i="goContact"></a></div>
     </div>
   </section>
 </main>
@@ -77,7 +77,7 @@ en:{back:'← Tools I have developed', tT:'Tender schedule lab', tP:'Turn a simp
  ganttT:'Schedule (critical path in red)', ganttHint:'Grey line = float. Red line = contract finish.', scT:'S-curve and monthly cash flow', lgCum:'Cumulative %', lgMon:'Monthly value', lgCd:'Contract finish',
  vOk:'Fits the contract with {f} days of float. This is a tender schedule you can submit.', vTight:'Fits, but only {f} days of float. Add a crew on a critical item to protect the finish date.', vBad:'Finishes {f} days after the contract date. Add crews on the red (critical) items or ask for a longer duration.',
  lgT:'How the activities are linked', lgCols:['Activity','Predecessor','Link'], lgNote:'SS lag = % of the predecessor\'s duration. Every SS link also keeps the successor from finishing before its predecessor.',
- goArt:'Read: From BOQ to tender schedule →', goContact:'Need a tender schedule? Contact me', M:'M', items:{mob:'Mobilization & site setup',exc:'Excavation',fnd:'Foundations (RC)',str:'Superstructure (RC)',mas:'Masonry',mep:'MEP rough-in',pla:'Plaster',fin:'Finishes (tiles & paint)',ext:'External works & landscape',hnd:'Testing & handover'}},
+ goArt:'Read: From BOQ to tender schedule →', goArt2:'What to submit with a tender schedule →', goContact:'Need a tender schedule? Contact me', M:'M', items:{mob:'Mobilization & site setup',exc:'Excavation',fnd:'Foundations (RC)',str:'Superstructure (RC)',mas:'Masonry',mep:'MEP rough-in',pla:'Plaster',fin:'Finishes (tiles & paint)',ext:'External works & landscape',hnd:'Testing & handover'}},
 ar:{back:'→ أدوات طورتها', tT:'أداة برنامج المناقصة', tP:'حوّل جدول كميات بسيط لبرنامج زمني. غيّر الكميات أو عدد الأطقم وشوف المدة والمسار الحرج ومنحنى S والتدفق النقدي الشهري بيتغيروا، بنفس الطريقة اللي ببني بيها برنامج المناقصة على Primavera P6.',
  boqT:'جدول الكميات', presets:[['res','عمارة سكنية أرضي + 4'],['villa','فيلا'],['wh','مخزن']],
  cols:['البند','الكمية','الوحدة','سعر الوحدة (جنيه)','إنتاجية الطاقم / يوم','الأطقم','المدة','القيمة'],
@@ -86,7 +86,7 @@ ar:{back:'→ أدوات طورتها', tT:'أداة برنامج المناقص
  ganttT:'البرنامج الزمني (المسار الحرج بالأحمر)', ganttHint:'الخط الرمادي = الفائض الزمني. الخط الأحمر = نهاية العقد.', scT:'منحنى S والتدفق النقدي الشهري', lgCum:'النسبة التراكمية', lgMon:'قيمة الشهر', lgCd:'نهاية العقد',
  vOk:'البرنامج جوه مدة العقد بفائض {f} يوم. ده برنامج مناقصة تقدر تقدّمه.', vTight:'جوه المدة، بس الفائض {f} يوم بس. زوّد طاقم على بند حرج علشان تحمي تاريخ الإنهاء.', vBad:'الإنهاء بعد مدة العقد بـ {f} يوم. زوّد الأطقم على البنود الحمرا (الحرجة) أو اطلب مدة أطول.',
  lgT:'الأنشطة مربوطة ببعض إزاي', lgCols:['النشاط','النشاط السابق','العلاقة'], lgNote:'الـ Lag في علاقات SS نسبة من مدة النشاط السابق. وكل علاقة SS بتمنع النشاط اللاحق إنه يخلص قبل السابق.',
- goArt:'← اقرأ: من جدول الكميات لبرنامج المناقصة', goContact:'محتاج برنامج مناقصة؟ تواصل معي', M:' م', items:{mob:'التجهيز والتعبئة',exc:'الحفر',fnd:'الأساسات الخرسانية',str:'الهيكل الخرساني',mas:'المباني',mep:'تأسيس الكهرباء والميكانيكا',pla:'المحارة',fin:'التشطيبات (بلاط ودهانات)',ext:'الأعمال الخارجية واللاندسكيب',hnd:'الاختبارات والتسليم'}}};
+ goArt:'← اقرأ: من جدول الكميات لبرنامج المناقصة', goArt2:'← تقدّم إيه مع برنامج المناقصة', goContact:'محتاج برنامج مناقصة؟ تواصل معي', M:' م', items:{mob:'التجهيز والتعبئة',exc:'الحفر',fnd:'الأساسات الخرسانية',str:'الهيكل الخرساني',mas:'المباني',mep:'تأسيس الكهرباء والميكانيكا',pla:'المحارة',fin:'التشطيبات (بلاط ودهانات)',ext:'الأعمال الخارجية واللاندسكيب',hnd:'الاختبارات والتسليم'}}};
 // id, unit, rate, output/crew/day (0 = fixed duration in days), predecessors [id, type, overlap% of pred]
 var LOGIC={mob:[],exc:[['mob','FS']],fnd:[['exc','SS',.4]],str:[['fnd','FS']],mas:[['str','SS',.35]],mep:[['str','SS',.45]],pla:[['mas','SS',.4],['mep','SS',.3]],fin:[['pla','SS',.5],['mep','FS']],ext:[['str','FS']],hnd:[['fin','FS'],['ext','FS']]};
 var UNITS={en:{LS:'LS',m3:'m³',m2:'m²',pt:'pt'},ar:{LS:'مقطوعية',m3:'م³',m2:'م²',pt:'نقطة'}};

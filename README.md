@@ -13,7 +13,7 @@ A static, bilingual (English / Arabic RTL) site with light/dark mode. No build s
 | `tender.html` | Tender schedule lab: BOQ to schedule, critical path, S-curve and monthly cash flow |
 | `logic.html` | Activity relationships library: pick an activity, see its predecessors, successors, relationship types and lags (fast / medium / relaxed), and its workflow. Build a fragnet, run a DCMA-style logic check, and download CSV or a P6 XER. Data is in the `A` (activities, with typical durations) and `R` (relationships) arrays |
 | `app.html` | Injaz (إنجاز): the progress tracking app, with screenshots from its demo data |
-| `articles.html`, `article-*.html` | Articles (EN/AR): Time Impact Analysis, SPI/CPI, BOQ to tender schedule, activity relationships |
+| `articles.html`, `article-*.html` | Articles (EN/AR): Time Impact Analysis, SPI/CPI, BOQ to tender schedule, preparing a tender schedule (with live figures), activity relationships |
 
 Shared styles and behaviour live in `assets/site.css` and `assets/site.js`.
 
