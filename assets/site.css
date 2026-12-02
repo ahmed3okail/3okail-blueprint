@@ -845,3 +845,17 @@ details.lg-tbl[open] > summary::before{content:'−'}
 @media print{header.top,footer,.iv-sticky,.nextlinks,.iv-levels,#ivTools{display:none!important}body{background:#fff}.reveal{opacity:1;transform:none}}
 :root[lang="ar"] .iv-lv small,:root[lang="ar"] .iv-q summary{font-family:var(--font);letter-spacing:0}
 @media (max-width:760px){.iv-levels{gap:8px}.iv-lv{padding:12px 16px}.iv-lv p{display:none}.iv-lv h3{margin:2px 0 8px;font-size:1.05rem}.iv-sticky{gap:8px 10px}.iv-sticky .iv-bar{flex-basis:100%;order:3}.iv-tb{grid-template-columns:minmax(100px,140px) minmax(0,1fr) 42px}}
+.iv-modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.iv-modes .pill{font-size:.92rem;padding:8px 16px}
+.iv-cand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;padding:18px 20px;margin-top:14px}
+.iv-cand[hidden]{display:none}
+.iv-cand label{display:flex;flex-direction:column;gap:5px;font-size:.85rem;font-weight:600}
+.iv-cand input{height:40px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-weight:400}
+.iv-cand input:focus,.iv-note:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.iv-cand .hint{grid-column:1/-1;margin:0}
+@media (max-width:760px){.iv-cand{grid-template-columns:minmax(0,1fr)}}
+.iv-note{display:block;width:100%;margin-top:10px;border:1px dashed var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px 12px;font:inherit;font-size:.9rem;resize:vertical;min-height:38px}
+.iv-comm{min-height:84px;border-style:solid}
+.iv-gnote{color:var(--muted);font-size:.85rem;margin-top:2px}
+.iv-meta{margin:-8px 0 12px;font-size:.84rem}
+@media print{.iv-modes,.iv-cand{display:none!important}.iv-note{border:0;padding:0;resize:none}.iv-printing-int .iv-q details{display:none}}
