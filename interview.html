@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview self-assessment · Ahmed AbuOkail</title>
+<meta name="description" content="Planning engineer interview questions for Engineer, Senior and Section Head levels, in English and Arabic. Rate yourself on each question and get a score with the topics to improve. By Ahmed AbuOkail.">
+<meta property="og:title" content="Planning interview self-assessment · Ahmed AbuOkail">
+<meta property="og:description" content="Planning engineer interview questions for Engineer, Senior and Section Head levels. Rate yourself and see where to improve.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="apple-touch-icon" href="assets/logo-mark.png">
+<meta property="og:image" content="https://ahmed3okail.github.io/3okail-blueprint/assets/logo-full.png">
+<meta property="og:url" content="https://ahmed3okail.github.io/3okail-blueprint/interview.html">
+<link rel="canonical" href="https://ahmed3okail.github.io/3okail-blueprint/interview.html">
+<meta name="theme-color" content="#021023">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=23">
+</head>
+<body data-page="interview">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img class="logo-img" src="assets/logo-mark.png" alt="3okail Blueprint logo" width="34" height="34"><span class="bt">3okail <span class="bt-b">Blueprint</span></span></a>
+    <nav class="links" id="nav"></nav>
+    <div class="controls">
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="icon-btn" id="langBtn" type="button"></button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="subhero"><div class="wrap">
+    <a class="crumb" href="index.html" data-i="home"></a>
+    <h1 data-i="pT"></h1><p data-i="pP"></p>
+  </div></div>
+
+  <section id="iv">
+    <div class="wrap">
+      <div class="sheet reveal"><div><div class="no">01 / LEVEL</div><h2 data-i="lvT"></h2></div><p data-i="lvP"></p></div>
+      <div class="iv-levels" id="levels"></div>
+
+      <div class="iv-sticky" id="ivTools">
+        <b id="prog"></b>
+        <div class="iv-bar"><i id="progBar" style="width:0"></i></div>
+        <button class="pill" type="button" id="toRes" data-i="toRes"></button>
+        <button class="pill" type="button" id="reset" data-i="reset"></button>
+      </div>
+      <div class="iv-scale" id="scale"></div>
+
+      <div id="qs"></div>
+
+      <div class="panel iv-res" id="res"></div>
+
+      <div class="nextlinks"><a class="btn btn-primary" href="logic.html" data-i="goLogic"></a><a class="btn btn-line" href="evm.html" data-i="goEvm"></a><a class="btn btn-line" href="delay.html" data-i="goDelay"></a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> 3okail Blueprint · <span data-i="fullName"></span></span><span class="mono"><span id="visits" hidden></span><span class="no-l">END OF DRAWING SET</span></span></div></footer>
+
+<script src="assets/site.js?v=23"></script>
+<script>
+(function(){
+"use strict";
+var S=window.Site, $=S.$, esc=S.esc, t=S.t;
+
+/* ---------- page text ---------- */
+var T={
+en:{pT:'Planning interview self-assessment',
+ pP:'Interview questions for planning engineers at three levels. Pick your level, rate yourself honestly on each question, then open the model answer to check. At the end you get a score per topic and a list of what to study before the interview.',
+ lvT:'Pick your level', lvP:'Each level assumes you already know the one before it. Your ratings stay in this browser only.',
+ lv:{eng:['ENGINEER','Planning engineer','0 to 4 years. Fundamentals, Primavera P6, updating and basic earned value.'],
+     sen:['SENIOR','Senior planning engineer','4 to 8 years. Schedule quality, recovery, earned value analysis and delay basics.'],
+     head:['SECTION HEAD','Planning section head','8+ years. Standards, schedule reviews, delay analysis, claims and leading a team.']},
+ qN:'questions', done:'rated',
+ scale:[['1','Never heard of it'],['2','Heard of it, can\'t explain'],['3','Can explain the basics'],['4','Use it confidently'],['5','Can teach it']],
+ rateL:'Rate yourself', ans:'Model answer', toRes:'See my result ↓', reset:'Reset', resetQ:'Clear all your ratings for this level?',
+ topics:{basics:'Planning fundamentals',p6:'Primavera P6',update:'Progress & updating',evm:'Cost & earned value',delay:'Delays & claims',lead:'Reporting & leadership'},
+ resT:'Your result', resNone:'Rate at least one question to see your result.',
+ kOverall:'Overall', kRated:'Rated', kStrong:'Strong (4–5)', kWeak:'To improve (1–2)',
+ v4:'Ready for this level. Practise saying your answers out loud with a real project example for each.',
+ v3:'Nearly ready. Close the gaps below and you can go to the interview with confidence.',
+ v2:'Building up. Study the weak topics first, then rate yourself again in a week.',
+ v1:'Start with the basics. Work through the model answers of this level, or try the level below first.',
+ partial:'You rated {a} of {n} questions. The score covers the rated ones only.',
+ byTopic:'Score by topic', gapsT:'Questions to study first', gapsNone:'No questions rated 1 or 2. Nice work.',
+ studyT:'Tools and articles on this site that help', print:'Print / save as PDF',
+ goLogic:'Relationships library →', goEvm:'Earned value lab', goDelay:'Delay analysis lab'},
+ar:{pT:'تقييم ذاتي لمقابلة مهندس التخطيط',
+ pP:'أسئلة مقابلات مهندسي التخطيط على 3 مستويات. اختار مستواك، وقيّم نفسك بصراحة في كل سؤال، وبعدين افتح الإجابة النموذجية وراجع. في الآخر هتاخد نتيجة لكل محور وقائمة باللي محتاج تذاكره قبل المقابلة.',
+ lvT:'اختار مستواك', lvP:'كل مستوى بيفترض إنك عارف اللي قبله. تقييماتك بتتحفظ على المتصفح ده بس.',
+ lv:{eng:['ENGINEER','مهندس تخطيط','من 0 لـ 4 سنين. الأساسيات و Primavera P6 والتحديث وأساسيات القيمة المكتسبة.'],
+     sen:['SENIOR','مهندس تخطيط أول (Senior)','من 4 لـ 8 سنين. جودة البرنامج وخطط التعويض وتحليل القيمة المكتسبة وأساسيات التأخير.'],
+     head:['SECTION HEAD','رئيس قسم التخطيط','أكتر من 8 سنين. المعايير ومراجعة البرامج وتحليل التأخير والمطالبات وقيادة الفريق.']},
+ qN:'سؤال', done:'تم تقييمه',
+ scale:[['1','أول مرة أسمع عنه'],['2','سمعت عنه ومش عارف أشرحه'],['3','أقدر أشرح الأساسيات'],['4','بستخدمه بثقة'],['5','أقدر أعلّمه لغيري']],
+ rateL:'قيّم نفسك', ans:'الإجابة النموذجية', toRes:'شوف نتيجتي ↓', reset:'ابدأ من جديد', resetQ:'تمسح كل تقييماتك في المستوى ده؟',
+ topics:{basics:'أساسيات التخطيط',p6:'Primavera P6',update:'التقدم والتحديث',evm:'التكلفة والقيمة المكتسبة',delay:'التأخير والمطالبات',lead:'التقارير والقيادة'},
+ resT:'نتيجتك', resNone:'قيّم سؤال واحد على الأقل علشان تظهر نتيجتك.',
+ kOverall:'الإجمالي', kRated:'تم تقييمه', kStrong:'قوي (4–5)', kWeak:'محتاج تطوير (1–2)',
+ v4:'جاهز للمستوى ده. اتمرّن تقول إجاباتك بصوت عالي ومعاها مثال من مشروع حقيقي.',
+ v3:'قربت. اقفل الفجوات اللي تحت وادخل المقابلة وانت واثق.',
+ v2:'في مرحلة البناء. ذاكر المحاور الضعيفة الأول، وقيّم نفسك تاني بعد أسبوع.',
+ v1:'ابدأ بالأساسيات. راجع الإجابات النموذجية للمستوى ده، أو جرّب المستوى اللي قبله الأول.',
+ partial:'قيّمت {a} من {n} سؤال. النتيجة محسوبة على الأسئلة اللي قيّمتها بس.',
+ byTopic:'النتيجة لكل محور', gapsT:'أسئلة تذاكرها الأول', gapsNone:'مفيش أسئلة قيّمتها 1 أو 2. شغل حلو.',
+ studyT:'أدوات ومقالات على الموقع تساعدك', print:'اطبع / احفظ PDF',
+ goLogic:'← مكتبة العلاقات', goEvm:'أداة القيمة المكتسبة', goDelay:'أداة تحليل التأخير'}};
+
+/* study links per topic */
+var STUDY={
+ basics:[['logic.html',{en:'Activity relationships library',ar:'مكتبة العلاقات بين الأنشطة'}],['article-logic.html',{en:'Article: activity relationships',ar:'مقال: العلاقات بين الأنشطة'}]],
+ p6:[['logic.html',{en:'Fragnet builder and P6 XER',ar:'بناء Fragnet وملف P6 XER'}],['article-tender.html',{en:'Article: preparing a tender schedule',ar:'مقال: إعداد برنامج المناقصة'}]],
+ update:[['app.html',{en:'Injaz progress tracking app',ar:'تطبيق إنجاز لمتابعة التقدم'}],['evm.html',{en:'Earned value lab',ar:'أداة القيمة المكتسبة'}]],
+ evm:[['evm.html',{en:'Earned value lab',ar:'أداة القيمة المكتسبة'}],['article-evm.html',{en:'Article: SPI and CPI',ar:'مقال: SPI و CPI'}],['tender.html',{en:'Tender lab: S-curve and cash flow',ar:'أداة المناقصة: منحنى S والتدفق النقدي'}]],
+ delay:[['delay.html',{en:'Delay analysis lab',ar:'أداة تحليل التأخير'}],['article-tia.html',{en:'Article: time impact analysis',ar:'مقال: تحليل الأثر الزمني'}]],
+ lead:[['article-boq.html',{en:'Article: BOQ to tender schedule',ar:'مقال: من جدول الكميات للبرنامج'}],['tender.html',{en:'Tender schedule lab',ar:'أداة برنامج المناقصة'}]]
+};
+
+/* ---------- question bank: [topic, question EN, question AR, answer EN, answer AR] ---------- */
+var Q={
+eng:[
+["basics","What documents do you need before you start building a baseline schedule?","ما المستندات اللي محتاجها قبل ما تبدأ تعمل برنامج زمني أساسي (Baseline)؟",
+ "The contract and its schedule requirements (format, level of detail, update cycle), contractual and sectional milestones, the scope of work, drawings, specifications and the BOQ, the NOA / NTP dates, method statements and productivity rates from the construction team, the procurement plan and long lead items, and the working calendar (shifts, weekends, holidays).",
+ "العقد ومتطلبات البرنامج الزمني فيه (الشكل ومستوى التفاصيل ودورة التحديث)، والـ Milestones التعاقدية والمرحلية، ونطاق العمل، والرسومات والمواصفات وجدول الكميات، وتاريخ خطاب الإسناد NOA وأمر البدء NTP، وطرق التنفيذ ومعدلات الإنتاجية من إدارة المشروع، وخطة المشتريات والمواد طويلة التوريد، وتقويم العمل (الورديات والإجازات والعطلات)."],
+["basics","What is a WBS, and what are its common levels?","إيه هو الـ WBS وإيه مستوياته الشائعة؟",
+ "The Work Breakdown Structure splits the whole scope into smaller, manageable packages, so every piece of work has one place in the schedule. A common layout: Level 1 Project, Level 2 Phase or area, Level 3 Work type or discipline, Level 4 Element. It usually covers mobilisation, engineering and submittals, procurement, construction, testing and handover.",
+ "هيكل تجزئة العمل بيقسم نطاق المشروع كله لحزم أصغر يسهل إدارتها، بحيث كل جزء من الشغل يبقى ليه مكان واحد في البرنامج. الشكل الشائع: المستوى 1 المشروع، المستوى 2 المرحلة أو المنطقة، المستوى 3 نوع العمل أو التخصص، المستوى 4 العنصر. وبيغطي عادة التجهيز، والأعمال الهندسية والتقديمات، والمشتريات، والتنفيذ، والاختبارات والتسليم."],
+["basics","What is the Critical Path Method, and what makes an activity critical?","إيه هي طريقة المسار الحرج CPM، وإمتى النشاط يبقى حرج؟",
+ "CPM calculates early dates (forward pass) and late dates (backward pass) from the logic. The critical path is the longest path through the network, so it sets the finish date. An activity on it has zero total float (or the lowest float if the finish is constrained), and any delay to it delays the project. There can be more than one critical path.",
+ "طريقة CPM بتحسب التواريخ المبكرة (Forward Pass) والمتأخرة (Backward Pass) من العلاقات. المسار الحرج هو أطول مسار في الشبكة، وهو اللي بيحدد تاريخ النهاية. النشاط اللي عليه Total Float بتاعه صفر (أو أقل قيمة لو تاريخ النهاية مقيّد)، وأي تأخير فيه بيأخر المشروع. وممكن يكون فيه أكتر من مسار حرج."],
+["basics","Name the four relationship types. Which is the most common, and why is SF rarely used?","اذكر أنواع العلاقات الأربعة. أنهي الأكثر استخدامًا، وليه SF نادر؟",
+ "Finish-to-Start (FS), Start-to-Start (SS), Finish-to-Finish (FF) and Start-to-Finish (SF). FS is the most common and the clearest: the next activity starts after the previous one finishes. SS and FF are used together for overlapping work. SF is counter-intuitive and hides logic, so quality checks such as DCMA expect it to be close to zero.",
+ "Finish-to-Start و Start-to-Start و Finish-to-Finish و Start-to-Finish. الأكثر استخدامًا والأوضح هو FS: النشاط التالي يبدأ بعد ما اللي قبله يخلص. SS و FF بيتستخدموا مع بعض في الأعمال المتداخلة. أما SF فهي عكس المنطق وبتخبي العلاقات، علشان كده فحوصات الجودة زي DCMA بتتوقع إنها تكون تقريبًا صفر."],
+["basics","What is the difference between total float and free float?","إيه الفرق بين الـ Total Float والـ Free Float؟",
+ "Total float is how long an activity can slip without delaying the project finish (late dates minus early dates). Free float is how long it can slip without delaying the early start of any successor. Free float is always less than or equal to total float.",
+ "الـ Total Float هو المدة اللي النشاط يقدر يتأخرها من غير ما يأخر نهاية المشروع (التواريخ المتأخرة ناقص المبكرة). الـ Free Float هو المدة اللي يقدر يتأخرها من غير ما يأخر البداية المبكرة لأي نشاط بعده. والـ Free Float دايمًا أقل من أو يساوي الـ Total Float."],
+["basics","What is a lag and what is a lead? Why are leads (negative lags) discouraged?","إيه هو الـ Lag والـ Lead؟ وليه الـ Lead (الـ Lag السالب) مش مستحب؟",
+ "A lag is a waiting time on a relationship, e.g. FS +7 days for concrete curing. A lead is a negative lag: the successor starts before the predecessor finishes. Leads make the logic hard to read and can let a successor start before work that does not exist yet, so a good schedule uses SS or splits the activity instead, and DCMA expects zero leads.",
+ "الـ Lag مدة انتظار على العلاقة، مثلًا FS +7 أيام لمعالجة الخرسانة. الـ Lead هو Lag سالب: النشاط التالي يبدأ قبل ما اللي قبله يخلص. الـ Lead بيخلي المنطق صعب يتفهم وممكن يخلي نشاط يبدأ قبل شغل لسه مش موجود، علشان كده البرنامج الجيد بيستخدم SS أو يقسم النشاط بدلها، و DCMA بيتوقع صفر Leads."],
+["basics","How do you calculate an activity's duration?","إزاي بتحسب مدة النشاط؟",
+ "Duration = quantity ÷ (crew productivity × number of crews), based on the driving resource. Then adjust for site conditions: access, logistics, weather, working hours and the method statement. Productivity comes from company records, the site team or references, not guesses.",
+ "المدة = الكمية ÷ (إنتاجية الطاقم × عدد الأطقم)، على أساس المورد الحاكم. وبعدين تعدّل حسب ظروف الموقع: الوصول والحركة والطقس وساعات العمل وطريقة التنفيذ. والإنتاجية بتيجي من سجلات الشركة أو فريق الموقع أو المراجع، مش تخمين."],
+["basics","What are milestone, Level of Effort and WBS summary activities used for?","بنستخدم أنشطة Milestone و Level of Effort و WBS Summary في إيه؟",
+ "Milestones have zero duration and mark a key start or finish, such as contract milestones or handovers. A Level of Effort (hammock) activity spans other work and takes its dates from it, for supervision, site overheads or prelims. A WBS summary activity rolls up the dates of all activities under one WBS node for reporting.",
+ "الـ Milestone مدته صفر وبيعلّم بداية أو نهاية مهمة زي Milestones العقد أو التسليمات. نشاط الـ Level of Effort (Hammock) بيمتد على أنشطة تانية وبياخد تواريخه منها، زي الإشراف والمصاريف العامة للموقع. ونشاط الـ WBS Summary بيجمّع تواريخ كل الأنشطة تحت عنصر WBS واحد للتقارير."],
+["basics","What is an open-ended activity and why is it a problem?","إيه هو النشاط المفتوح (Open End) وليه بيعتبر مشكلة؟",
+ "An activity with no predecessor or no successor. Only the project start and finish should be like that. Any other open end means a delay to it will not push anything, so float and the critical path are wrong. Find them in the P6 schedule log and close them with proper logic.",
+ "نشاط مالوش نشاط قبله أو مالوش نشاط بعده. المفروض بس بداية ونهاية المشروع يبقوا كده. أي نشاط تاني مفتوح معناه إن تأخيره مش هيأثر على حاجة، فالـ Float والمسار الحرج بيبقوا غلط. بتلاقيهم في الـ Schedule Log في P6 وتقفلهم بعلاقات صحيحة."],
+["basics","What are long lead items? Give examples.","إيه هي المواد طويلة التوريد Long Lead Items؟ إدّي أمثلة.",
+ "Materials or equipment that take a long time to design, approve, manufacture and deliver, often imported. Late delivery hits the critical path. Examples: chillers, pumps, generators, transformers, lifts, switchgear, structural steel. Schedule them as submittal, approval, PO, manufacturing and delivery activities.",
+ "مواد أو معدات بتاخد وقت طويل في التصميم والاعتماد والتصنيع والتوريد، وغالبًا مستوردة. تأخيرها بيضرب المسار الحرج. أمثلة: التشيلرات والطلمبات والمولدات والمحولات والمصاعد واللوحات الكهربائية والحديد الإنشائي. بتتجدول كأنشطة تقديم واعتماد وأمر شراء وتصنيع وتوريد."],
+["p6","What are the three percent complete types in P6, and when do you use each?","إيه أنواع نسب الإنجاز التلاتة في P6، وإمتى تستخدم كل واحدة؟",
+ "Duration % is calculated from original and remaining duration; good for time-based work. Physical % is entered by the planner, often from weighted steps; best for construction where measured progress differs from elapsed time. Units % is calculated from actual and remaining resource units; good for resource-driven work such as man-hours.",
+ "Duration % بتتحسب من المدة الأصلية والمتبقية، ومناسبة للشغل المعتمد على الوقت. Physical % بيدخلها المخطط بنفسه، وغالبًا من Steps بأوزان، وهي الأنسب للتنفيذ لما التقدم المقاس يختلف عن الوقت اللي فات. Units % بتتحسب من وحدات الموارد الفعلية والمتبقية، ومناسبة للشغل المعتمد على الموارد زي ساعات العمل."],
+["p6","What are the duration types in P6?","إيه أنواع الـ Duration Type في P6؟",
+ "Fixed Duration & Units/Time, Fixed Duration & Units, Fixed Units, and Fixed Units/Time. They decide which value P6 recalculates when you change duration, units or units per time. For most construction activities without resources, Fixed Duration & Units is the safe default.",
+ "Fixed Duration & Units/Time و Fixed Duration & Units و Fixed Units و Fixed Units/Time. بتحدد P6 هيعيد حساب أنهي قيمة لما تغيّر المدة أو الوحدات أو الوحدات في الوقت. لمعظم أنشطة التنفيذ اللي من غير موارد، Fixed Duration & Units هو الاختيار الآمن."],
+["p6","When do you use constraints, and which ones are risky?","إمتى تستخدم الـ Constraints، وأنهي أنواع منها خطر؟",
+ "Only when logic cannot express a real external date: a contractual milestone, an authority date, a confirmed delivery. Soft constraints such as Start On or After are acceptable. Hard constraints (Mandatory Start/Finish) override logic and hide float, so keep them to a minimum; reviewers look for no more than about 5% of activities.",
+ "بس لما العلاقات متقدرش تعبّر عن تاريخ خارجي حقيقي: Milestone تعاقدي أو موعد جهة حكومية أو توريد مؤكد. القيود المرنة زي Start On or After مقبولة. أما القيود الصارمة (Mandatory Start/Finish) فبتلغي المنطق وتخبي الـ Float، فخليها في أقل حد؛ المراجعين بيدوروا على حد أقصى حوالي 5% من الأنشطة."],
+["p6","How do calendars affect a schedule in P6?","التقويمات بتأثر على البرنامج في P6 إزاي؟",
+ "Each activity uses a calendar (working days, hours, holidays). Durations, lags and float are counted in that calendar, so a wrong calendar changes dates and float. Use separate calendars where work really differs, e.g. 7-day for curing or procurement, 6-day for site work, and add public holidays and Ramadan hours.",
+ "كل نشاط بيشتغل على تقويم (أيام وساعات العمل والإجازات). المدد والـ Lags والـ Float بتتحسب على التقويم ده، فلو التقويم غلط التواريخ والـ Float بيتغيروا. استخدم تقويمات منفصلة لما الشغل فعلًا مختلف، مثلًا 7 أيام للمعالجة أو التوريد، و6 أيام لشغل الموقع، وضيف الإجازات الرسمية ومواعيد رمضان."],
+["p6","What is the difference between Retained Logic and Progress Override?","إيه الفرق بين Retained Logic و Progress Override؟",
+ "Both apply when an activity starts out of sequence. Retained Logic keeps the predecessor logic for the remaining work, so the remaining duration waits for the predecessor to finish; it is the conservative and usual choice. Progress Override ignores the predecessor and lets the activity continue, which can shorten the critical path unrealistically.",
+ "الاتنين بيتطبقوا لما نشاط يبدأ قبل دوره (Out of Sequence). Retained Logic بيحتفظ بالعلاقة مع النشاط السابق للجزء المتبقي، فالمتبقي يستنى لحد ما السابق يخلص، وده الاختيار المتحفظ والمعتاد. Progress Override بيتجاهل العلاقة ويخلي النشاط يكمل، وده ممكن يقصّر المسار الحرج بشكل مش واقعي."],
+["update","How do you update a schedule?","إزاي بتعمل تحديث للبرنامج (Update)؟",
+ "Collect progress from site at the cut-off date. In P6, set the data date, enter actual starts and finishes, percent complete and remaining durations, add actual units and costs, then reschedule (F9). Check the schedule log, out-of-sequence work and the new critical path, compare with the baseline, and report the variance.",
+ "تجمع التقدم من الموقع في تاريخ الإقفال. في P6 تحدد الـ Data Date، وتدخل تواريخ البداية والنهاية الفعلية ونسب الإنجاز والمدد المتبقية، وتضيف الوحدات والتكاليف الفعلية، وبعدين تعمل Schedule (F9). تراجع الـ Schedule Log والأنشطة اللي اشتغلت خارج ترتيبها والمسار الحرج الجديد، وتقارن بالـ Baseline وتكتب الانحرافات في التقرير."],
+["update","What is a baseline, and why do you assign it before the first update?","إيه هو الـ Baseline، وليه بتعيّنه قبل أول تحديث؟",
+ "The baseline is the approved plan: a frozen copy of dates, quantities and costs. Every update is measured against it to calculate variance, SPI, CPI and delays. If you do not assign it before progress is entered, you lose the reference and cannot prove delay later.",
+ "الـ Baseline هو البرنامج المعتمد: نسخة ثابتة من التواريخ والكميات والتكاليف. كل تحديث بيتقاس عليه علشان تحسب الانحراف و SPI و CPI والتأخير. لو معيّنتوش قبل ما تدخل التقدم، بتخسر المرجع ومش هتقدر تثبت التأخير بعدين."],
+["update","What is an S-curve, and what does it tell you?","إيه هو منحنى S، وبيقولك إيه؟",
+ "A cumulative curve of planned and actual progress (or cost) against time. It is S-shaped because work starts slowly, peaks in the middle and slows at the end. The vertical gap between the planned and actual curves shows the progress variance; the horizontal gap shows roughly how far ahead or behind you are in time.",
+ "منحنى تراكمي للتقدم (أو التكلفة) المخطط والفعلي مع الزمن. شكله S لأن الشغل بيبدأ بطيء ويوصل لذروته في النص ويبطأ في الآخر. المسافة الرأسية بين المنحنى المخطط والفعلي بتوضح انحراف التقدم، والمسافة الأفقية بتوضح تقريبًا انت متقدم أو متأخر قد إيه في الوقت."],
+["evm","Define PV, EV and AC.","عرّف PV و EV و AC.",
+ "PV (BCWS) is the budgeted cost of the work scheduled up to the data date. EV (BCWP) is the budgeted cost of the work actually performed. AC (ACWP) is the actual cost of the work performed. EV is the bridge: it lets you compare progress with the plan and with the cost on the same basis.",
+ "PV (BCWS) هي التكلفة المعتمدة للشغل المخطط لحد تاريخ البيانات. EV (BCWP) هي التكلفة المعتمدة للشغل اللي اتنفذ فعلًا. AC (ACWP) هي التكلفة الفعلية للشغل اللي اتنفذ. الـ EV هي حلقة الوصل: بتخليك تقارن التقدم بالخطة وبالتكلفة على نفس الأساس."],
+["evm","What are SPI and CPI, and what do values below or above 1 mean?","إيه هما SPI و CPI، ويعني إيه لو أقل أو أكتر من 1؟",
+ "SPI = EV / PV. Below 1 means less work done than planned (behind schedule); above 1 means ahead. CPI = EV / AC. Below 1 means the work cost more than budgeted (over budget); above 1 means under budget. 1.00 is exactly on plan.",
+ "SPI = EV / PV. أقل من 1 يعني الشغل المنفذ أقل من المخطط (متأخر)، وأكتر من 1 يعني متقدم. CPI = EV / AC. أقل من 1 يعني الشغل اتكلف أكتر من الميزانية (تجاوز)، وأكتر من 1 يعني أقل من الميزانية. و1.00 يعني مطابق للخطة بالظبط."],
+["evm","What are SV and CV?","إيه هما SV و CV؟",
+ "Schedule Variance SV = EV − PV and Cost Variance CV = EV − AC. Negative SV means behind schedule; negative CV means over budget. They are in money, while SPI and CPI are ratios, so use both: the variance shows the size, the index shows the efficiency.",
+ "انحراف الجدول SV = EV − PV وانحراف التكلفة CV = EV − AC. SV بالسالب يعني متأخر، و CV بالسالب يعني تجاوز الميزانية. دول بالفلوس، أما SPI و CPI فنسب، فاستخدم الاتنين: الانحراف بيوضح الحجم، والمؤشر بيوضح الكفاءة."],
+["lead","What goes into a weekly progress report?","إيه اللي بيتكتب في تقرير التقدم الأسبوعي؟",
+ "Planned vs actual progress (overall and by area or discipline) with the S-curve, work done this week and the look-ahead for the next two to three weeks, critical path and milestone status, manpower and equipment on site, procurement and submittal status, issues and delays with their causes, and the actions needed and who owns them.",
+ "التقدم المخطط مقابل الفعلي (إجمالي ولكل منطقة أو تخصص) مع منحنى S، والأعمال المنفذة في الأسبوع، وخطة الأسبوعين أو التلاتة الجايين (Look-ahead)، وموقف المسار الحرج والـ Milestones، والعمالة والمعدات في الموقع، وموقف المشتريات والتقديمات، والمشاكل والتأخيرات وأسبابها، والإجراءات المطلوبة ومين مسؤول عنها."]
+],
+sen:[
+["basics","What do you check when you review a schedule for quality?","بتراجع إيه لما تفحص جودة برنامج زمني؟",
+ "The DCMA 14-point checks: missing logic (open ends), leads, lags, relationship types (mostly FS), hard constraints, high float (over 44 working days), negative float, long durations (over 44 days), invalid dates, resources, missed tasks, the critical path test, CPLI and BEI. Also check the calendars, cost and resource loading against the BOQ, and that contract milestones are met.",
+ "فحوصات DCMA الـ 14: الأنشطة المفتوحة، والـ Leads، والـ Lags، وأنواع العلاقات (أغلبها FS)، والقيود الصارمة، والـ Float العالي (أكتر من 44 يوم عمل)، والـ Float السالب، والمدد الطويلة (أكتر من 44 يوم)، والتواريخ غير المنطقية، والموارد، والأنشطة المتأخرة، واختبار المسار الحرج، و CPLI و BEI. وكمان التقويمات، وتحميل التكاليف والموارد مقارنة بجدول الكميات، وإن الـ Milestones التعاقدية متحققة."],
+["basics","Who owns the float?","مين بيملك الـ Float؟",
+ "Unless the contract says otherwise, float belongs to the project and is used on a first-come, first-served basis by the contractor or the employer. Some contracts give it to one party or share it. This matters in claims: an employer delay that only eats float usually gives no extension of time.",
+ "لو العقد مقالش غير كده، الـ Float ملك المشروع وبيستخدمه اللي يسبق، سواء المقاول أو المالك. بعض العقود بتديه لطرف واحد أو بتقسمه. ده مهم في المطالبات: تأخير من المالك بياكل من الـ Float بس غالبًا مبيديش تمديد مدة."],
+["basics","What is negative float, and how do you deal with it?","إيه هو الـ Float السالب، وبتتعامل معاه إزاي؟",
+ "Negative float appears when the calculated dates miss a constrained date such as the contract completion. Its value is the number of days late. Deal with it by checking the logic and durations, then recovering: re-sequence, overlap (fast-track) or add resources (crash) on the critical path, or claim an extension if the cause is not yours. Never hide it by deleting constraints.",
+ "الـ Float السالب بيظهر لما التواريخ المحسوبة تعدّي تاريخ مقيّد زي تاريخ نهاية العقد، وقيمته هي عدد أيام التأخير. تتعامل معاه بإنك تراجع العلاقات والمدد، وبعدين تعوّض: تعيد الترتيب، أو تداخل الأنشطة (Fast-tracking)، أو تزوّد الموارد (Crashing) على المسار الحرج، أو تطالب بتمديد لو السبب مش منك. وماتخبيهوش أبدًا بمسح القيود."],
+["basics","What is the difference between crashing and fast-tracking?","إيه الفرق بين Crashing و Fast-tracking؟",
+ "Crashing shortens critical activities by adding resources, overtime or shifts, so it costs more. Fast-tracking runs activities in parallel that were planned in sequence, so it costs less but adds risk and rework. Both only help when applied to the critical path.",
+ "الـ Crashing بيقصّر الأنشطة الحرجة بزيادة الموارد أو الساعات الإضافية أو الورديات، فبيكلّف أكتر. الـ Fast-tracking بيشغّل أنشطة بالتوازي كانت مخططة ورا بعض، فتكلفته أقل بس بيزوّد المخاطرة وإعادة العمل. والاتنين مبيفيدوش غير لو اتطبقوا على المسار الحرج."],
+["p6","How do you resource-load and level a schedule?","إزاي بتحمّل الموارد على البرنامج وتعمل لها Leveling؟",
+ "Build a resource dictionary (labour, equipment, materials) with rates and calendars, then assign units to each activity: units = quantity ÷ production rate. Review the histograms for unrealistic peaks. Leveling delays non-critical work within its float so a resource never exceeds its maximum, giving a smooth, realistic manpower curve.",
+ "تعمل قاموس موارد (عمالة ومعدات ومواد) بأسعارها وتقويماتها، وبعدين توزّع الوحدات على كل نشاط: الوحدات = الكمية ÷ معدل الإنتاج. تراجع الـ Histograms علشان القمم الغير واقعية. الـ Leveling بيأخر الأنشطة غير الحرجة جوه الـ Float بتاعها بحيث مفيش مورد يعدّي الحد الأقصى، فتطلع منحنى عمالة ناعم وواقعي."],
+["p6","How do you cost-load a schedule and calculate activity weights?","إزاي بتحمّل التكاليف على البرنامج وتحسب أوزان الأنشطة؟",
+ "Link each activity to its BOQ items and load their value as budgeted cost (or through resources). The weight of an activity is its cost ÷ total contract value. Check that the total loaded cost equals the BOQ total, and that every construction activity carries cost, so the S-curve and EVM reflect the real value of work.",
+ "تربط كل نشاط ببنود جدول الكميات بتاعته وتحمّل قيمتها كتكلفة معتمدة (أو من خلال الموارد). وزن النشاط = تكلفته ÷ إجمالي قيمة العقد. تتأكد إن إجمالي التكلفة المحمّلة يساوي إجمالي جدول الكميات، وإن كل نشاط تنفيذي عليه تكلفة، علشان منحنى S والقيمة المكتسبة يعبّروا عن القيمة الحقيقية للشغل."],
+["p6","Can the critical path change after an update? How do you define it in P6?","ممكن المسار الحرج يتغير بعد التحديث؟ وبتعرّفه في P6 إزاي؟",
+ "Yes. Progress, delays and logic changes can move the critical path to another chain. In P6 you can define critical as Total Float ≤ a value (usually 0) or as the Longest Path. Longest Path is more reliable when there are multiple calendars or constraints. Multiple float paths show the near-critical chains to watch.",
+ "أيوه. التقدم والتأخير وتغيير العلاقات ممكن ينقلوا المسار الحرج لسلسلة تانية. في P6 تقدر تعرّف الحرج إنه Total Float ≤ قيمة معينة (غالبًا 0) أو إنه Longest Path. الـ Longest Path أدق لما يكون فيه أكتر من تقويم أو قيود. والـ Multiple Float Paths بتوضح السلاسل القريبة من الحرج اللي لازم تراقبها."],
+["p6","What is a Reflection in P6, and what do you use Claim Digger for?","إيه هو الـ Reflection في P6، وبتستخدم Claim Digger في إيه؟",
+ "A Reflection is a linked copy of the project where you test a what-if scenario (a recovery plan, a new sequence) without touching the live schedule; if accepted, you merge the changes back. Claim Digger compares two versions of a schedule (baseline and update, or two updates) and lists every added, deleted or changed activity, relationship and date.",
+ "الـ Reflection نسخة مرتبطة من المشروع بتجرب فيها سيناريو What-if (خطة تعويض أو ترتيب جديد) من غير ما تلمس البرنامج الأصلي، ولو اتوافق عليه بتدمج التغييرات. والـ Claim Digger بيقارن نسختين من البرنامج (الأساسي والتحديث، أو تحديثين) ويطلّع كل الأنشطة والعلاقات والتواريخ اللي اتضافت أو اتمسحت أو اتغيرت."],
+["update","How do you get the planned percent complete for a period from the baseline?","إزاي بتطلّع نسبة الإنجاز المخططة لفترة معينة من الـ Baseline؟",
+ "Use the baseline's cost or weight distribution over time. In P6, show the baseline (planned) values spread by period in the Activity Usage Spreadsheet or a cumulative S-curve, and read the cumulative planned value at the period end ÷ BAC. It must come from the baseline, not the current schedule.",
+ "تستخدم توزيع التكلفة أو الأوزان على الزمن من الـ Baseline. في P6 تعرض القيم المخططة (Baseline) موزعة على الفترات في Activity Usage Spreadsheet أو منحنى S تراكمي، وتقرأ القيمة المخططة التراكمية في نهاية الفترة ÷ BAC. لازم تيجي من الـ Baseline مش من البرنامج الحالي."],
+["update","What is out-of-sequence progress, and how do you handle it?","إيه هو التقدم خارج الترتيب (Out of Sequence)، وبتتعامل معاه إزاي؟",
+ "An activity started before its predecessor finished, against the planned logic. P6 lists these in the schedule log. Check with site whether the logic was wrong or the work really jumped ahead. Fix the logic (e.g. change FS to SS with a lag) where the plan was wrong, so the update reflects the real sequence and the critical path stays valid.",
+ "نشاط بدأ قبل ما النشاط اللي قبله يخلص، عكس المنطق المخطط. P6 بيطلّعهم في الـ Schedule Log. تراجع مع الموقع: هل العلاقة كانت غلط ولا الشغل فعلًا اتقدم؟ وتصلّح العلاقة (مثلًا تحوّل FS لـ SS مع Lag) لو الخطة كانت غلط، علشان التحديث يعبّر عن الترتيب الحقيقي والمسار الحرج يفضل صحيح."],
+["update","What are the steps to prepare a recovery schedule?","إيه خطوات إعداد برنامج تعويض التأخير (Recovery)؟",
+ "Update the schedule to the current data date and confirm the delay and its causes. Identify the critical and near-critical paths. Agree with the construction team on measures: re-sequencing, overlapping, more crews, extra shifts, faster methods. Apply them, check the resource histograms and cost, and show that the remaining work now meets the contract completion date.",
+ "تحدّث البرنامج لتاريخ البيانات الحالي وتأكد التأخير وأسبابه. تحدد المسار الحرج والقريب من الحرج. تتفق مع فريق التنفيذ على الإجراءات: إعادة ترتيب، تداخل، أطقم أكتر، ورديات إضافية، طرق تنفيذ أسرع. تطبقها وتراجع الـ Histograms والتكلفة، وتثبت إن الشغل المتبقي بقى بيخلص في تاريخ نهاية العقد."],
+["update","What is the difference between a recovery schedule and a revised schedule?","إيه الفرق بين برنامج التعويض Recovery والبرنامج المعدّل Revised؟",
+ "A recovery schedule keeps the original completion date and changes the plan for the remaining work to catch up the delay. A revised schedule changes the completion date or scope, usually after an approved extension of time or a variation, and becomes the new baseline once approved.",
+ "برنامج التعويض بيحافظ على تاريخ النهاية الأصلي وبيغيّر خطة الشغل المتبقي علشان يعوّض التأخير. البرنامج المعدّل بيغيّر تاريخ النهاية أو النطاق، عادة بعد تمديد مدة أو أمر تغييري معتمد، وبيبقى الـ Baseline الجديد بعد اعتماده."],
+["evm","What does SPI < 1 with CPI > 1 tell you?","يعني إيه SPI أقل من 1 و CPI أكبر من 1؟",
+ "The project is behind schedule but spending efficiently on the work done. Often it means not enough resources on site: work is slow but cheap. The action is to add resources on the critical path; there is budget room to do it, but watch that CPI does not fall below 1.",
+ "المشروع متأخر عن البرنامج بس بيصرف بكفاءة على الشغل المنفذ. غالبًا معناه إن الموارد في الموقع مش كفاية: الشغل بطيء بس رخيص. الإجراء هو زيادة الموارد على المسار الحرج، وفيه مساحة في الميزانية لده، بس راقب إن الـ CPI ميقلش عن 1."],
+["evm","Can SPI be 1 or more while the project is actually delayed?","ممكن الـ SPI يكون 1 أو أكتر والمشروع متأخر فعلًا؟",
+ "Yes. SPI is a total of all work, so progress ahead on non-critical activities can hide critical activities that are late. Also SPI always returns to 1 at the end of the project. So check the critical path and milestone dates, not only SPI.",
+ "أيوه. الـ SPI مجموع لكل الشغل، فالتقدم في أنشطة غير حرجة ممكن يخبي أنشطة حرجة متأخرة. وكمان الـ SPI دايمًا بيرجع 1 في آخر المشروع. علشان كده راجع المسار الحرج وتواريخ الـ Milestones، مش الـ SPI بس."],
+["evm","Explain BAC, EAC, ETC, VAC and TCPI.","اشرح BAC و EAC و ETC و VAC و TCPI.",
+ "BAC is the total baseline budget. EAC is the forecast final cost; a common formula is BAC / CPI. ETC = EAC − AC, the cost still to spend. VAC = BAC − EAC, the expected overrun or saving. TCPI = (BAC − EV) / (BAC − AC): the cost efficiency needed on the remaining work to finish on budget.",
+ "BAC إجمالي ميزانية الـ Baseline. EAC التكلفة النهائية المتوقعة، ومعادلتها الشائعة BAC / CPI. ETC = EAC − AC، اللي لسه هيتصرف. VAC = BAC − EAC، التجاوز أو التوفير المتوقع. TCPI = (BAC − EV) / (BAC − AC): كفاءة التكلفة المطلوبة في الشغل المتبقي علشان تخلص في حدود الميزانية."],
+["evm","What is a cash flow curve, and what is the funding gap?","إيه هو منحنى التدفق النقدي، وإيه هي الفجوة التمويلية؟",
+ "It plots cumulative cash out (direct and indirect costs) and cash in (paid invoices) over time. Cash in lags cash out because of the payment cycle and is reduced by the advance payment recovery and retention. The funding gap is where cumulative cash out exceeds cash in; the contractor must finance it, which is why the advance payment matters.",
+ "بيرسم التراكمي للمصروف (التكاليف المباشرة وغير المباشرة) والوارد (المستخلصات المدفوعة) مع الزمن. الوارد بيتأخر عن المصروف بسبب دورة الصرف، وبيتخصم منه استرداد الدفعة المقدمة والتأمين المحتجز. الفجوة التمويلية هي لما تراكمي المصروف يعدّي تراكمي الوارد، والمقاول لازم يموّلها، وعلشان كده الدفعة المقدمة مهمة."],
+["delay","How are delays classified?","التأخيرات بتتصنف إزاي؟",
+ "Excusable and compensable: caused by the employer (late drawings, access, variations), giving time and money. Excusable and non-compensable: neutral events such as force majeure or exceptional weather, giving time only. Non-excusable: caused by the contractor, giving nothing, and the contractor must recover or pay delay damages. Concurrent delays are employer and contractor delays affecting completion at the same time.",
+ "مبرر ومعوّض: بسبب المالك (تأخير رسومات، تسليم موقع، أوامر تغييرية)، وبيدي وقت وفلوس. مبرر وغير معوّض: أحداث محايدة زي القوة القاهرة أو الطقس الاستثنائي، وبيدي وقت بس. غير مبرر: بسبب المقاول، ومبيديش حاجة، والمقاول لازم يعوّض أو يدفع غرامة التأخير. والتأخير المتزامن هو تأخير من المالك والمقاول بيأثروا على النهاية في نفس الوقت."],
+["delay","What is a fragnet, and how is it used in an EOT claim?","إيه هو الـ Fragnet، وبيتستخدم إزاي في مطالبة تمديد المدة؟",
+ "A fragnet is a small network of new activities and logic that models an event, such as a variation or late approval. In a Time Impact Analysis you insert it into the last update before the event, reschedule, and measure how much the completion date moves. That movement is the time impact supporting the EOT claim.",
+ "الـ Fragnet شبكة صغيرة من أنشطة وعلاقات جديدة بتمثّل حدث، زي أمر تغييري أو تأخير اعتماد. في تحليل الأثر الزمني TIA بتدخّله في آخر تحديث قبل الحدث، وتعمل Schedule، وتقيس تاريخ النهاية اتحرك قد إيه. الحركة دي هي الأثر الزمني اللي بيدعم مطالبة تمديد المدة."],
+["lead","How do you get reliable progress information from site, especially when site engineers are not cooperative?","إزاي بتجيب معلومات تقدم دقيقة من الموقع، خصوصًا لو مهندسين الموقع مش متعاونين؟",
+ "Agree on a fixed cut-off day and a simple template, walk the site yourself, and cross-check with daily reports, quantity surveys, invoices and photos. Show site engineers how the data helps them (look-aheads, resource requests, claims). If it still fails, raise it to the project manager with the impact on reporting.",
+ "تتفق على يوم إقفال ثابت ونموذج بسيط، وتنزل الموقع بنفسك، وتراجع مع التقارير اليومية وحصر الكميات والمستخلصات والصور. توضح لمهندسين الموقع البيانات دي بتفيدهم إزاي (خطط الأسابيع الجاية وطلبات الموارد والمطالبات). ولو برضه مفيش فايدة، ترفع الموضوع لمدير المشروع مع أثره على التقارير."]
+],
+head:[
+["lead","How would you set planning standards for a department?","إزاي تحط معايير التخطيط لإدارة كاملة؟",
+ "Write a planning procedure that covers schedule levels and who gets each, a standard WBS and activity coding, naming rules, calendars, cost and resource loading rules, update cycle and cut-off, report templates and KPIs, quality checks before submission (DCMA), file naming and version control, and the approval path. Back it with P6 templates and train the team on it.",
+ "تكتب إجراء تخطيط بيغطي مستويات البرامج ومين بياخد كل مستوى، وهيكل WBS وأكواد أنشطة موحدة، وقواعد التسمية، والتقويمات، وقواعد تحميل التكاليف والموارد، ودورة التحديث وتاريخ الإقفال، ونماذج التقارير ومؤشرات الأداء، وفحوصات الجودة قبل التقديم (DCMA)، وتسمية الملفات وإدارة الإصدارات، ومسار الاعتماد. وتدعمه بقوالب P6 وتدرّب الفريق عليه."],
+["lead","What are the schedule levels, and who is each one for?","إيه مستويات البرامج الزمنية، وكل مستوى لمين؟",
+ "Level 1 summary (milestones, one page) for owners and executives. Level 2 by phase or area for senior management. Level 3 the contract or control schedule with the critical path, for project managers. Level 4 detailed working schedule for site managers and engineers. Level 5 short-term look-ahead or task-level plan for foremen.",
+ "المستوى 1 ملخص (Milestones في صفحة واحدة) للملاك والإدارة العليا. المستوى 2 حسب المرحلة أو المنطقة للإدارة. المستوى 3 برنامج العقد أو البرنامج الرقابي بالمسار الحرج لمديري المشروعات. المستوى 4 برنامج العمل التفصيلي لمديري ومهندسي الموقع. المستوى 5 خطة قصيرة المدى أو على مستوى المهام للملاحظين."],
+["basics","As the owner's or consultant's planner, what do you check in a contractor's baseline before approval?","كمخطط للمالك أو الاستشاري، بتراجع إيه في البرنامج الأساسي للمقاول قبل اعتماده؟",
+ "Start, finish and contractual milestones; calendars; scope completeness against the BOQ and drawings; enough detail for engineering, procurement and approvals with realistic durations; logic quality (no open ends, few constraints, no leads, few SF); float range and critical activity count (often 15 to 20%); cost and resource loading matching the BOQ and realistic productivity; and that construction starts reasonably early.",
+ "تاريخ البداية والنهاية والـ Milestones التعاقدية؛ والتقويمات؛ واكتمال النطاق مقارنة بجدول الكميات والرسومات؛ وتفاصيل كفاية للأعمال الهندسية والمشتريات والاعتمادات بمدد واقعية؛ وجودة المنطق (مفيش أنشطة مفتوحة، قيود قليلة، مفيش Leads، و SF قليل)؛ ومدى الـ Float ونسبة الأنشطة الحرجة (غالبًا 15 لـ 20%)؛ وإن تحميل التكاليف والموارد مطابق لجدول الكميات بإنتاجية واقعية؛ وإن التنفيذ بيبدأ في وقت معقول."],
+["delay","Which delay analysis methods do you know, and when do you use each?","إيه طرق تحليل التأخير اللي تعرفها، وإمتى تستخدم كل واحدة؟",
+ "As-Planned vs As-Built (simple comparison, little cause-effect). Impacted As-Planned (adds delays to the baseline; prospective, weak for complex projects). Collapsed As-Built / but-for (removes delays from the as-built; retrospective). Time Impact Analysis (fragnets in contemporaneous updates; preferred by the SCL Protocol for prospective claims). Windows analysis (examines the project period by period using updates; strong for retrospective claims). The choice depends on the contract, available records and timing.",
+ "As-Planned vs As-Built (مقارنة بسيطة، وعلاقة السبب بالنتيجة فيها ضعيفة). Impacted As-Planned (بيضيف التأخيرات على الـ Baseline؛ مستقبلي وضعيف في المشروعات المعقدة). Collapsed As-Built أو But-for (بيشيل التأخيرات من البرنامج الفعلي؛ بأثر رجعي). تحليل الأثر الزمني TIA (Fragnets في التحديثات المعاصرة؛ المفضل في بروتوكول SCL للمطالبات أثناء التنفيذ). تحليل النوافذ Windows (بيفحص المشروع فترة بفترة باستخدام التحديثات؛ قوي في المطالبات بأثر رجعي). والاختيار بيعتمد على العقد والسجلات المتاحة والتوقيت."],
+["delay","Walk through the steps of a windows analysis.","اشرح خطوات تحليل النوافذ (Windows Analysis).",
+ "Validate the baseline and every update. Divide the project into windows, usually between consecutive updates or key events. For each window, identify the critical path at its start and end, measure how much the forecast completion moved, find the activities and events that drove that movement, and assign responsibility using records. Sum the employer-caused critical delay across windows, adjusting for concurrency and recovery.",
+ "تتحقق من صحة الـ Baseline وكل التحديثات. تقسم المشروع لنوافذ، عادة بين كل تحديثين متتاليين أو أحداث مهمة. في كل نافذة تحدد المسار الحرج في بدايتها ونهايتها، وتقيس تاريخ النهاية المتوقع اتحرك قد إيه، وتلاقي الأنشطة والأحداث اللي سببت الحركة دي، وتحدد المسؤولية من السجلات. وفي الآخر تجمع التأخير الحرج اللي سببه المالك في كل النوافذ، مع مراعاة التزامن والتعويض."],
+["delay","How do you treat concurrent delay, and when is prolongation cost due?","بتتعامل إزاي مع التأخير المتزامن، وإمتى المقاول يستحق تكاليف إطالة المدة؟",
+ "Under the SCL Protocol approach, when employer and contractor delays are truly concurrent on the critical path, the contractor usually gets the extension of time (so no delay damages) but not the prolongation cost for that period. Prolongation cost is due for employer-caused critical delay, limited to the actual time-related costs proven for that period.",
+ "حسب بروتوكول SCL، لما يكون تأخير المالك والمقاول متزامنين فعلًا على المسار الحرج، المقاول غالبًا بياخد تمديد المدة (فمفيش غرامة تأخير) بس مبياخدش تكاليف إطالة المدة عن الفترة دي. تكاليف الإطالة بتستحق عن التأخير الحرج اللي سببه المالك، ومحدودة بالتكاليف الفعلية المرتبطة بالزمن اللي اتثبتت للفترة دي."],
+["delay","What are liquidated damages, and when can time become 'at large'?","إيه هي غرامة التأخير LDs، وإمتى المدة تبقى Time at Large؟",
+ "Liquidated damages are a pre-agreed rate per day of late completion, usually with a cap (often 10% of the contract value). Time becomes at large when the employer causes delay and the contract has no working mechanism to extend time, or the extension is not granted; then the completion date falls away, the contractor must finish within a reasonable time, and LDs cannot be applied.",
+ "غرامة التأخير مبلغ متفق عليه مسبقًا عن كل يوم تأخير في الإنجاز، وغالبًا ليها حد أقصى (كتير 10% من قيمة العقد). المدة بتبقى Time at Large لما المالك يسبب تأخير والعقد مفيهوش آلية شغالة لتمديد المدة، أو التمديد ميتمنحش؛ ساعتها تاريخ النهاية بيسقط، والمقاول لازم يخلص في وقت معقول، ومينفعش تتطبق الغرامة."],
+["delay","How does a variation affect the schedule and the claim?","الأمر التغييري بيأثر على البرنامج والمطالبة إزاي؟",
+ "Four cases: no time or cost impact (update the activities only); cost impact only (add or change activities and their cost, cost claim); time impact only (new logic or durations, EOT claim through a fragnet); time and cost impact (both, combined claim). In every case, give notice within the contract period and keep the schedule as the record of impact.",
+ "أربع حالات: مالوش أثر زمني ولا مالي (تحدّث الأنشطة بس)؛ أثر مالي بس (تضيف أو تعدّل أنشطة وتكلفتها، ومطالبة مالية)؛ أثر زمني بس (علاقات أو مدد جديدة، ومطالبة تمديد مدة بـ Fragnet)؛ أثر زمني ومالي (الاتنين، ومطالبة مشتركة). وفي كل الحالات تبلّغ في المدة اللي في العقد، والبرنامج يفضل هو السجل اللي بيثبت الأثر."],
+["evm","Which KPIs would you put on a management dashboard?","إيه مؤشرات الأداء اللي تحطها في لوحة متابعة للإدارة؟",
+ "Planned vs actual progress and the S-curve, SPI and CPI with trends, forecast completion vs contract date, critical path float trend, milestone status, BEI (baseline execution index), manpower actual vs plan, procurement and submittal status, cash in vs cash out, and open claims and variations. Keep each KPI tied to an action owner.",
+ "التقدم المخطط مقابل الفعلي ومنحنى S، و SPI و CPI واتجاههم، وتاريخ النهاية المتوقع مقابل تاريخ العقد، واتجاه الـ Float على المسار الحرج، وموقف الـ Milestones، و BEI، والعمالة الفعلية مقابل المخططة، وموقف المشتريات والتقديمات، والوارد مقابل المصروف، والمطالبات والأوامر التغييرية المفتوحة. وكل مؤشر يكون مربوط بمسؤول عن الإجراء."],
+["evm","How do you forecast the completion date and final cost?","إزاي بتتوقع تاريخ النهاية والتكلفة النهائية؟",
+ "Completion date: from the updated CPM schedule with realistic remaining durations, cross-checked with trend analysis (recent productivity) and earned schedule. Final cost: EAC = AC + ETC, with ETC built bottom-up for the remaining work, compared with formula EACs such as BAC / CPI or AC + (BAC − EV) / (CPI × SPI). Report a range and the main risks behind it.",
+ "تاريخ النهاية: من برنامج CPM المحدّث بمدد متبقية واقعية، ومقارنته بتحليل الاتجاه (الإنتاجية الأخيرة) والـ Earned Schedule. التكلفة النهائية: EAC = AC + ETC، والـ ETC محسوب من تحت لفوق للشغل المتبقي، ومقارن بمعادلات زي BAC / CPI أو AC + (BAC − EV) / (CPI × SPI). وتقدم مدى مش رقم واحد، مع أهم المخاطر وراه."],
+["evm","What is schedule risk analysis (Monte Carlo), and how do you use P50 and P80?","إيه هو تحليل مخاطر البرنامج (Monte Carlo)، وبتستخدم P50 و P80 إزاي؟",
+ "You give key activities a range of durations (optimistic, most likely, pessimistic) and add risk events, then simulate the schedule thousands of times. The result is a probability curve for the finish date. P50 is the date with a 50% chance of being met, P80 with 80%. Use it to set realistic targets and time contingency, and to rank the risks that drive the finish.",
+ "بتدي الأنشطة المهمة مدى للمدة (متفائل، الأكثر احتمالًا، متشائم) وتضيف أحداث المخاطر، وبعدين تعمل محاكاة للبرنامج آلاف المرات. النتيجة منحنى احتمالات لتاريخ النهاية. P50 هو التاريخ اللي احتمال تحقيقه 50%، و P80 احتماله 80%. بتستخدمه علشان تحط مستهدفات واقعية واحتياطي زمني، وترتب المخاطر اللي بتأثر على النهاية."],
+["lead","Which contract types do you know, and how do they affect planning?","إيه أنواع العقود اللي تعرفها، وبتأثر على التخطيط إزاي؟",
+ "Lump sum (fixed price; schedule and scope risk on the contractor), re-measured or unit price (paid by measured quantities; quantity tracking matters), cost plus (cost control and reporting matter), and design-build / EPC (engineering and procurement must be planned in detail). FIDIC books set programme content, update duties, notices and the EOT and claims process, so read those clauses first.",
+ "المقطوعية Lump Sum (سعر ثابت؛ مخاطر المدة والنطاق على المقاول)، وإعادة القياس أو سعر الوحدة (الدفع بالكميات المقاسة؛ متابعة الكميات مهمة)، والتكلفة زائد نسبة Cost Plus (مراقبة التكلفة والتقارير مهمة)، والتصميم والتنفيذ / EPC (لازم الأعمال الهندسية والمشتريات تتخطط بتفصيل). وكتب FIDIC بتحدد محتوى البرنامج وواجبات التحديث والإخطارات وإجراءات تمديد المدة والمطالبات، فاقرأ البنود دي الأول."],
+["lead","The project manager wants an optimistic schedule that you think cannot be achieved. What do you do?","مدير المشروع عايز برنامج متفائل وانت شايف إنه مش ممكن يتحقق. تعمل إيه؟",
+ "Show the facts: productivity, resources and logic behind each duration, and what it would take (crews, shifts, cost) to hit his dates. Offer options with their cost and risk, possibly a risk analysis. If the decision is still an aggressive target, keep it as a clearly labelled internal target and keep the contractual schedule realistic and defensible, because it will be the basis for any future claim.",
+ "تعرض الحقائق: الإنتاجية والموارد والمنطق ورا كل مدة، وإيه المطلوب (أطقم وورديات وتكلفة) علشان نوصل لتواريخه. تقدم بدائل بتكلفتها ومخاطرها، ويمكن تحليل مخاطر. ولو القرار فضل مستهدف صعب، خليه مستهدف داخلي واضح، وخلي البرنامج التعاقدي واقعي ويتدافع عنه، لأنه هيبقى الأساس لأي مطالبة بعدين."],
+["lead","How do you build and develop a planning team?","إزاي بتبني فريق تخطيط وتطوّره؟",
+ "Hire for analytical thinking and site understanding, not only software skills. Give each planner clear ownership of projects, standard templates and a review step before anything goes out. Coach through regular schedule reviews, pair juniors with seniors, plan training (P6, EVM, delay analysis, contracts), rotate people between site and head office, and measure quality, not only on-time reports.",
+ "توظّف على أساس التفكير التحليلي وفهم الموقع، مش مهارات البرامج بس. تدي كل مخطط مسؤولية واضحة عن مشروعات، وقوالب موحدة، وخطوة مراجعة قبل أي حاجة تطلع. تطوّرهم بمراجعات دورية للبرامج، وتربط الجديد بالأقدم، وتخطط تدريب (P6 والقيمة المكتسبة وتحليل التأخير والعقود)، وتبدّل الناس بين الموقع والمكتب الرئيسي، وتقيس الجودة مش بس إن التقارير طلعت في ميعادها."],
+["lead","SPI is above 1 but two key milestones are late. What do you tell management?","الـ SPI أكبر من 1 بس فيه 2 Milestones مهمين متأخرين. تقول للإدارة إيه؟",
+ "That the overall index is misleading: progress is ahead on non-critical work while the critical path is late. Show the critical path and milestone forecast, the cause of the slip, the damages or penalty exposure, and a recovery plan that moves resources from non-critical work to the critical activities, with dates and owners.",
+ "إن المؤشر الإجمالي مضلل: التقدم سابق في شغل غير حرج والمسار الحرج متأخر. تعرض المسار الحرج وتوقعات الـ Milestones، وسبب التأخير، والغرامات أو المخاطر المالية المحتملة، وخطة تعويض بتنقل الموارد من الشغل غير الحرج للأنشطة الحرجة، بتواريخ ومسؤولين."]
+]};
+
+/* ---------- state ---------- */
+var LV=['eng','sen','head'], level='eng', R={};
+function load(l){try{return JSON.parse(S.store('iv-'+l)||'{}')||{}}catch(e){return {}}}
+function save(){S.store('iv-'+level,JSON.stringify(R))}
+var sl=S.store('iv-level'); if(LV.indexOf(sl)>=0)level=sl;
+R=load(level);
+
+function topicsOf(l){var seen=[];Q[l].forEach(function(q){if(seen.indexOf(q[0])<0)seen.push(q[0])});return seen}
+function countRated(l,r){var n=0;Q[l].forEach(function(q,i){if(r[i])n++});return n}
+
+function renderLevels(){
+  var lv=t('lv');
+  $('levels').innerHTML=LV.map(function(l){var r=l===level?R:load(l),n=Q[l].length,a=countRated(l,r);
+    return '<button type="button" class="iv-lv'+(l===level?' on':'')+'" data-l="'+l+'" aria-pressed="'+(l===level)+'"><div class="k">'+lv[l][0]+'</div><h3>'+esc(lv[l][1])+'</h3><p>'+esc(lv[l][2])+'</p><div class="iv-bar"><i style="width:'+(a/n*100)+'%"></i></div><small>'+a+' / '+n+' '+esc(t('done'))+'</small></button>'}).join('');
+}
+function renderScale(){$('scale').innerHTML=t('scale').map(function(s){return '<span><b>'+s[0]+'</b>'+esc(s[1])+'</span>'}).join('')}
+function renderQs(){
+  var tp=t('topics'), sc=t('scale'), h='', num=0;
+  topicsOf(level).forEach(function(k,ti){
+    h+='<div class="iv-topic"><h2><span class="mono">0'+(ti+1)+'</span>'+esc(tp[k])+'</h2>';
+    Q[level].forEach(function(q,i){if(q[0]!==k)return;num++;
+      var qi=S.lang==='ar'?2:1, ai=S.lang==='ar'?4:3, v=R[i]||0;
+      h+='<div class="panel iv-q'+(v?' rated':'')+'" id="q'+i+'"><div class="iv-qh"><p class="iv-qt"><span class="n">Q'+(num<10?'0':'')+num+'</span>'+esc(q[qi])+'</p>'+
+        '<div class="iv-rate" role="group" aria-label="'+esc(t('rateL'))+'">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-q="'+i+'" data-v="'+n+'" title="'+esc(sc[n-1][1])+'" aria-pressed="'+(v===n)+'" class="'+(v===n?'on'+(n<=2?' lo':''):'')+'">'+n+'</button>'}).join('')+'</div></div>'+
+        '<details><summary>'+esc(t('ans'))+'</summary><p class="ans">'+esc(q[ai])+'</p></details></div>';
+    });
+    h+='</div>';
+  });
+  $('qs').innerHTML=h;
+}
+function renderProg(){var n=Q[level].length,a=countRated(level,R);$('prog').textContent=a+' / '+n;$('progBar').style.width=(a/n*100)+'%'}
+function pct(arr){if(!arr.length)return null;var s=0;arr.forEach(function(v){s+=v});return Math.round((s/arr.length-1)/4*100)}
+function band(p){return p>=75?'hi':(p>=50?'mid':'lo')}
+function renderRes(){
+  var n=Q[level].length, a=countRated(level,R), el=$('res');
+  if(!a){el.innerHTML='<h2>'+esc(t('resT'))+'</h2><p class="hint" style="font-size:.9rem">'+esc(t('resNone'))+'</p>';return}
+  var all=[], by={}, strong=0, weak=[];
+  Q[level].forEach(function(q,i){var v=R[i];if(!v)return;all.push(v);(by[q[0]]=by[q[0]]||[]).push(v);if(v>=4)strong++;if(v<=2)weak.push(i)});
+  var P=pct(all), qi=S.lang==='ar'?2:1, tp=t('topics');
+  var verdict=P>=80?['good','v4']:P>=60?['mix','v3']:P>=40?['mix','v2']:['bad','v1'];
+  function k(lbl,val,cls){return '<div class="kpi'+(cls?' '+cls:'')+'"><small>'+esc(lbl)+'</small><b>'+val+'</b></div>'}
+  var h='<h2>'+esc(t('resT'))+' · '+esc(t('lv')[level][1])+'</h2>';
+  h+='<div class="kpis">'+k(t('kOverall'),P+'%',P>=60?'good':'bad')+k(t('kRated'),a+' / '+n)+k(t('kStrong'),strong)+k(t('kWeak'),weak.length,weak.length?'bad':'good')+'</div>';
+  h+='<div class="verdict '+verdict[0]+'">'+esc(t(verdict[1]))+(a<n?' '+esc(t('partial').replace('{a}',a).replace('{n}',n)):'')+'</div>';
+  h+='<h3>'+esc(t('byTopic'))+'</h3><div class="iv-tb">';
+  var tps=topicsOf(level).filter(function(k){return by[k]}).map(function(k){return [k,pct(by[k])]});
+  tps.forEach(function(x){h+='<span>'+esc(tp[x[0]])+'</span><div class="iv-bar"><i class="'+band(x[1])+'" style="width:'+Math.max(x[1],2)+'%"></i></div><b>'+x[1]+'%</b>'});
+  h+='</div>';
+  h+='<h3>'+esc(t('gapsT'))+'</h3>';
+  if(weak.length){h+='<ol class="iv-gaps">'+weak.map(function(i){var q=Q[level][i];return '<li><a href="#q'+i+'">'+esc(q[qi])+'</a><small>'+esc(tp[q[0]])+'</small></li>'}).join('')+'</ol>'}
+  else h+='<p class="hint" style="font-size:.9rem">'+esc(t('gapsNone'))+'</p>';
+  var low=tps.slice().sort(function(x,y){return x[1]-y[1]}).slice(0,2).filter(function(x){return x[1]<80}), links=[], seen={};
+  low.forEach(function(x){STUDY[x[0]].forEach(function(s){if(!seen[s[0]]){seen[s[0]]=1;links.push(s)}})});
+  if(links.length){h+='<h3>'+esc(t('studyT'))+'</h3><div class="iv-study">'+links.map(function(s){return '<a class="pill" href="'+s[0]+'">'+esc(s[1][S.lang]||s[1].en)+'</a>'}).join('')+'</div>'}
+  h+='<div class="iv-study" style="margin-top:18px"><button type="button" class="btn btn-line" id="printBtn">'+esc(t('print'))+'</button></div>';
+  el.innerHTML=h;
+  $('printBtn').onclick=function(){document.querySelectorAll('.iv-q details').forEach(function(d){d.open=true});window.print()};
+}
+function renderAll(){renderLevels();renderScale();renderQs();renderProg();renderRes()}
+
+$('levels').addEventListener('click',function(e){var b=e.target.closest('[data-l]');if(!b)return;level=b.getAttribute('data-l');S.store('iv-level',level);R=load(level);renderAll()});
+$('qs').addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;
+  var i=+b.getAttribute('data-q'), v=+b.getAttribute('data-v');
+  if(R[i]===v)delete R[i]; else R[i]=v;
+  save();
+  var card=$('q'+i); card.classList.toggle('rated',!!R[i]);
+  card.querySelectorAll('[data-v]').forEach(function(x){var n=+x.getAttribute('data-v'),on=R[i]===n;x.className=on?'on'+(n<=2?' lo':''):'';x.setAttribute('aria-pressed',on)});
+  renderProg();renderLevels();renderRes();
+});
+$('toRes').onclick=function(){$('res').scrollIntoView({behavior:'smooth',block:'start'})};
+$('reset').onclick=function(){if(!confirm(t('resetQ')))return;R={};save();renderAll()};
+
+S.init({T:T,title:{en:'Interview self-assessment',ar:'تقييم ذاتي للمقابلة'},render:renderAll});
+})();
+</script>
+<script data-goatcounter="https://3okail-blueprint.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
