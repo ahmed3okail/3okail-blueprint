@@ -859,3 +859,11 @@ details.lg-tbl[open] > summary::before{content:'−'}
 .iv-gnote{color:var(--muted);font-size:.85rem;margin-top:2px}
 .iv-meta{margin:-8px 0 12px;font-size:.84rem}
 @media print{.iv-modes,.iv-cand{display:none!important}.iv-note{border:0;padding:0;resize:none}.iv-printing-int .iv-q details{display:none}}
+.iv-fb-only{display:none}
+.iv-fbq{margin:12px 0;break-inside:avoid}
+.iv-fbq small{display:block;color:var(--muted);font-size:.8rem;margin:2px 0}
+.iv-fbq .iv-gnote{margin:4px 0}
+.iv-fbintro{color:var(--muted);font-size:.92rem}
+.iv-fblinks{font-size:.88rem;padding-inline-start:20px}
+@media print{body.iv-fb #qs,body.iv-fb .iv-int-only,body.iv-fb .iv-scale,body.iv-fb .sheet,body.iv-fb .subhero,body.iv-fb .iv-study{display:none!important}body.iv-fb .iv-fb-only{display:block!important}body.iv-fb h2 .iv-fb-only{display:inline!important}}
+@media print{.iv-bar,.iv-bar i,.kpi,.verdict{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

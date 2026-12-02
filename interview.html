@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=24">
+<link rel="stylesheet" href="assets/site.css?v=25">
 </head>
 <body data-page="interview">
 
@@ -88,6 +88,8 @@ en:{pT:'Planning interview assessment',
  rateLI:'Rate the answer', ansI:'Expected answer', notesPh:'Notes on the answer…', toResI:'See the result ↓', resetI:'New candidate', resetQI:'Clear this candidate\'s ratings, notes and details?',
  resTI:'Interview result', resNoneI:'Rate at least one answer to see the result.', kRatedI:'Asked', kWeakI:'Weak (1–2)', gapsTI:'Weak answers', gapsNoneI:'No answers rated 1 or 2.',
  i4:'Recommended for this level.', i3:'Consider: hire at this level with a development plan on the weak topics, or at the level below.', i2:'Not ready for this level. Consider the level below if the basics are solid.', i1:'Not recommended.',
+ printI:'Print interview report (internal)', printFb:'Print feedback for the candidate', printFbH:'The feedback report shows the scores and the answers to work on, with the expected answers and your notes. It leaves out the recommendation and your overall comments.',
+ fbT:'Development report', fbIntro:'Thank you for your time. This report shows how you did by topic and the questions to work on, each with the answer we expected. Use it as a study plan for your next step.', fbQ:'Questions to work on', fbNone:'All your answers were rated 4 or 5. Well done.', fbRate:'Rating', fbNote:'Interviewer note', fbPractice:'Practise again with the self-assessment:',
  recT:'Recommendation', commT:'Overall comments', commPh:'Strengths, concerns, salary or notice period…', partialI:'You rated {a} of {n} questions. The score covers the asked ones only.', unnamed:'Candidate',
  lv:{eng:['ENGINEER','Planning engineer','0 to 4 years. Fundamentals, Primavera P6, updating and basic earned value.'],
      sen:['SENIOR','Senior planning engineer','4 to 8 years. Schedule quality, recovery, earned value analysis and delay basics.'],
@@ -115,6 +117,8 @@ ar:{pT:'تقييم مقابلات مهندسي التخطيط',
  rateLI:'قيّم الإجابة', ansI:'الإجابة المتوقعة', notesPh:'ملاحظات على الإجابة…', toResI:'شوف النتيجة ↓', resetI:'مرشح جديد', resetQI:'تمسح تقييمات وملاحظات وبيانات المرشح ده؟',
  resTI:'نتيجة المقابلة', resNoneI:'قيّم إجابة واحدة على الأقل علشان تظهر النتيجة.', kRatedI:'اتسأل', kWeakI:'ضعيف (1–2)', gapsTI:'الإجابات الضعيفة', gapsNoneI:'مفيش إجابات اتقيّمت 1 أو 2.',
  i4:'يُرشَّح للمستوى ده.', i3:'محتمل: يتعيّن على المستوى ده مع خطة تطوير في المحاور الضعيفة، أو على المستوى اللي قبله.', i2:'مش جاهز للمستوى ده. ممكن المستوى اللي قبله لو الأساسيات قوية.', i1:'لا يُرشَّح.',
+ printI:'اطبع تقرير المقابلة (داخلي)', printFb:'اطبع تقرير التطوير للمرشح', printFbH:'تقرير التطوير بيعرض الدرجات والأسئلة اللي محتاج يطوّرها، ومعاها الإجابات المتوقعة وملاحظاتك. ومن غير التوصية والملاحظات العامة.',
+ fbT:'تقرير التطوير', fbIntro:'شكرًا على وقتك. التقرير ده بيوضح مستواك في كل محور، والأسئلة اللي محتاج تطوّر نفسك فيها ومعاها الإجابة اللي كنا متوقعينها. استخدمه كخطة مذاكرة للخطوة الجاية.', fbQ:'أسئلة محتاج تشتغل عليها', fbNone:'كل إجاباتك اتقيّمت 4 أو 5. شغل ممتاز.', fbRate:'التقييم', fbNote:'ملاحظة المقابِل', fbPractice:'اتمرّن تاني بالتقييم الذاتي:',
  recT:'التوصية', commT:'ملاحظات عامة', commPh:'نقاط القوة، المخاوف، الراتب أو مدة الإخطار…', partialI:'قيّمت {a} من {n} سؤال. النتيجة محسوبة على الأسئلة اللي اتسألت بس.', unnamed:'المرشح',
  lvT:'اختار مستواك', lvP:'كل مستوى بيفترض إنك عارف اللي قبله. تقييماتك بتتحفظ على المتصفح ده بس.',
  lv:{eng:['ENGINEER','مهندس تخطيط','من 0 لـ 4 سنين. الأساسيات و Primavera P6 والتحديث وأساسيات القيمة المكتسبة.'],
@@ -487,29 +491,44 @@ function renderRes(){
   if(int)verdict=P>=75?['good','i4']:P>=55?['mix','i3']:P>=35?['mix','i2']:['bad','i1'];
   else verdict=P>=80?['good','v4']:P>=60?['mix','v3']:P>=40?['mix','v2']:['bad','v1'];
   function k(lbl,val,cls){return '<div class="kpi'+(cls?' '+cls:'')+'"><small>'+esc(lbl)+'</small><b>'+val+'</b></div>'}
-  var h='<h2>'+esc(tk('resT'))+esc(who)+' · '+esc(t('lv')[level][1])+'</h2>';
+  var h='<h2><span class="iv-int-only">'+esc(tk('resT'))+'</span>'+(int?'<span class="iv-fb-only">'+esc(t('fbT'))+'</span>':'')+esc(who)+' · '+esc(t('lv')[level][1])+'</h2>';
   if(int&&(CI.b||CI.d))h+='<p class="hint iv-meta">'+esc([CI.b?t('cBy')+': '+CI.b:'',CI.d?t('cDate')+': '+CI.d:''].filter(Boolean).join(' · '))+'</p>';
   h+='<div class="kpis">'+k(t('kOverall'),P+'%',P>=60?'good':'bad')+k(tk('kRated'),a+' / '+n)+k(t('kStrong'),strong)+k(tk('kWeak'),weak.length,weak.length?'bad':'good')+'</div>';
-  h+=(int?'<h3>'+esc(t('recT'))+'</h3>':'')+'<div class="verdict '+verdict[0]+'">'+esc(t(verdict[1]))+(a<n?' '+esc(tk('partial').replace('{a}',a).replace('{n}',n)):'')+'</div>';
+  h+='<div class="iv-int-only">'+(int?'<h3>'+esc(t('recT'))+'</h3>':'')+'<div class="verdict '+verdict[0]+'">'+esc(t(verdict[1]))+(a<n?' '+esc(tk('partial').replace('{a}',a).replace('{n}',n)):'')+'</div></div>';
   h+='<h3>'+esc(t('byTopic'))+'</h3><div class="iv-tb">';
   var tps=topicsOf(level).filter(function(k){return by[k]}).map(function(k){return [k,pct(by[k])]});
   tps.forEach(function(x){h+='<span>'+esc(tp[x[0]])+'</span><div class="iv-bar"><i class="'+band(x[1])+'" style="width:'+Math.max(x[1],2)+'%"></i></div><b>'+x[1]+'%</b>'});
   h+='</div>';
-  h+='<h3>'+esc(tk('gapsT'))+'</h3>';
+  h+='<div class="iv-int-only"><h3>'+esc(tk('gapsT'))+'</h3>';
   if(weak.length){h+='<ol class="iv-gaps">'+weak.map(function(i){var q=Q[level][i];return '<li><a href="#q'+i+'">'+esc(q[qi])+'</a><small>'+esc(tp[q[0]])+'</small>'+(int&&N[i]?'<div class="iv-gnote">'+esc(N[i])+'</div>':'')+'</li>'}).join('')+'</ol>'}
   else h+='<p class="hint" style="font-size:.9rem">'+esc(tk('gapsNone'))+'</p>';
   if(int)h+=commBox();
+  h+='</div>';
+  var low=tps.slice().sort(function(x,y){return x[1]-y[1]}).slice(0,2).filter(function(x){return x[1]<80}), links=[], seen={};
+  low.forEach(function(x){STUDY[x[0]].forEach(function(s){if(!seen[s[0]]){seen[s[0]]=1;links.push(s)}})});
+  if(int)h+=fbBlock(qi,tp,links);
   else{
-    var low=tps.slice().sort(function(x,y){return x[1]-y[1]}).slice(0,2).filter(function(x){return x[1]<80}), links=[], seen={};
-    low.forEach(function(x){STUDY[x[0]].forEach(function(s){if(!seen[s[0]]){seen[s[0]]=1;links.push(s)}})});
     if(links.length){h+='<h3>'+esc(t('studyT'))+'</h3><div class="iv-study">'+links.map(function(s){return '<a class="pill" href="'+s[0]+'">'+esc(s[1][S.lang]||s[1].en)+'</a>'}).join('')+'</div>'}
   }
-  h+='<div class="iv-study" style="margin-top:18px"><button type="button" class="btn btn-line" id="printBtn">'+esc(t('print'))+'</button></div>';
+  h+='<div class="iv-study" style="margin-top:18px"><button type="button" class="btn btn-line" id="printBtn">'+esc(int?t('printI'):t('print'))+'</button>'+(int?'<button type="button" class="btn btn-primary" id="printFb">'+esc(t('printFb'))+'</button>':'')+'</div>'+(int?'<p class="hint iv-int-only" style="margin:8px 0 0">'+esc(t('printFbH'))+'</p>':'');
   el.innerHTML=h;
   bindComm();
-  $('printBtn').onclick=function(){document.querySelectorAll('.iv-q details').forEach(function(d){d.open=!int});
-    document.body.classList.toggle('iv-printing-int',int);window.print()};
+  function pr(cls){document.querySelectorAll('.iv-q details').forEach(function(d){d.open=!int});
+    document.body.classList.remove('iv-printing-int','iv-fb');if(cls)document.body.classList.add(cls);window.print()}
+  $('printBtn').onclick=function(){pr(int?'iv-printing-int':'')};
+  if(int)$('printFb').onclick=function(){pr('iv-fb')};
 }
+var SITE='https://ahmed3okail.github.io/3okail-blueprint/';
+function fbBlock(qi,tp,links){
+  var ai=qi+2, list=[];
+  Q[level].forEach(function(q,i){if(R[i]&&R[i]<=3)list.push(i)});
+  list.sort(function(x,y){return R[x]-R[y]});
+  var h='<div class="iv-fb-only"><p class="iv-fbintro">'+esc(t('fbIntro'))+'</p><h3>'+esc(t('fbQ'))+'</h3>';
+  if(!list.length)h+='<p>'+esc(t('fbNone'))+'</p>';
+  else h+=list.map(function(i,n){var q=Q[level][i];return '<div class="iv-fbq"><b>'+(n+1)+'. '+esc(q[qi])+'</b><small>'+esc(tp[q[0]])+' · '+esc(t('fbRate'))+' '+R[i]+' / 5</small>'+(N[i]?'<p class="iv-gnote">'+esc(t('fbNote'))+': '+esc(N[i])+'</p>':'')+'<p class="ans">'+esc(q[ai])+'</p></div>'}).join('');
+  if(links.length)h+='<h3>'+esc(t('studyT'))+'</h3><ul class="iv-fblinks">'+links.map(function(s){return '<li>'+esc(s[1][S.lang]||s[1].en)+': <span dir="ltr">'+SITE+s[0]+'</span></li>'}).join('')+'</ul>';
+  h+='<p class="iv-fbintro">'+esc(t('fbPractice'))+' <span dir="ltr">'+SITE+'interview.html</span></p></div>';
+  return h}
 function commBox(){return '<h3>'+esc(t('commT'))+'</h3><textarea class="iv-note iv-comm" id="comm" rows="3" placeholder="'+esc(t('commPh'))+'">'+esc(CM)+'</textarea>'}
 function bindComm(){var c=$('comm');if(c)c.oninput=function(){CM=c.value;save()}}
 function renderAll(){renderModes();renderLevels();renderCand();renderScale();renderQs();renderProg();renderRes()}
