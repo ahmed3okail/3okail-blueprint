@@ -36,9 +36,10 @@
 
 <main>
   <div class="subhero"><div class="wrap">
-    <a class="crumb" href="index.html#labs" data-i="back"></a>
-    <div class="app-kicker"><span class="chip" data-i="kick"></span><span class="chip">PWA</span><span class="chip">Supabase</span><span class="chip">Realtime</span></div>
+    <a class="crumb" href="index.html#injaz" data-i="back"></a>
+    <div class="app-kicker"><span class="chip" data-i="kick"></span></div>
     <h1 data-i="appName"></h1><p data-i="pP"></p>
+    <div class="nextlinks"><a class="btn btn-primary" href="https://injaz.blueprintegypt.com" data-i="open"></a><a class="btn btn-line" href="https://injaz.blueprintegypt.com/pricing" data-i="price"></a><a class="btn btn-line" href="index.html#contact" data-i="demo"></a></div>
   </div></div>
 
   <section id="shot">
@@ -81,10 +82,8 @@
     </div>
   </section>
 
-  <section id="stack">
+  <section id="more">
     <div class="wrap">
-      <div class="sheet reveal"><div><div class="no">04 / STACK</div><h2 data-i="stT"></h2></div><p data-i="stP"></p></div>
-      <div class="svc" id="stk"></div>
       <h3 class="more-t" data-i="moreT"></h3>
       <div class="nextlinks" style="margin-top:10px"><a class="btn btn-line" href="evm.html" data-i="goEvm"></a><a class="btn btn-line" href="delay.html" data-i="goDelay"></a><a class="btn btn-line" href="tender.html" data-i="goTender"></a></div>
       <div class="nextlinks"><a class="btn btn-primary" href="index.html#contact" data-i="goContact"></a><a class="btn btn-line" href="articles.html" data-i="goArt"></a></div>
@@ -98,8 +97,8 @@
   <div class="wrap ft-grid">
     <div class="ft-brand"><a class="brand" href="index.html"><img class="logo-img" src="assets/logo-mark.png" alt="" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a><p data-i="ftTag"></p></div>
     <nav><h4 data-i="ftCo"></h4><a href="index.html#services" data-i="ftSvc"></a><a href="index.html#experience" data-i="ftExp"></a><a href="index.html#contact" data-i="ftCon"></a></nav>
-    <nav><h4 data-i="ftProd"></h4><a href="https://injaz.blueprintegypt.com" data-i="ftApp"></a><a href="index.html#tools" data-i="ftTools"></a><a href="articles.html" data-i="ftIns"></a></nav>
-    <nav><h4 data-i="ftReach"></h4><a href="mailto:info@blueprintegypt.com">info@blueprintegypt.com</a><a href="mailto:sales@blueprintegypt.com">sales@blueprintegypt.com</a><a href="https://wa.me/201146902535" target="_blank" rel="noopener">WhatsApp</a><span data-i="ftLoc"></span></nav>
+    <nav><h4 data-i="ftProd"></h4><a href="app.html" data-i="ftApp"></a><a href="https://injaz.blueprintegypt.com/pricing" data-i="ftPrice"></a><a href="index.html#tools" data-i="ftTools"></a><a href="articles.html" data-i="ftIns"></a></nav>
+    <nav><h4 data-i="ftReach"></h4><a href="mailto:info@blueprintegypt.com">info@blueprintegypt.com</a><a href="mailto:sales@blueprintegypt.com">sales@blueprintegypt.com</a><a href="https://www.linkedin.com/company/blueprint-eg/" target="_blank" rel="noopener">LinkedIn</a><span data-i="ftLoc"></span></nav>
   </div>
   <div class="wrap ft-base"><span>© <span id="yr">2026</span> Blueprint</span><span data-i="tagline"></span></div>
 </footer>
@@ -117,12 +116,10 @@ en:{appName:'Injaz',kick:'A Blueprint product', pP:'A progress tracking system w
  prob2:'We wanted one place where every update is traceable: who entered it, who reviewed it, and when it became official. Only approved updates count toward actual progress.',
  flowT:'Approval workflow', flow:[['Site engineer','Updates % and quantity, adds photos, delay reason and remaining days.'],['Construction manager','Reviews, adjusts with a note, or returns it.'],['Planning','Approves. The update becomes official progress and can no longer be edited.']],
  featT:'What it does', featP:'Built around how a planning team actually works.',
- feats:[['P6 import','Activities, WBS, planned dates and weights imported from a Primavera P6 export (CSV).'],['Mobile updates','Installable app (PWA) for site engineers, with photos and an offline queue.'],['Dashboard','Planned vs actual, SPI, forecast finish, S-curve, top 5 risks and delays by responsibility.'],['Buildings view','A drawing of each building, filled floor by floor with actual progress per trade.'],['Weekly report','One-click A4 PDF for the consultant or for internal use, in English or Arabic.'],['Team workflow','Roles and permissions, push notifications, weekly cut-off reminders and team chat.']],
+ feats:[['P6 import','Activities, WBS, planned dates and weights imported from a Primavera P6 export (CSV).'],['Mobile updates','An app site engineers install on their phones, with photos and an offline queue.'],['Dashboard','Planned vs actual, SPI, forecast finish, S-curve, top 5 risks and delays by responsibility.'],['Buildings view','A drawing of each building, filled floor by floor with actual progress per trade.'],['Weekly report','One-click A4 PDF for the consultant or for internal use, in English or Arabic.'],['Team workflow','Roles and permissions, push notifications, weekly cut-off reminders and team chat.']],
  scrT:'Screens', scrP:'Click any screen to enlarge it.',
  gal:[['dash','Project dashboard'],['bldg','Buildings: floors and trades'],['review','Planning review queue'],['report','Weekly report builder'],['mobile','Site engineer on mobile']],
- stT:'How it is built', stP:'Low-cost, secure, and easy to maintain.',
- stk:[['Frontend','A single-page web app, installable on phones, bilingual with full RTL support.'],['Supabase','PostgreSQL, sign-in, photo storage and live sync between users.'],['Rules in the database','Workflow and permissions are enforced by database triggers and row-level security, not just the screen.'],['Audit trail','Every change keeps its history: original values, reviewer notes and an audit log.']],
- back:'← Our products & tools', moreT:'More tools we built', goEvm:'Earned value lab →', goDelay:'Delay analysis lab →', goTender:'Tender schedule lab →', goContact:'Want a tool like this? Contact us', goArt:'Read our articles →'},
+ open:'Open Injaz', price:'Plans and pricing', demo:'Request a demo', back:'← Home', moreT:'More tools we built', goEvm:'Earned value lab →', goDelay:'Delay analysis lab →', goTender:'Tender schedule lab →', goContact:'Want a tool like this? Contact us', goArt:'Read our articles →'},
 ar:{appName:'إنجاز',kick:'من منتجات Blueprint', pP:'نظام متابعة تقدم صمّمناه وبنيناه لمواقع الإنشاءات. مهندس الموقع يحدّث التقدم من موبايله، ومدير الإنشاءات يراجعه، والتخطيط يعتمده. والإدارة بتشوف التقدم الموزون ولوحات المتابعة والتقارير الأسبوعية من مصدر واحد.',
  note:'كل اللقطات من البيانات التجريبية الموجودة في التطبيق: مشروع وهمي اسمه "Project X". مفيش أي بيانات مشروع حقيقي.',
  k1:'أدوار مستخدمين', k2:'نشاط من برنامج P6', k3:'خطوات اعتماد', k4:'لغات (عربي / إنجليزي)',
@@ -130,16 +127,14 @@ ar:{appName:'إنجاز',kick:'من منتجات Blueprint', pP:'نظام متا
  prob2:'كنا عايزين مكان واحد كل تحديث فيه واضح: مين دخّله، ومين راجعه، وإمتى بقى رسمي. والتحديثات المعتمدة بس هي اللي بتتحسب في التقدم الفعلي.',
  flowT:'خطوات الاعتماد', flow:[['مهندس الموقع','يحدّث النسبة والكمية، ويضيف صور وسبب التأخير والمدة المتبقية.'],['مدير الإنشاءات','يراجع، أو يعدّل مع ملاحظة، أو يرجّع التحديث.'],['التخطيط','يعتمد. التحديث يبقى تقدم رسمي وما ينفعش يتعدل بعد كده.']],
  featT:'بيعمل إيه', featP:'مبني على طريقة شغل فريق التخطيط الحقيقية.',
- feats:[['استيراد من P6','الأنشطة وهيكل WBS والتواريخ المخططة والأوزان بتتسحب من ملف مُصدَّر من Primavera P6 (CSV).'],['تحديث من الموبايل','تطبيق بيتثبت على الموبايل (PWA) لمهندسي الموقع، مع الصور وحفظ التحديثات من غير نت.'],['لوحة المتابعة','المخطط مقابل الفعلي، وSPI، وتاريخ الإنهاء المتوقع، ومنحنى S، وأعلى 5 مخاطر، والتأخيرات حسب المسؤول.'],['شاشة المباني','رسمة لكل مبنى بتتملى دور بدور بالتقدم الفعلي لكل تخصص.'],['التقرير الأسبوعي','PDF مقاس A4 بضغطة واحدة، للاستشاري أو للاستخدام الداخلي، بالعربي أو الإنجليزي.'],['شغل الفريق','أدوار وصلاحيات، وإشعارات على الموبايل، وتذكير بموعد التحديث الأسبوعي، وشات للفريق.']],
+ feats:[['استيراد من P6','الأنشطة وهيكل WBS والتواريخ المخططة والأوزان بتتسحب من ملف مُصدَّر من Primavera P6 (CSV).'],['تحديث من الموبايل','تطبيق بيتثبت على موبايل مهندسي الموقع، مع الصور وحفظ التحديثات من غير نت.'],['لوحة المتابعة','المخطط مقابل الفعلي، وSPI، وتاريخ الإنهاء المتوقع، ومنحنى S، وأعلى 5 مخاطر، والتأخيرات حسب المسؤول.'],['شاشة المباني','رسمة لكل مبنى بتتملى دور بدور بالتقدم الفعلي لكل تخصص.'],['التقرير الأسبوعي','PDF مقاس A4 بضغطة واحدة، للاستشاري أو للاستخدام الداخلي، بالعربي أو الإنجليزي.'],['شغل الفريق','أدوار وصلاحيات، وإشعارات على الموبايل، وتذكير بموعد التحديث الأسبوعي، وشات للفريق.']],
  scrT:'الشاشات', scrP:'دوس على أي شاشة علشان تكبّرها.',
  gal:[['dash','لوحة متابعة المشروع'],['bldg','المباني: الأدوار والتخصصات'],['review','قائمة مراجعة التخطيط'],['report','إعداد التقرير الأسبوعي'],['mobile','مهندس الموقع على الموبايل']],
- stT:'اتبنى إزاي', stP:'تكلفة قليلة، وآمن، وسهل في الصيانة.',
- stk:[['الواجهة','تطبيق ويب بصفحة واحدة، بيتثبت على الموبايل، وبلغتين مع دعم كامل للعربي.'],['Supabase','قاعدة بيانات PostgreSQL، وتسجيل دخول، وتخزين الصور، ومزامنة لحظية بين المستخدمين.'],['القواعد جوه قاعدة البيانات','خطوات الاعتماد والصلاحيات متطبقة في قاعدة البيانات نفسها مش في الشاشة بس.'],['سجل كامل','كل تعديل محفوظ تاريخه: القيم الأصلية، وملاحظات المراجع، وسجل تدقيق.']],
- back:'→ منتجاتنا وأدواتنا', moreT:'أدوات تانية طورناها', goEvm:'← أداة القيمة المكتسبة', goDelay:'← أداة تحليل التأخير', goTender:'← أداة برنامج المناقصة', goContact:'عايز أداة زي دي؟ تواصل معانا', goArt:'← اقرأ مقالاتنا'}};
+ open:'افتح إنجاز', price:'الباقات والأسعار', demo:'اطلب عرضًا تجريبيًا', back:'→ الرئيسية', moreT:'أدوات تانية طورناها', goEvm:'← أداة القيمة المكتسبة', goDelay:'← أداة تحليل التأخير', goTender:'← أداة برنامج المناقصة', goContact:'عايز أداة زي دي؟ تواصل معانا', goArt:'← اقرأ مقالاتنا'}};
 function cards(id,arr){$(id).innerHTML=arr.map(function(m,i){return '<div class="panel reveal in"><div class="no2">0'+(i+1)+'</div><h3>'+esc(m[0])+'</h3><p>'+esc(m[1])+'</p></div>'}).join('')}
 function render(){
   $('flow').innerHTML=t('flow').map(function(f,i){return '<li><b>'+(i+1)+'</b><div><h4>'+esc(f[0])+'</h4><p>'+esc(f[1])+'</p></div></li>'}).join('');
-  cards('feats',t('feats')); cards('stk',t('stk'));
+  cards('feats',t('feats'));
   $('gal').innerHTML=t('gal').map(function(g,i){return '<button type="button" class="shot'+(g[0]==='mobile'?' tall':'')+'" data-src="assets/app/'+g[0]+'.jpg"><img src="assets/app/'+g[0]+'.jpg" alt="'+esc(g[1])+'" loading="lazy"><span>'+esc(g[1])+'</span></button>'}).join('');
 }
 $('gal').addEventListener('click',function(e){var b=e.target.closest('[data-src]');if(!b)return;$('lbImg').src=b.getAttribute('data-src');$('lbImg').alt=b.querySelector('img').alt;$('lb').hidden=false;document.body.style.overflow='hidden'});

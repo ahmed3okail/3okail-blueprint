@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=25">
-<link rel="stylesheet" href="assets/home.css?v=1">
+<link rel="stylesheet" href="assets/home.css?v=2">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Blueprint","slogan":"Engineering Meets Technology","url":"https://blueprintegypt.com/","logo":"https://blueprintegypt.com/assets/logo-mark.png","image":"https://blueprintegypt.com/assets/og.jpg","description":"Engineering technology firm in Cairo: planning and scheduling, project controls, delay analysis and EOT claims, and Injaz, software for tracking site progress.","email":"mailto:info@blueprintegypt.com","telephone":"+201146902535","address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"areaServed":["EG","SA","AE"],"knowsAbout":["Primavera P6","Planning and scheduling","Earned value management","Cost control","Delay analysis","Extension of Time claims","FIDIC","Construction software"],"founder":{"@type":"Person","name":"Ahmed Abd El-Basset AbuOkail","sameAs":["https://www.linkedin.com/in/ahmed-abd-al-basset"]}}
+{"@context":"https://schema.org","@type":"Organization","name":"Blueprint","slogan":"Engineering Meets Technology","url":"https://blueprintegypt.com/","logo":"https://blueprintegypt.com/assets/logo-mark.png","image":"https://blueprintegypt.com/assets/og.jpg","description":"Engineering technology firm in Cairo: planning and scheduling, project controls, delay analysis and EOT claims, and Injaz, software for tracking site progress.","email":"mailto:info@blueprintegypt.com","sameAs":["https://www.linkedin.com/company/blueprint-eg/"],"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"areaServed":["EG","SA","AE"],"knowsAbout":["Primavera P6","Planning and scheduling","Earned value management","Cost control","Delay analysis","Extension of Time claims","FIDIC","Construction software"],"founder":{"@type":"Person","name":"Ahmed Abd El-Basset AbuOkail","sameAs":["https://www.linkedin.com/in/ahmed-abd-al-basset"]}}
 </script>
 </head>
 <body data-page="home">
@@ -91,7 +91,7 @@
         <h2 class="h-title" data-i="prodT"></h2>
         <p class="h-body" data-i="prodP"></p>
         <ul class="h-ticks" id="prodPts"></ul>
-        <a class="h-btn h-btn-main" href="https://injaz.blueprintegypt.com" data-i="prodGo"></a>
+        <div class="h-cta"><a class="h-btn h-btn-main" href="https://injaz.blueprintegypt.com" data-i="prodGo"></a><a class="h-btn h-btn-line" href="https://injaz.blueprintegypt.com/pricing" data-i="prodPrice"></a></div>
       </div>
       <a class="h-shot" href="https://injaz.blueprintegypt.com"><img src="assets/app/dash.jpg?v=3" alt="Injaz project dashboard with demo data" width="1600" height="1000" loading="lazy"></a>
     </div>
@@ -108,12 +108,7 @@
     <div class="wrap">
       <h2 class="h-title" data-i="expT"></h2>
       <p class="h-intro" data-i="expP"></p>
-      <div class="h-reg-wrap">
-        <table class="h-reg">
-          <thead><tr><th data-i="thProj"></th><th data-i="thType"></th><th data-i="thScope"></th><th data-i="thOut"></th></tr></thead>
-          <tbody id="reg"></tbody>
-        </table>
-      </div>
+      <div class="h-cases" id="reg"></div>
     </div>
   </section>
 
@@ -140,8 +135,7 @@
         <ul class="h-reach">
           <li><span data-i="lEmail"></span><a href="mailto:info@blueprintegypt.com">info@blueprintegypt.com</a></li>
           <li><span data-i="lSales"></span><a href="mailto:sales@blueprintegypt.com">sales@blueprintegypt.com</a></li>
-          <li><span data-i="lWa"></span><a href="https://wa.me/201146902535" target="_blank" rel="noopener" dir="ltr">+20 114 690 2535</a></li>
-          <li><span data-i="lIn"></span><a href="https://www.linkedin.com/in/ahmed-abd-al-basset" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><span data-i="lIn"></span><a href="https://www.linkedin.com/company/blueprint-eg/" target="_blank" rel="noopener">Blueprint</a></li>
           <li><span data-i="lOff"></span><b data-i="lOffV"></b></li>
         </ul>
       </div>
@@ -162,8 +156,8 @@
   <div class="wrap ft-grid">
     <div class="ft-brand"><a class="brand" href="index.html"><img class="logo-img" src="assets/logo-mark.png" alt="" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a><p data-i="ftTag"></p></div>
     <nav><h4 data-i="ftCo"></h4><a href="index.html#services" data-i="ftSvc"></a><a href="index.html#experience" data-i="ftExp"></a><a href="index.html#contact" data-i="ftCon"></a></nav>
-    <nav><h4 data-i="ftProd"></h4><a href="https://injaz.blueprintegypt.com" data-i="ftApp"></a><a href="index.html#tools" data-i="ftTools"></a><a href="articles.html" data-i="ftIns"></a></nav>
-    <nav><h4 data-i="ftReach"></h4><a href="mailto:info@blueprintegypt.com">info@blueprintegypt.com</a><a href="mailto:sales@blueprintegypt.com">sales@blueprintegypt.com</a><a href="https://wa.me/201146902535" target="_blank" rel="noopener">WhatsApp</a><span data-i="ftLoc"></span></nav>
+    <nav><h4 data-i="ftProd"></h4><a href="app.html" data-i="ftApp"></a><a href="https://injaz.blueprintegypt.com/pricing" data-i="ftPrice"></a><a href="index.html#tools" data-i="ftTools"></a><a href="articles.html" data-i="ftIns"></a></nav>
+    <nav><h4 data-i="ftReach"></h4><a href="mailto:info@blueprintegypt.com">info@blueprintegypt.com</a><a href="mailto:sales@blueprintegypt.com">sales@blueprintegypt.com</a><a href="https://www.linkedin.com/company/blueprint-eg/" target="_blank" rel="noopener">LinkedIn</a><span data-i="ftLoc"></span></nav>
   </div>
   <div class="wrap ft-base"><span>© <span id="yr">2026</span> Blueprint</span><span data-i="tagline"></span></div>
 </footer>
@@ -199,16 +193,16 @@ en:{
  prodK:'Our product', prodT:'Injaz: site progress to management report, in one flow',
  prodP:'Injaz connects the site engineer, the construction manager and the planning team in one approval flow. Only approved progress counts, so the report management reads is the one everyone agreed on.',
  prodPts:['Imports activities and weights from Primavera P6','Site updates from the phone, with photos and delay reasons','Three-step approval: site, construction manager, planning','Live dashboard and a one-click weekly report in Arabic or English'],
- prodGo:'Open Injaz',
+ prodGo:'Open Injaz', prodPrice:'Plans and pricing',
  howT:'How we work',
  steps:[['Understand','We review your contract, schedule, reports and how data moves between site and office.'],['Structure','We set up the baseline, the controls and a reporting rhythm everyone can keep.'],['Digitise','We move site updates onto Injaz and dashboards, so figures arrive on time and in one format.'],['Improve','Monthly reviews of performance, risks and delays, with corrective actions agreed early.']],
  expT:'Project experience',
  expP:'Work our team has delivered on previous projects. Blueprint was founded by Ahmed AbuOkail, a planning and project control engineer with experience across commercial, infrastructure and residential projects.',
- thProj:'Project', thType:'Type', thScope:'Our scope', thOut:'Outcome',
- reg:[['Taj Ville Mall','Commercial','P6 schedule, updates and mitigation plan','15-day EOT secured on a 6-month contract'],
-      ['Water treatment plant, Luxor','Infrastructure','Detailed P6 schedule, EVM and delay analysis','3-month EOT secured'],
-      ['The Central Park','Residential','Quantity surveys and subcontractor billing review','EGP 5M+ in quantity differences recovered'],
-      ['Sarai Club House','Hospitality','Baseline, monthly reports and cost reporting','Budget, actuals and forecasts reported monthly']],
+ thScope:'Our scope',
+ reg:[['Taj Ville Mall','Commercial mall','15 days','Extension of time secured on a 6-month contract','P6 schedule, periodic updates and mitigation plan'],
+      ['Water treatment plant, Luxor','Infrastructure','3 months','Extension of time secured','Detailed P6 schedule, earned value and delay analysis'],
+      ['The Central Park','Residential','EGP 5M+','Quantity differences recovered in payment certificates','Quantity surveys and subcontractor billing review'],
+      ['Sarai Club House','Hospitality','Monthly','Budget, actuals and forecasts reported to management','P6 baseline, progress reports and cost control']],
  toolT:'Free tools for planners', toolP:'Interactive tools we built that anyone on a planning team can use in the browser.',
  tools:[['evm.html','Earned value calculator','Enter budget, planned, earned and actual values and get SPI, CPI, variances and forecasts.'],
         ['delay.html','Delay analysis lab','Insert a delay as a fragnet and see whether it moves the critical path and earns an EOT.'],
@@ -219,10 +213,10 @@ en:{
  ins:[['article-tender.html','Tender schedules','How to prepare a tender schedule: the four parts to submit'],['article-tia.html','Delay analysis','Time Impact Analysis, step by step: how to prove an EOT'],['article-evm.html','Earned value','SPI and CPI: what management really needs to know']],
  conT:'Tell us about your project',
  conP:'Send us the project type, its stage and what you need. We reply within one working day.',
- lEmail:'General',lSales:'Sales', lWa:'WhatsApp', lIn:'Founder', lOff:'Office', lOffV:'Cairo, Egypt',
+ lEmail:'General',lSales:'Sales', lIn:'LinkedIn', lOff:'Office', lOffV:'Cairo, Egypt',
  fName:'Full name', fCo:'Company', fEmail:'Work email', fNeed:'What do you need?', fMsg:'Project details',
  needs:['Planning and scheduling','Project controls and reporting','Delay analysis or EOT claim','Injaz demo','Something else'],
- fSend:'Send request', fSending:'Sending…', fOk:'Request sent. We will reply by email within one working day.', fErr:'The request did not send. Email us at sales@blueprintegypt.com or message us on WhatsApp.'
+ fSend:'Send request', fSending:'Sending…', fOk:'Request sent. We will reply by email within one working day.', fErr:'The request did not send. Email us at sales@blueprintegypt.com.'
 },
 ar:{
  where:'شركة تكنولوجيا هندسية في القاهرة، نخدم مصر والخليج',
@@ -249,16 +243,16 @@ ar:{
  prodK:'منتجنا', prodT:'إنجاز: من تقدم الموقع إلى تقرير الإدارة في مسار واحد',
  prodP:'يربط إنجاز مهندس الموقع ومدير الإنشاءات وفريق التخطيط في مسار اعتماد واحد. التقدم المعتمد فقط هو الذي يُحسب، فيكون التقرير الذي تقرؤه الإدارة هو الرقم الذي اتفق عليه الجميع.',
  prodPts:['يستورد الأنشطة والأوزان من Primavera P6','تحديث الموقع من الموبايل بالصور وأسباب التأخير','اعتماد على ثلاث خطوات: الموقع، مدير الإنشاءات، التخطيط','لوحة متابعة لحظية وتقرير أسبوعي بضغطة واحدة بالعربية أو الإنجليزية'],
- prodGo:'افتح إنجاز',
+ prodGo:'افتح إنجاز', prodPrice:'الباقات والأسعار',
  howT:'طريقة عملنا',
  steps:[['نفهم','نراجع العقد والبرنامج الزمني والتقارير وطريقة انتقال البيانات بين الموقع والمكتب.'],['ننظم','نُعد البرنامج الأساسي وأدوات المراقبة وإيقاع تقارير يمكن للجميع الالتزام به.'],['نرقمن','ننقل تحديثات الموقع إلى إنجاز ولوحات المتابعة، فتصل الأرقام في موعدها وبصيغة واحدة.'],['نحسّن','مراجعات شهرية للأداء والمخاطر والتأخيرات، مع اتفاق مبكر على الإجراءات التصحيحية.']],
  expT:'خبرات المشروعات',
  expP:'أعمال نفذها فريقنا في مشروعات سابقة. أسس Blueprint المهندس أحمد أبوعقيل، مهندس تخطيط ومراقبة مشروعات بخبرة في المشروعات التجارية والبنية التحتية والسكنية.',
- thProj:'المشروع', thType:'النوع', thScope:'نطاق عملنا', thOut:'النتيجة',
- reg:[['Taj Ville Mall','تجاري','برنامج P6 وتحديثاته وخطة تصحيحية','تمديد 15 يومًا لعقد مدته 6 أشهر'],
-      ['محطة معالجة مياه، الأقصر','بنية تحتية','برنامج P6 تفصيلي وقيمة مكتسبة وتحليل تأخير','تمديد مدة 3 أشهر'],
-      ['The Central Park','سكني','حصر كميات ومراجعة مستخلصات مقاولي الباطن','استرداد فروق كميات تتجاوز 5 ملايين جنيه'],
-      ['Sarai Club House','ضيافة','برنامج أساسي وتقارير شهرية وتقارير تكلفة','تقارير شهرية للميزانية والفعلي والتوقعات']],
+ thScope:'نطاق عملنا',
+ reg:[['Taj Ville Mall','مول تجاري','15 يومًا','تمديد مدة لعقد مدته 6 أشهر','برنامج P6 وتحديثاته الدورية وخطة تصحيحية'],
+      ['محطة معالجة مياه، الأقصر','بنية تحتية','3 أشهر','تمديد مدة تم اعتماده','برنامج P6 تفصيلي وقيمة مكتسبة وتحليل تأخير'],
+      ['The Central Park','سكني','+5 مليون ج','فروق كميات تم استردادها في المستخلصات','حصر كميات ومراجعة مستخلصات مقاولي الباطن'],
+      ['Sarai Club House','ضيافة','شهريًا','تقارير الميزانية والفعلي والتوقعات للإدارة','برنامج أساسي على P6 وتقارير تقدم ومراقبة تكاليف']],
  toolT:'أدوات مجانية للمخططين', toolP:'أدوات تفاعلية بنيناها يستطيع أي عضو في فريق التخطيط استخدامها من المتصفح.',
  tools:[['evm.html','حاسبة القيمة المكتسبة','أدخل الميزانية والقيم المخططة والمكتسبة والفعلية واحصل على SPI و CPI والانحرافات والتوقعات.'],
         ['delay.html','أداة تحليل التأخير','أضف تأخيرًا كـ Fragnet وشاهد هل يحرك المسار الحرج ويستحق تمديد مدة.'],
@@ -269,10 +263,10 @@ ar:{
  ins:[['article-tender.html','برامج المناقصات','إزاي تجهّز برنامج المناقصة: الأربع حاجات اللي تقدّمها'],['article-tia.html','تحليل التأخير','تحليل الأثر الزمني خطوة بخطوة: إزاي تثبت استحقاق تمديد المدة'],['article-evm.html','القيمة المكتسبة','SPI و CPI: إيه اللي الإدارة محتاجة تعرفه فعلاً']],
  conT:'حدثنا عن مشروعك',
  conP:'أرسل لنا نوع المشروع ومرحلته وما تحتاجه. نرد خلال يوم عمل واحد.',
- lEmail:'استفسارات عامة',lSales:'المبيعات', lWa:'واتساب', lIn:'المؤسس', lOff:'المكتب', lOffV:'القاهرة، مصر',
+ lEmail:'استفسارات عامة',lSales:'المبيعات', lIn:'لينكدإن', lOff:'المكتب', lOffV:'القاهرة، مصر',
  fName:'الاسم بالكامل', fCo:'الشركة', fEmail:'بريد العمل', fNeed:'ماذا تحتاج؟', fMsg:'تفاصيل المشروع',
  needs:['التخطيط والجدولة','مراقبة المشروعات والتقارير','تحليل تأخير أو مطالبة تمديد مدة','عرض تجريبي لإنجاز','شيء آخر'],
- fSend:'أرسل الطلب', fSending:'جارٍ الإرسال…', fOk:'تم إرسال طلبك. سنرد بالبريد خلال يوم عمل واحد.', fErr:'لم يتم الإرسال. راسلنا على sales@blueprintegypt.com أو عبر واتساب.'
+ fSend:'أرسل الطلب', fSending:'جارٍ الإرسال…', fOk:'تم إرسال طلبك. سنرد بالبريد خلال يوم عمل واحد.', fErr:'لم يتم الإرسال. راسلنا على sales@blueprintegypt.com.'
 }};
 
 /* hero: the engagement drawn as a schedule. Bars are [label, start month, duration, done]; RTL mirrors the chart */
@@ -297,7 +291,7 @@ function render(){
   $('who').innerHTML=t('who').map(function(w){return '<li>'+esc(w)+'</li>'}).join('');
   $('prodPts').innerHTML=t('prodPts').map(function(p){return '<li>'+esc(p)+'</li>'}).join('');
   $('steps').innerHTML=t('steps').map(function(s){return '<li><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></li>'}).join('');
-  $('reg').innerHTML=t('reg').map(function(r){return '<tr><th scope="row">'+esc(r[0])+'</th><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td class="h-out">'+esc(r[3])+'</td></tr>'}).join('');
+  $('reg').innerHTML=t('reg').map(function(r){return '<article class="h-case"><header><h3>'+esc(r[0])+'</h3><span>'+esc(r[1])+'</span></header><p class="h-fig">'+esc(r[2])+'</p><p class="h-figl">'+esc(r[3])+'</p><p class="h-scope"><b>'+esc(t('thScope'))+'</b>'+esc(r[4])+'</p></article>'}).join('');
   $('toolList').innerHTML=t('tools').map(function(x){return '<a class="h-tool" href="'+x[0]+'"><h3>'+esc(x[1])+'</h3><p>'+esc(x[2])+'</p></a>'}).join('');
   $('ins').innerHTML=t('ins').map(function(x){return '<a class="h-art" href="'+x[0]+'"><span>'+esc(x[1])+'</span><h3>'+esc(x[2])+'</h3></a>'}).join('');
   var sel=$('fNeed'), cur=sel.selectedIndex;

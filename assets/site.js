@@ -7,13 +7,13 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function $(id){return document.getElementById(id)}
 
 var C={
- en:{coT:'Where our founder has worked',toolT:'Tools we use',langBtn:'العربية',nav:['Services','Injaz','Experience','Free tools','Insights','Contact'],fullName:'Ahmed Abd El-Basset AbuOkail',tagline:'Engineering Meets Technology',titleSfx:'Engineering Meets Technology',home:'← Home',
-   ftTag:'Planning, project controls and construction software for Egypt and the GCC.',ftCo:'Company',ftSvc:'Services',ftExp:'Experience',ftCon:'Contact',ftProd:'Products',ftApp:'Injaz',ftTools:'Free tools',ftIns:'Insights',ftReach:'Get in touch',ftLoc:'Cairo, Egypt'},
- ar:{coT:'شركات عمل بها المؤسس',toolT:'الأدوات التي نستخدمها',langBtn:'English',nav:['الخدمات','إنجاز','الخبرات','أدوات مجانية','مقالات','تواصل'],fullName:'أحمد عبد الباسط أبوعقيل',tagline:'الهندسة تلتقي بالتكنولوجيا',titleSfx:'الهندسة تلتقي بالتكنولوجيا',home:'→ الرئيسية',
-   ftTag:'تخطيط ومراقبة مشروعات وبرمجيات إنشاءات لمصر والخليج.',ftCo:'الشركة',ftSvc:'الخدمات',ftExp:'الخبرات',ftCon:'تواصل',ftProd:'المنتجات',ftApp:'إنجاز',ftTools:'أدوات مجانية',ftIns:'مقالات',ftReach:'تواصل معنا',ftLoc:'القاهرة، مصر'}
+ en:{coT:'Where our founder has worked',toolT:'Tools we use',langBtn:'العربية',nav:['Services','Injaz','Pricing','Experience','Free tools','Insights','Contact'],fullName:'Ahmed Abd El-Basset AbuOkail',tagline:'Engineering Meets Technology',titleSfx:'Engineering Meets Technology',home:'← Home',
+   ftTag:'Planning, project controls and construction software for Egypt and the GCC.',ftCo:'Company',ftSvc:'Services',ftExp:'Experience',ftCon:'Contact',ftProd:'Products',ftApp:'Injaz',ftPrice:'Injaz plans and pricing',ftTools:'Free tools',ftIns:'Insights',ftReach:'Get in touch',ftLoc:'Cairo, Egypt'},
+ ar:{coT:'شركات عمل بها المؤسس',toolT:'الأدوات التي نستخدمها',langBtn:'English',nav:['الخدمات','إنجاز','الأسعار','الخبرات','أدوات مجانية','مقالات','تواصل'],fullName:'أحمد عبد الباسط أبوعقيل',tagline:'الهندسة تلتقي بالتكنولوجيا',titleSfx:'الهندسة تلتقي بالتكنولوجيا',home:'→ الرئيسية',
+   ftTag:'تخطيط ومراقبة مشروعات وبرمجيات إنشاءات لمصر والخليج.',ftCo:'الشركة',ftSvc:'الخدمات',ftExp:'الخبرات',ftCon:'تواصل',ftProd:'المنتجات',ftApp:'إنجاز',ftPrice:'باقات وأسعار إنجاز',ftTools:'أدوات مجانية',ftIns:'مقالات',ftReach:'تواصل معنا',ftLoc:'القاهرة، مصر'}
 };
 var NO_AR={PROFILE:'الملف الشخصي',ABOUT:'من نحن',FOUNDER:'المؤسس',PRODUCTS:'المنتجات','TRACK RECORD':'سابقة الأعمال',SERVICES:'الخدمات',PROJECTS:'المشروعات',TOOLS:'الأدوات',CONTACT:'تواصل',PROBLEM:'المشكلة',FEATURES:'المميزات',SCREENS:'الشاشات',STACK:'التقنيات',SCHEDULE:'الجدول الزمني',WBS:'هيكل تجزئة العمل',TRAINING:'التدريب',NOTES:'ملاحظات','NOT FOUND':'غير موجودة','END OF DRAWING SET':'نهاية الصفحة',DWG:'لوحة',REV:'إصدار'};
-var NAV=[['index.html#services','home'],['https://injaz.blueprintegypt.com','app'],['index.html#experience',''],['index.html#tools','evm delay tender logic interview'],['articles.html','articles'],['index.html#contact','']];
+var NAV=[['index.html#services','home'],['app.html','app'],['https://injaz.blueprintegypt.com/pricing',''],['index.html#experience',''],['index.html#tools','evm delay tender logic interview'],['articles.html','articles'],['index.html#contact','']];
 var page=null, lang='en';
 
 var TOOLS=[['p6','Primavera P6'],['excel','Excel'],['powerbi','Power BI'],['autocad','AutoCAD'],['word','Word'],['powerpoint','PowerPoint'],['ai',{en:'AI tools',ar:'أدوات AI'}]];
