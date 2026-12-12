@@ -13,7 +13,7 @@ var C={
    ftTag:'تخطيط ومراقبة مشروعات وبرمجيات إنشاءات لمصر والخليج.',ftCo:'الشركة',ftSvc:'الخدمات',ftExp:'الخبرات',ftCon:'تواصل',ftProd:'المنتجات',ftApp:'إنجاز',ftTools:'أدوات مجانية',ftIns:'مقالات',ftReach:'تواصل معنا',ftLoc:'القاهرة، مصر'}
 };
 var NO_AR={PROFILE:'الملف الشخصي',ABOUT:'من نحن',FOUNDER:'المؤسس',PRODUCTS:'المنتجات','TRACK RECORD':'سابقة الأعمال',SERVICES:'الخدمات',PROJECTS:'المشروعات',TOOLS:'الأدوات',CONTACT:'تواصل',PROBLEM:'المشكلة',FEATURES:'المميزات',SCREENS:'الشاشات',STACK:'التقنيات',SCHEDULE:'الجدول الزمني',WBS:'هيكل تجزئة العمل',TRAINING:'التدريب',NOTES:'ملاحظات','NOT FOUND':'غير موجودة','END OF DRAWING SET':'نهاية الصفحة',DWG:'لوحة',REV:'إصدار'};
-var NAV=[['index.html#services','home'],['app.html','app'],['index.html#experience',''],['index.html#tools','evm delay tender logic interview'],['articles.html','articles'],['index.html#contact','']];
+var NAV=[['index.html#services','home'],['https://injaz.blueprintegypt.com','app'],['index.html#experience',''],['index.html#tools','evm delay tender logic interview'],['articles.html','articles'],['index.html#contact','']];
 var page=null, lang='en';
 
 var TOOLS=[['p6','Primavera P6'],['excel','Excel'],['powerbi','Power BI'],['autocad','AutoCAD'],['word','Word'],['powerpoint','PowerPoint'],['ai',{en:'AI tools',ar:'أدوات AI'}]];
