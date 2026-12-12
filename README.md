@@ -7,7 +7,7 @@ A static, bilingual (English / Arabic RTL) site with light/dark mode. No build s
 | Page | What it has |
 |---|---|
 | `about.html` | About: who we are, vision, mission, promise, identity, 7 values, strategy, markets |
-| `index.html` | Company homepage: hero schedule, capabilities, services, Injaz, process, project experience, free tools, insights, contact form. Home styles in `assets/home.css` |
+| `index.html` | Company homepage: hero schedule, capabilities, services, Injaz, process, free tools, insights, contact form. Home styles in `assets/home.css` |
 | `evm.html` | Earned value lab: sliders drive an S-curve, SPI/CPI/EAC |
 | `delay.html` | Delay analysis lab: insert a delay, see the critical path and EOT entitlement |
 | `tender.html` | Tender schedule lab: BOQ to schedule, critical path, S-curve and monthly cash flow |
@@ -38,4 +38,4 @@ Custom domain: the `CNAME` file holds `blueprintegypt.com`. In Settings → Page
 The old address `https://ahmed3okail.github.io/3okail-blueprint/` redirects to the domain automatically.
 
 ## Editing content
-Each page keeps its text in a `T` object (English `en`, Arabic `ar`) in the script at the bottom of the page. Homepage services, experience rows and tools are in the `T` object of `index.html`. Menu labels are in `assets/site.js`.
+Each page keeps its text in a `T` object (English `en`, Arabic `ar`) in the script at the bottom of the page. Homepage services and tools are in the `T` object of `index.html`. Menu labels are in `assets/site.js`.
