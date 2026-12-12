@@ -7,11 +7,13 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function $(id){return document.getElementById(id)}
 
 var C={
- en:{coT:'Where our founder has worked',toolT:'Tools we use',langBtn:'العربية',nav:['Home','Founder','Products','Articles','Contact'],fullName:'Ahmed Abd El-Basset AbuOkail',tagline:'Engineering Meets Technology',titleSfx:'Engineering Meets Technology',home:'← Home'},
- ar:{coT:'شركات اشتغل فيها المؤسس',toolT:'الأدوات اللي بنستخدمها',langBtn:'English',nav:['الرئيسية','المؤسس','منتجاتنا','مقالات','تواصل'],fullName:'أحمد عبد الباسط أبوعقيل',tagline:'الهندسة تلتقي بالتكنولوجيا',titleSfx:'الهندسة تلتقي بالتكنولوجيا',home:'→ الرئيسية'}
+ en:{coT:'Where our founder has worked',toolT:'Tools we use',langBtn:'العربية',nav:['Services','Injaz','Experience','Free tools','Insights','Contact'],fullName:'Ahmed Abd El-Basset AbuOkail',tagline:'Engineering Meets Technology',titleSfx:'Engineering Meets Technology',home:'← Home',
+   ftTag:'Planning, project controls and construction software for Egypt and the GCC.',ftCo:'Company',ftSvc:'Services',ftExp:'Experience',ftCon:'Contact',ftProd:'Products',ftApp:'Injaz',ftTools:'Free tools',ftIns:'Insights',ftReach:'Get in touch',ftLoc:'Cairo, Egypt'},
+ ar:{coT:'شركات عمل بها المؤسس',toolT:'الأدوات التي نستخدمها',langBtn:'English',nav:['الخدمات','إنجاز','الخبرات','أدوات مجانية','مقالات','تواصل'],fullName:'أحمد عبد الباسط أبوعقيل',tagline:'الهندسة تلتقي بالتكنولوجيا',titleSfx:'الهندسة تلتقي بالتكنولوجيا',home:'→ الرئيسية',
+   ftTag:'تخطيط ومراقبة مشروعات وبرمجيات إنشاءات لمصر والخليج.',ftCo:'الشركة',ftSvc:'الخدمات',ftExp:'الخبرات',ftCon:'تواصل',ftProd:'المنتجات',ftApp:'إنجاز',ftTools:'أدوات مجانية',ftIns:'مقالات',ftReach:'تواصل معنا',ftLoc:'القاهرة، مصر'}
 };
 var NO_AR={PROFILE:'الملف الشخصي',ABOUT:'من نحن',FOUNDER:'المؤسس',PRODUCTS:'المنتجات','TRACK RECORD':'سابقة الأعمال',SERVICES:'الخدمات',PROJECTS:'المشروعات',TOOLS:'الأدوات',CONTACT:'تواصل',PROBLEM:'المشكلة',FEATURES:'المميزات',SCREENS:'الشاشات',STACK:'التقنيات',SCHEDULE:'الجدول الزمني',WBS:'هيكل تجزئة العمل',TRAINING:'التدريب',NOTES:'ملاحظات','NOT FOUND':'غير موجودة','END OF DRAWING SET':'نهاية الصفحة',DWG:'لوحة',REV:'إصدار'};
-var NAV=[['index.html','home'],['career.html','career'],['index.html#labs','app evm delay tender logic interview'],['articles.html','articles'],['index.html#contact','contact']];
+var NAV=[['index.html#services','home'],['app.html','app'],['index.html#experience',''],['index.html#tools','evm delay tender logic interview'],['articles.html','articles'],['index.html#contact','']];
 var page=null, lang='en';
 
 var TOOLS=[['p6','Primavera P6'],['excel','Excel'],['powerbi','Power BI'],['autocad','AutoCAD'],['word','Word'],['powerpoint','PowerPoint'],['ai',{en:'AI tools',ar:'أدوات AI'}]];
@@ -45,7 +47,7 @@ var Site={
    document.querySelectorAll('.no,.no-l').forEach(function(el){var en=el.getAttribute('data-en');if(!en){en=el.textContent;el.setAttribute('data-en',en)}el.textContent=l==='ar'?en.replace(/[A-Z]{2,}(?: [A-Z]{2,})*/g,function(w){return NO_AR[w]||w}):en});
    $('langBtn').textContent=t('langBtn');
    var cur=document.body.getAttribute('data-page');
-   $('nav').innerHTML=NAV.map(function(n,i){return '<a href="'+n[0]+'"'+(n[1].split(' ').indexOf(cur)>=0?' class="cur" aria-current="page"':'')+'><span class="n">0'+(i+1)+'</span>'+esc(t('nav')[i])+'</a>'}).join('');
+   $('nav').innerHTML=NAV.map(function(n,i){return '<a href="'+n[0]+'"'+(cur!=='home'&&n[1]&&n[1].split(' ').indexOf(cur)>=0?' class="cur" aria-current="page"':'')+'>'+esc(t('nav')[i])+'</a>'}).join('');
    Site.brands();
    if(page.render)page.render(l);
  },
@@ -59,8 +61,6 @@ var Site={
    var q=new URLSearchParams(location.search).get('lang');
    Site.setLang(q==='ar'||q==='en'?q:(store('lang')==='ar'?'ar':'en'));
    Site.reveal();
-   /* public visit count from GoatCounter (shows only if enabled in GoatCounter settings) */
-   var vs=$('visits'); if(vs&&window.fetch&&location.protocol.indexOf('http')===0){fetch('https://3okail-blueprint.goatcounter.com/counter/TOTAL.json').then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.count){vs.textContent=(lang==='ar'?'الزيارات: ':'VISITS: ')+d.count+' · ';vs.hidden=false}}).catch(function(){})}
  },
  countUp:function(el){var to=+el.getAttribute('data-to'),st=null;function f(ts){if(!st)st=ts;var p=Math.min((ts-st)/1200,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)},
  reveal:function(){
