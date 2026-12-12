@@ -1,13 +1,13 @@
-# 3okail Blueprint
+# Blueprint
 
-Personal website of **Ahmed Abd El-Basset AbuOkail**, Planning & Project Control Engineer (Cairo, Egypt).
+Company website of **Blueprint** (Engineering Meets Technology), an engineering technology firm in Cairo founded by Ahmed Abd El-Basset AbuOkail. Live at https://blueprintegypt.com.
 
 A static, bilingual (English / Arabic RTL) site with light/dark mode. No build step.
 
 | Page | What it has |
 |---|---|
-| `index.html` | Home: intro, profile, services, projects (click to open details), links to the labs, contact / RFI form |
-| `career.html` | Career as a Gantt chart, skills as a WBS, training log |
+| `index.html` | Home: company intro, about, services, founder's track record (click to open details), products and labs, contact / RFI form |
+| `career.html` | Founder page: career as a Gantt chart, skills as a WBS, training log |
 | `evm.html` | Earned value lab: sliders drive an S-curve, SPI/CPI/EAC |
 | `delay.html` | Delay analysis lab: insert a delay, see the critical path and EOT entitlement |
 | `tender.html` | Tender schedule lab: BOQ to schedule, critical path, S-curve and monthly cash flow |
@@ -24,7 +24,18 @@ Add `?lang=ar` to the URL to open in Arabic.
 
 ## Publish on GitHub Pages
 Settings → Pages → Source: *Deploy from a branch* → Branch `main`, folder `/ (root)`.
-The site will be at `https://<username>.github.io/3okail-blueprint/`.
+
+Custom domain: the `CNAME` file holds `blueprintegypt.com`. In Settings → Pages, the custom domain must read `blueprintegypt.com` and *Enforce HTTPS* must be on. DNS at the registrar (Zoho):
+
+| Type | Host | Value |
+|---|---|---|
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | ahmed3okail.github.io |
+
+The old address `https://ahmed3okail.github.io/3okail-blueprint/` redirects to the domain automatically.
 
 ## Editing content
 Each page keeps its text in a `T` object (English `en`, Arabic `ar`) in the script at the bottom of the page. Projects are in the `projects` array in `index.html`; jobs, skills and training are in `career.html`. Menu labels are in `assets/site.js`.

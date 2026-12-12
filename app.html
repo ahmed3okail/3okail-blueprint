@@ -3,27 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Injaz (إنجاز) · Ahmed AbuOkail</title>
-<meta name="description" content="Injaz (إنجاز): a construction progress tracking app built by Ahmed AbuOkail. P6 import, mobile updates, approval workflow, dashboards and weekly reports.">
-<meta property="og:title" content="Injaz (إنجاز) · Ahmed AbuOkail">
-<meta property="og:description" content="Injaz (إنجاز): a construction progress tracking app built by Ahmed AbuOkail. P6 import, mobile updates, approval workflow, dashboards and weekly reports.">
+<title>Injaz (إنجاز) · Blueprint</title>
+<meta name="description" content="Injaz (إنجاز): a construction progress tracking app by Blueprint. P6 import, mobile updates, approval workflow, dashboards and weekly reports.">
+<meta property="og:title" content="Injaz (إنجاز) · Blueprint">
+<meta property="og:description" content="Injaz (إنجاز): a construction progress tracking app by Blueprint. P6 import, mobile updates, approval workflow, dashboards and weekly reports.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/logo-mark.png">
-<meta property="og:image" content="https://ahmed3okail.github.io/3okail-blueprint/assets/logo-full.png">
-<meta property="og:url" content="https://ahmed3okail.github.io/3okail-blueprint/app.html">
-<link rel="canonical" href="https://ahmed3okail.github.io/3okail-blueprint/app.html">
+<meta property="og:image" content="https://blueprintegypt.com/assets/og.jpg">
+<meta property="og:url" content="https://blueprintegypt.com/app.html">
+<link rel="canonical" href="https://blueprintegypt.com/app.html">
 <meta name="theme-color" content="#021023">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=22">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Montserrat:wght@800&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=24">
 </head>
 <body data-page="app">
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><img class="logo-img" src="assets/logo-mark.png" alt="3okail Blueprint logo" width="34" height="34"><span class="bt">3okail <span class="bt-b">Blueprint</span></span></a>
+    <a class="brand" href="index.html"><img class="logo-img" src="assets/logo-mark.png" alt="Blueprint logo" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a>
     <nav class="links" id="nav"></nav>
     <div class="controls">
       <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -93,19 +94,19 @@
 <div class="lightbox" id="lb" hidden><button class="icon-btn" id="lbX" type="button" aria-label="Close">✕</button><img id="lbImg" alt=""></div>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr">2026</span> 3okail Blueprint · <span data-i="fullName"></span></span><span class="mono"><span id="visits" hidden></span><span class="no-l">END OF DRAWING SET</span></span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Blueprint · <span data-i="tagline"></span></span><span class="mono"><span id="visits" hidden></span><span class="no-l">END OF DRAWING SET</span></span></div></footer>
 
-<script src="assets/site.js?v=22"></script>
+<script src="assets/site.js?v=24"></script>
 <script>
 (function(){
 "use strict";
 var S=window.Site, $=S.$, esc=S.esc, t=S.t;
 var T={
-en:{appName:'Injaz',kick:'Developed by me', pP:'A progress tracking system I designed and built for construction sites. Site engineers update progress from their phones, the construction manager reviews it, and planning approves it. Management gets weighted progress, dashboards and weekly reports from one source.',
+en:{appName:'Injaz',kick:'A Blueprint product', pP:'A progress tracking system we designed and built for construction sites. Site engineers update progress from their phones, the construction manager reviews it, and planning approves it. Management gets weighted progress, dashboards and weekly reports from one source.',
  note:'All screenshots use the built-in demo data: a fictional "Project X". No real project data is shown.',
  k1:'User roles', k2:'Activities from a P6 schedule', k3:'Approval steps', k4:'Languages (EN / AR)',
- probT:'Why I built it', prob1:'Site progress used to reach planning through scattered Excel sheets, photos and messages. Numbers arrived late, came in different formats, and nobody could tell which figure was the approved one.',
- prob2:'I wanted one place where every update is traceable: who entered it, who reviewed it, and when it became official. Only approved updates count toward actual progress.',
+ probT:'Why we built it', prob1:'Site progress used to reach planning through scattered Excel sheets, photos and messages. Numbers arrived late, came in different formats, and nobody could tell which figure was the approved one.',
+ prob2:'We wanted one place where every update is traceable: who entered it, who reviewed it, and when it became official. Only approved updates count toward actual progress.',
  flowT:'Approval workflow', flow:[['Site engineer','Updates % and quantity, adds photos, delay reason and remaining days.'],['Construction manager','Reviews, adjusts with a note, or returns it.'],['Planning','Approves. The update becomes official progress and can no longer be edited.']],
  featT:'What it does', featP:'Built around how a planning team actually works.',
  feats:[['P6 import','Activities, WBS, planned dates and weights imported from a Primavera P6 export (CSV).'],['Mobile updates','Installable app (PWA) for site engineers, with photos and an offline queue.'],['Dashboard','Planned vs actual, SPI, forecast finish, S-curve, top 5 risks and delays by responsibility.'],['Buildings view','A drawing of each building, filled floor by floor with actual progress per trade.'],['Weekly report','One-click A4 PDF for the consultant or for internal use, in English or Arabic.'],['Team workflow','Roles and permissions, push notifications, weekly cut-off reminders and team chat.']],
@@ -113,12 +114,12 @@ en:{appName:'Injaz',kick:'Developed by me', pP:'A progress tracking system I des
  gal:[['dash','Project dashboard'],['bldg','Buildings: floors and trades'],['review','Planning review queue'],['report','Weekly report builder'],['mobile','Site engineer on mobile']],
  stT:'How it is built', stP:'Low-cost, secure, and easy to maintain.',
  stk:[['Frontend','A single-page web app, installable on phones, bilingual with full RTL support.'],['Supabase','PostgreSQL, sign-in, photo storage and live sync between users.'],['Rules in the database','Workflow and permissions are enforced by database triggers and row-level security, not just the screen.'],['Audit trail','Every change keeps its history: original values, reviewer notes and an audit log.']],
- back:'← Tools I have developed', moreT:'More tools I built', goEvm:'Earned value lab →', goDelay:'Delay analysis lab →', goTender:'Tender schedule lab →', goContact:'Want a tool like this? Contact me', goArt:'Read my articles →'},
-ar:{appName:'إنجاز',kick:'من تطويري', pP:'نظام متابعة تقدم صمّمته وبنيته لمواقع الإنشاءات. مهندس الموقع يحدّث التقدم من موبايله، ومدير الإنشاءات يراجعه، والتخطيط يعتمده. والإدارة بتشوف التقدم الموزون ولوحات المتابعة والتقارير الأسبوعية من مصدر واحد.',
+ back:'← Our products & tools', moreT:'More tools we built', goEvm:'Earned value lab →', goDelay:'Delay analysis lab →', goTender:'Tender schedule lab →', goContact:'Want a tool like this? Contact us', goArt:'Read our articles →'},
+ar:{appName:'إنجاز',kick:'من منتجات Blueprint', pP:'نظام متابعة تقدم صمّمناه وبنيناه لمواقع الإنشاءات. مهندس الموقع يحدّث التقدم من موبايله، ومدير الإنشاءات يراجعه، والتخطيط يعتمده. والإدارة بتشوف التقدم الموزون ولوحات المتابعة والتقارير الأسبوعية من مصدر واحد.',
  note:'كل اللقطات من البيانات التجريبية الموجودة في التطبيق: مشروع وهمي اسمه "Project X". مفيش أي بيانات مشروع حقيقي.',
  k1:'أدوار مستخدمين', k2:'نشاط من برنامج P6', k3:'خطوات اعتماد', k4:'لغات (عربي / إنجليزي)',
- probT:'ليه عملته', prob1:'تقدم الموقع كان بيوصل للتخطيط من ملفات Excel متفرقة وصور ورسائل. الأرقام بتوصل متأخر، وبأشكال مختلفة، ومحدش يعرف أنهي رقم هو المعتمد.',
- prob2:'كنت عايز مكان واحد كل تحديث فيه واضح: مين دخّله، ومين راجعه، وإمتى بقى رسمي. والتحديثات المعتمدة بس هي اللي بتتحسب في التقدم الفعلي.',
+ probT:'ليه عملناه', prob1:'تقدم الموقع كان بيوصل للتخطيط من ملفات Excel متفرقة وصور ورسائل. الأرقام بتوصل متأخر، وبأشكال مختلفة، ومحدش يعرف أنهي رقم هو المعتمد.',
+ prob2:'كنا عايزين مكان واحد كل تحديث فيه واضح: مين دخّله، ومين راجعه، وإمتى بقى رسمي. والتحديثات المعتمدة بس هي اللي بتتحسب في التقدم الفعلي.',
  flowT:'خطوات الاعتماد', flow:[['مهندس الموقع','يحدّث النسبة والكمية، ويضيف صور وسبب التأخير والمدة المتبقية.'],['مدير الإنشاءات','يراجع، أو يعدّل مع ملاحظة، أو يرجّع التحديث.'],['التخطيط','يعتمد. التحديث يبقى تقدم رسمي وما ينفعش يتعدل بعد كده.']],
  featT:'بيعمل إيه', featP:'مبني على طريقة شغل فريق التخطيط الحقيقية.',
  feats:[['استيراد من P6','الأنشطة وهيكل WBS والتواريخ المخططة والأوزان بتتسحب من ملف مُصدَّر من Primavera P6 (CSV).'],['تحديث من الموبايل','تطبيق بيتثبت على الموبايل (PWA) لمهندسي الموقع، مع الصور وحفظ التحديثات من غير نت.'],['لوحة المتابعة','المخطط مقابل الفعلي، وSPI، وتاريخ الإنهاء المتوقع، ومنحنى S، وأعلى 5 مخاطر، والتأخيرات حسب المسؤول.'],['شاشة المباني','رسمة لكل مبنى بتتملى دور بدور بالتقدم الفعلي لكل تخصص.'],['التقرير الأسبوعي','PDF مقاس A4 بضغطة واحدة، للاستشاري أو للاستخدام الداخلي، بالعربي أو الإنجليزي.'],['شغل الفريق','أدوار وصلاحيات، وإشعارات على الموبايل، وتذكير بموعد التحديث الأسبوعي، وشات للفريق.']],
@@ -126,7 +127,7 @@ ar:{appName:'إنجاز',kick:'من تطويري', pP:'نظام متابعة ت�
  gal:[['dash','لوحة متابعة المشروع'],['bldg','المباني: الأدوار والتخصصات'],['review','قائمة مراجعة التخطيط'],['report','إعداد التقرير الأسبوعي'],['mobile','مهندس الموقع على الموبايل']],
  stT:'اتبنى إزاي', stP:'تكلفة قليلة، وآمن، وسهل في الصيانة.',
  stk:[['الواجهة','تطبيق ويب بصفحة واحدة، بيتثبت على الموبايل، وبلغتين مع دعم كامل للعربي.'],['Supabase','قاعدة بيانات PostgreSQL، وتسجيل دخول، وتخزين الصور، ومزامنة لحظية بين المستخدمين.'],['القواعد جوه قاعدة البيانات','خطوات الاعتماد والصلاحيات متطبقة في قاعدة البيانات نفسها مش في الشاشة بس.'],['سجل كامل','كل تعديل محفوظ تاريخه: القيم الأصلية، وملاحظات المراجع، وسجل تدقيق.']],
- back:'→ أدوات طورتها', moreT:'أدوات تانية طورتها', goEvm:'← أداة القيمة المكتسبة', goDelay:'← أداة تحليل التأخير', goTender:'← أداة برنامج المناقصة', goContact:'عايز أداة زي دي؟ تواصل معي', goArt:'← اقرأ مقالاتي'}};
+ back:'→ منتجاتنا وأدواتنا', moreT:'أدوات تانية طورناها', goEvm:'← أداة القيمة المكتسبة', goDelay:'← أداة تحليل التأخير', goTender:'← أداة برنامج المناقصة', goContact:'عايز أداة زي دي؟ تواصل معانا', goArt:'← اقرأ مقالاتنا'}};
 function cards(id,arr){$(id).innerHTML=arr.map(function(m,i){return '<div class="panel reveal in"><div class="no2">0'+(i+1)+'</div><h3>'+esc(m[0])+'</h3><p>'+esc(m[1])+'</p></div>'}).join('')}
 function render(){
   $('flow').innerHTML=t('flow').map(function(f,i){return '<li><b>'+(i+1)+'</b><div><h4>'+esc(f[0])+'</h4><p>'+esc(f[1])+'</p></div></li>'}).join('');
