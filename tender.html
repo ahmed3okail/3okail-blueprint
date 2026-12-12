@@ -3,27 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tender schedule lab · Ahmed AbuOkail</title>
+<title>Tender schedule lab · Blueprint</title>
 <meta name="description" content="Tender schedule lab: turn a simple BOQ into a schedule, critical path, S-curve and monthly cash flow. By Ahmed AbuOkail.">
-<meta property="og:title" content="Tender schedule lab · Ahmed AbuOkail">
+<meta property="og:title" content="Tender schedule lab · Blueprint">
 <meta property="og:description" content="Tender schedule lab: turn a simple BOQ into a schedule, critical path, S-curve and monthly cash flow. By Ahmed AbuOkail.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/logo-mark.png">
-<meta property="og:image" content="https://ahmed3okail.github.io/3okail-blueprint/assets/logo-full.png">
-<meta property="og:url" content="https://ahmed3okail.github.io/3okail-blueprint/tender.html">
-<link rel="canonical" href="https://ahmed3okail.github.io/3okail-blueprint/tender.html">
+<meta property="og:image" content="https://blueprintegypt.com/assets/og.jpg">
+<meta property="og:url" content="https://blueprintegypt.com/tender.html">
+<link rel="canonical" href="https://blueprintegypt.com/tender.html">
 <meta name="theme-color" content="#021023">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=22">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Montserrat:wght@800&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=24">
 </head>
 <body data-page="tender">
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><img class="logo-img" src="assets/logo-mark.png" alt="3okail Blueprint logo" width="34" height="34"><span class="bt">3okail <span class="bt-b">Blueprint</span></span></a>
+    <a class="brand" href="index.html"><img class="logo-img" src="assets/logo-mark.png" alt="Blueprint logo" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a>
     <nav class="links" id="nav"></nav>
     <div class="controls">
       <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -61,15 +62,15 @@
   </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr">2026</span> 3okail Blueprint · <span data-i="fullName"></span></span><span class="mono"><span id="visits" hidden></span><span class="no-l">END OF DRAWING SET</span></span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Blueprint · <span data-i="tagline"></span></span><span class="mono"><span id="visits" hidden></span><span class="no-l">END OF DRAWING SET</span></span></div></footer>
 
-<script src="assets/site.js?v=22"></script>
+<script src="assets/site.js?v=24"></script>
 <script>
 (function(){
 "use strict";
 var S=window.Site, $=S.$, esc=S.esc, t=S.t;
 var T={
-en:{back:'← Tools I have developed', tT:'Tender schedule lab', tP:'Turn a simple bill of quantities into a schedule. Change the quantities or the number of crews and watch the duration, critical path, S-curve and monthly cash flow update, the way I build a tender schedule in Primavera P6.',
+en:{back:'← Our products & tools', tT:'Tender schedule lab', tP:'Turn a simple bill of quantities into a schedule. Change the quantities or the number of crews and watch the duration, critical path, S-curve and monthly cash flow update, the way I build a tender schedule in Primavera P6.',
  boqT:'Bill of quantities', presets:[['res','Residential building G+4'],['villa','Villa'],['wh','Warehouse']],
  cols:['Item','Qty','Unit','Rate (EGP)','Output / crew / day','Crews','Duration','Value'],
  inCd:'Contract duration', mo:'months', d:'d', boqHint:'Durations = quantity ÷ (output × crews), in working days (6 days a week). Overlaps follow typical site logic.',
@@ -77,8 +78,8 @@ en:{back:'← Tools I have developed', tT:'Tender schedule lab', tP:'Turn a simp
  ganttT:'Schedule (critical path in red)', ganttHint:'Grey line = float. Red line = contract finish.', scT:'S-curve and monthly cash flow', lgCum:'Cumulative %', lgMon:'Monthly value', lgCd:'Contract finish',
  vOk:'Fits the contract with {f} days of float. This is a tender schedule you can submit.', vTight:'Fits, but only {f} days of float. Add a crew on a critical item to protect the finish date.', vBad:'Finishes {f} days after the contract date. Add crews on the red (critical) items or ask for a longer duration.',
  lgT:'How the activities are linked', lgCols:['Activity','Predecessor','Link'], lgNote:'SS lag = % of the predecessor\'s duration. Every SS link also keeps the successor from finishing before its predecessor.',
- goArt:'Read: From BOQ to tender schedule →', goArt2:'What to submit with a tender schedule →', goContact:'Need a tender schedule? Contact me', M:'M', items:{mob:'Mobilization & site setup',exc:'Excavation',fnd:'Foundations (RC)',str:'Superstructure (RC)',mas:'Masonry',mep:'MEP rough-in',pla:'Plaster',fin:'Finishes (tiles & paint)',ext:'External works & landscape',hnd:'Testing & handover'}},
-ar:{back:'→ أدوات طورتها', tT:'أداة برنامج المناقصة', tP:'حوّل جدول كميات بسيط لبرنامج زمني. غيّر الكميات أو عدد الأطقم وشوف المدة والمسار الحرج ومنحنى S والتدفق النقدي الشهري بيتغيروا، بنفس الطريقة اللي ببني بيها برنامج المناقصة على Primavera P6.',
+ goArt:'Read: From BOQ to tender schedule →', goArt2:'What to submit with a tender schedule →', goContact:'Need a tender schedule? Contact us', M:'M', items:{mob:'Mobilization & site setup',exc:'Excavation',fnd:'Foundations (RC)',str:'Superstructure (RC)',mas:'Masonry',mep:'MEP rough-in',pla:'Plaster',fin:'Finishes (tiles & paint)',ext:'External works & landscape',hnd:'Testing & handover'}},
+ar:{back:'→ منتجاتنا وأدواتنا', tT:'أداة برنامج المناقصة', tP:'حوّل جدول كميات بسيط لبرنامج زمني. غيّر الكميات أو عدد الأطقم وشوف المدة والمسار الحرج ومنحنى S والتدفق النقدي الشهري بيتغيروا، بنفس الطريقة اللي ببني بيها برنامج المناقصة على Primavera P6.',
  boqT:'جدول الكميات', presets:[['res','عمارة سكنية أرضي + 4'],['villa','فيلا'],['wh','مخزن']],
  cols:['البند','الكمية','الوحدة','سعر الوحدة (جنيه)','إنتاجية الطاقم / يوم','الأطقم','المدة','القيمة'],
  inCd:'مدة العقد', mo:'شهر', d:' يوم', boqHint:'المدة = الكمية ÷ (الإنتاجية × عدد الأطقم)، بأيام العمل (6 أيام في الأسبوع). والتداخل بين البنود حسب التسلسل المعتاد في الموقع.',
@@ -86,7 +87,7 @@ ar:{back:'→ أدوات طورتها', tT:'أداة برنامج المناقص
  ganttT:'البرنامج الزمني (المسار الحرج بالأحمر)', ganttHint:'الخط الرمادي = الفائض الزمني. الخط الأحمر = نهاية العقد.', scT:'منحنى S والتدفق النقدي الشهري', lgCum:'النسبة التراكمية', lgMon:'قيمة الشهر', lgCd:'نهاية العقد',
  vOk:'البرنامج جوه مدة العقد بفائض {f} يوم. ده برنامج مناقصة تقدر تقدّمه.', vTight:'جوه المدة، بس الفائض {f} يوم بس. زوّد طاقم على بند حرج علشان تحمي تاريخ الإنهاء.', vBad:'الإنهاء بعد مدة العقد بـ {f} يوم. زوّد الأطقم على البنود الحمرا (الحرجة) أو اطلب مدة أطول.',
  lgT:'الأنشطة مربوطة ببعض إزاي', lgCols:['النشاط','النشاط السابق','العلاقة'], lgNote:'الـ Lag في علاقات SS نسبة من مدة النشاط السابق. وكل علاقة SS بتمنع النشاط اللاحق إنه يخلص قبل السابق.',
- goArt:'← اقرأ: من جدول الكميات لبرنامج المناقصة', goArt2:'← تقدّم إيه مع برنامج المناقصة', goContact:'محتاج برنامج مناقصة؟ تواصل معي', M:' م', items:{mob:'التجهيز والتعبئة',exc:'الحفر',fnd:'الأساسات الخرسانية',str:'الهيكل الخرساني',mas:'المباني',mep:'تأسيس الكهرباء والميكانيكا',pla:'المحارة',fin:'التشطيبات (بلاط ودهانات)',ext:'الأعمال الخارجية واللاندسكيب',hnd:'الاختبارات والتسليم'}}};
+ goArt:'← اقرأ: من جدول الكميات لبرنامج المناقصة', goArt2:'← تقدّم إيه مع برنامج المناقصة', goContact:'محتاج برنامج مناقصة؟ تواصل معانا', M:' م', items:{mob:'التجهيز والتعبئة',exc:'الحفر',fnd:'الأساسات الخرسانية',str:'الهيكل الخرساني',mas:'المباني',mep:'تأسيس الكهرباء والميكانيكا',pla:'المحارة',fin:'التشطيبات (بلاط ودهانات)',ext:'الأعمال الخارجية واللاندسكيب',hnd:'الاختبارات والتسليم'}}};
 // id, unit, rate, output/crew/day (0 = fixed duration in days), predecessors [id, type, overlap% of pred]
 var LOGIC={mob:[],exc:[['mob','FS']],fnd:[['exc','SS',.4]],str:[['fnd','FS']],mas:[['str','SS',.35]],mep:[['str','SS',.45]],pla:[['mas','SS',.4],['mep','SS',.3]],fin:[['pla','SS',.5],['mep','FS']],ext:[['str','FS']],hnd:[['fin','FS'],['ext','FS']]};
 var UNITS={en:{LS:'LS',m3:'m³',m2:'m²',pt:'pt'},ar:{LS:'مقطوعية',m3:'م³',m2:'م²',pt:'نقطة'}};

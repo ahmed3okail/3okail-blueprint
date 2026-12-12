@@ -867,3 +867,9 @@ details.lg-tbl[open] > summary::before{content:'−'}
 .iv-fblinks{font-size:.88rem;padding-inline-start:20px}
 @media print{body.iv-fb #qs,body.iv-fb .iv-int-only,body.iv-fb .iv-scale,body.iv-fb .sheet,body.iv-fb .subhero,body.iv-fb .iv-study{display:none!important}body.iv-fb .iv-fb-only{display:block!important}body.iv-fb h2 .iv-fb-only{display:inline!important}}
 @media print{.iv-bar,.iv-bar i,.kpi,.verdict{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Blueprint company brand: BLUE + PRINT wordmark */
+.brand .bt{font-family:'Montserrat',var(--font);font-weight:800;letter-spacing:.08em;font-size:1.02rem}
+.brand .bt .bt-b{color:#2563EB}
+:root[data-theme="dark"] .brand .bt .bt-b{color:#3B9BFF}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand .bt .bt-b{color:#3B9BFF}}
+#loader{background:#081426}

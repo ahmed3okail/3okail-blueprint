@@ -1,4 +1,4 @@
-/* 3okail Blueprint · shared behaviour: language, theme, header, footer, reveal */
+/* Blueprint · shared behaviour: language, theme, header, footer, reveal */
 (function(){
 "use strict";
 var root=document.documentElement;
@@ -7,15 +7,15 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function $(id){return document.getElementById(id)}
 
 var C={
- en:{coT:'Companies I have worked with',toolT:'Tools I use',langBtn:'العربية',nav:['Home','Career','My tools','Articles','Contact'],fullName:'Ahmed Abd El-Basset AbuOkail',titleSfx:'Ahmed AbuOkail',home:'← Home'},
- ar:{coT:'شركات اشتغلت فيها',toolT:'الأدوات اللي بستخدمها',langBtn:'English',nav:['الرئيسية','المسيرة','أدوات طورتها','مقالات','تواصل'],fullName:'أحمد عبد الباسط أبوعقيل',titleSfx:'أحمد أبوعقيل',home:'→ الرئيسية'}
+ en:{coT:'Where our founder has worked',toolT:'Tools we use',langBtn:'العربية',nav:['Home','Founder','Products','Articles','Contact'],fullName:'Ahmed Abd El-Basset AbuOkail',tagline:'Engineering Meets Technology',titleSfx:'Engineering Meets Technology',home:'← Home'},
+ ar:{coT:'شركات اشتغل فيها المؤسس',toolT:'الأدوات اللي بنستخدمها',langBtn:'English',nav:['الرئيسية','المؤسس','منتجاتنا','مقالات','تواصل'],fullName:'أحمد عبد الباسط أبوعقيل',tagline:'الهندسة تلتقي بالتكنولوجيا',titleSfx:'الهندسة تلتقي بالتكنولوجيا',home:'→ الرئيسية'}
 };
-var NO_AR={PROFILE:'الملف الشخصي',SERVICES:'الخدمات',PROJECTS:'المشروعات',TOOLS:'الأدوات',CONTACT:'تواصل',PROBLEM:'المشكلة',FEATURES:'المميزات',SCREENS:'الشاشات',STACK:'التقنيات',SCHEDULE:'الجدول الزمني',WBS:'هيكل تجزئة العمل',TRAINING:'التدريب',NOTES:'ملاحظات','NOT FOUND':'غير موجودة','END OF DRAWING SET':'نهاية الصفحة',DWG:'لوحة',REV:'إصدار'};
+var NO_AR={PROFILE:'الملف الشخصي',ABOUT:'من نحن',FOUNDER:'المؤسس',PRODUCTS:'المنتجات','TRACK RECORD':'سابقة الأعمال',SERVICES:'الخدمات',PROJECTS:'المشروعات',TOOLS:'الأدوات',CONTACT:'تواصل',PROBLEM:'المشكلة',FEATURES:'المميزات',SCREENS:'الشاشات',STACK:'التقنيات',SCHEDULE:'الجدول الزمني',WBS:'هيكل تجزئة العمل',TRAINING:'التدريب',NOTES:'ملاحظات','NOT FOUND':'غير موجودة','END OF DRAWING SET':'نهاية الصفحة',DWG:'لوحة',REV:'إصدار'};
 var NAV=[['index.html','home'],['career.html','career'],['index.html#labs','app evm delay tender logic interview'],['articles.html','articles'],['index.html#contact','contact']];
 var page=null, lang='en';
 
 var TOOLS=[['p6','Primavera P6'],['excel','Excel'],['powerbi','Power BI'],['autocad','AutoCAD'],['word','Word'],['powerpoint','PowerPoint'],['ai',{en:'AI tools',ar:'أدوات AI'}]];
-var COS=[{id:'edu',n:{en:'Sohag University · Faculty of Engineering',ar:'جامعة سوهاج · كلية الهندسة'},m:'SU',hide:1},{id:'dmc',n:'DMC-CURVE',m:'DMC'},{id:'eco',n:'Ecologi',m:'EC'},{id:'tab',n:{en:'Tabarak',ar:'تبارك'},m:'TB'},{id:'acc',n:{en:'Alexandria Construction · TMG',ar:'الإسكندرية للإنشاءات · TMG'},m:'TMG'}];
+var COS=[{id:'edu',n:{en:'Sohag University · Faculty of Engineering',ar:'جامعة سوهاج · كلية الهندسة'},m:'SU',hide:1},{id:'dmc',n:'DMC-CURVE',m:'DMC',hide:1},{id:'eco',n:'Ecologi',m:'EC'},{id:'tab',n:{en:'Tabarak',ar:'تبارك'},m:'TB'},{id:'acc',n:{en:'Alexandria Construction · TMG',ar:'الإسكندرية للإنشاءات · TMG'},m:'TMG'}];
 /* company ids that have a real logo file at assets/logos/<id>.png; others show a monogram */
 var LOGOS={edu:1,dmc:1,eco:1,tab:1,acc:1};
 function tr(v){return typeof v==='string'?v:(v[lang]||v.en)}
@@ -38,7 +38,7 @@ var Site={
  setLang:function(l){
    lang=l; root.lang=l; root.dir=l==='ar'?'rtl':'ltr'; store('lang',l);
    var t=Site.t;
-   document.title=(page.title?page.title[l]+' · ':'')+'3okail Blueprint · '+t('titleSfx');
+   document.title=(page.title?page.title[l]+' · ':'')+'Blueprint · '+t('titleSfx');
    document.querySelectorAll('[data-i]').forEach(function(el){el.textContent=t(el.getAttribute('data-i'))});
    document.querySelectorAll('[data-h]').forEach(function(el){el.innerHTML=t(el.getAttribute('data-h'))});
    /* drawing-style section labels: keep numbers, translate the words in Arabic */

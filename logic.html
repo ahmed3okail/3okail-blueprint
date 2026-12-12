@@ -3,27 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Activity relationships library · Ahmed AbuOkail</title>
+<title>Activity relationships library · Blueprint</title>
 <meta name="description" content="A library of construction activity relationships: pick an activity and see what comes before it, what comes after it, the relationship type and lag, and the workflow it belongs to. By Ahmed AbuOkail.">
-<meta property="og:title" content="Activity relationships library · Ahmed AbuOkail">
+<meta property="og:title" content="Activity relationships library · Blueprint">
 <meta property="og:description" content="Pick an activity and see its predecessors, successors, relationship types, lags and workflow. Fast, medium and relaxed logic options, ready for Primavera P6.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/logo-mark.png">
-<meta property="og:image" content="https://ahmed3okail.github.io/3okail-blueprint/assets/logo-full.png">
-<meta property="og:url" content="https://ahmed3okail.github.io/3okail-blueprint/logic.html">
-<link rel="canonical" href="https://ahmed3okail.github.io/3okail-blueprint/logic.html">
+<meta property="og:image" content="https://blueprintegypt.com/assets/og.jpg">
+<meta property="og:url" content="https://blueprintegypt.com/logic.html">
+<link rel="canonical" href="https://blueprintegypt.com/logic.html">
 <meta name="theme-color" content="#021023">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=22">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Montserrat:wght@800&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=24">
 </head>
 <body data-page="logic">
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><img class="logo-img" src="assets/logo-mark.png" alt="3okail Blueprint logo" width="34" height="34"><span class="bt">3okail <span class="bt-b">Blueprint</span></span></a>
+    <a class="brand" href="index.html"><img class="logo-img" src="assets/logo-mark.png" alt="Blueprint logo" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a>
     <nav class="links" id="nav"></nav>
     <div class="controls">
       <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -146,9 +147,9 @@
 
 <div class="lg-toast" id="toast" role="status" hidden></div>
 
-<footer><div class="wrap"><span>© <span id="yr">2026</span> 3okail Blueprint · <span data-i="fullName"></span></span><span class="mono"><span id="visits" hidden></span><span class="no-l">END OF DRAWING SET</span></span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Blueprint · <span data-i="tagline"></span></span><span class="mono"><span id="visits" hidden></span><span class="no-l">END OF DRAWING SET</span></span></div></footer>
 
-<script src="assets/site.js?v=22"></script>
+<script src="assets/site.js?v=24"></script>
 <script>
 (function(){
 "use strict";
@@ -156,7 +157,7 @@ var S=window.Site, $=S.$, esc=S.esc, t=S.t;
 
 /* ---------- UI text ---------- */
 var T={
-en:{back:'← Tools I have developed', lT:'Activity relationships library', lP:'Pick any building activity and see what must come before it, what follows it, the relationship type and lag, why it is built that way on site, and the workflow it belongs to.',
+en:{back:'← Our products & tools', lT:'Activity relationships library', lP:'Pick any building activity and see what must come before it, what follows it, the relationship type and lag, why it is built that way on site, and the workflow it belongs to.',
  search:'Search an activity…', all:'All', modeL:'Lag option', modes:['Fast','Medium','Relaxed'],
  modeH:'Where a relationship has three options, pick by the float you have and how busy the floor is.',
  before:'Before it', after:'After it', none:'Nothing here: a start or end point of the library.',
@@ -193,7 +194,7 @@ en:{back:'← Tools I have developed', lT:'Activity relationships library', lP:'
  ck:{os:'Open starts',osD:'No predecessor inside the selection. Link them to your schedule.',oe:'Open ends',oeD:'No successor inside the selection. Link them to your schedule.',ff:'Start held only by FF',ffD:'Every predecessor is FF, so the start floats free. Add an SS or an FS.',ss:'Finish held only by SS',ssD:'Every successor is SS, so this finish drives nothing. Add an FF or an FS.',lag:'Links with a lag',lagD:'DCMA: keep lags under 5% of relationships and write the reason for each.',lead:'Leads (negative lags)',leadD:'DCMA: zero.',fs:'Finish to start share',fsD:'DCMA: at least 90% of relationships.',sf:'Start to finish links',sfD:'Rare. Check each one.',long:'Long lags (over 10 days)',longD:'A long lag often hides an activity. Model it instead.'},
  xerNote:'XER downloaded. Import it in P6, then press F9 to schedule.',
  activities:'activities', relations:'relationships'},
-ar:{back:'→ أدوات طورتها', lT:'مكتبة العلاقات بين الأنشطة', lP:'اختار أي نشاط في المبنى وشوف إيه اللي لازم قبله، وإيه اللي بعده، ونوع العلاقة والـ Lag، وليه بتتعمل كده في الموقع، والـ Workflow اللي هو جزء منه.',
+ar:{back:'→ منتجاتنا وأدواتنا', lT:'مكتبة العلاقات بين الأنشطة', lP:'اختار أي نشاط في المبنى وشوف إيه اللي لازم قبله، وإيه اللي بعده، ونوع العلاقة والـ Lag، وليه بتتعمل كده في الموقع، والـ Workflow اللي هو جزء منه.',
  search:'دوّر على نشاط…', all:'الكل', modeL:'اختيار الـ Lag', modes:['سريع','متوسط','مريح'],
  modeH:'لما يبقى للعلاقة 3 اختيارات، اختار على حسب الـ float اللي عندك والزحمة في الدور.',
  before:'اللي قبله', after:'اللي بعده', none:'مفيش هنا: ده بداية أو نهاية المكتبة.',
