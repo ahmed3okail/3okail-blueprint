@@ -135,3 +135,5 @@ body[data-page="home"]{background-image:none}
   .h-form{grid-template-columns:1fr;padding:20px}
   .h-reach li{grid-template-columns:90px 1fr}
 }
+.h-btn-line{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.h-btn-line:hover{border-color:#2563EB}
