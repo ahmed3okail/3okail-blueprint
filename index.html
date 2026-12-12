@@ -18,14 +18,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=25">
-<link rel="stylesheet" href="assets/home.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=26">
+<link rel="stylesheet" href="assets/home.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Blueprint","slogan":"Engineering Meets Technology","url":"https://blueprintegypt.com/","logo":"https://blueprintegypt.com/assets/logo-mark.png","image":"https://blueprintegypt.com/assets/og.jpg","description":"Engineering technology firm in Cairo: planning and scheduling, project controls, delay analysis and EOT claims, and Injaz, software for tracking site progress.","email":"mailto:info@blueprintegypt.com","sameAs":["https://www.linkedin.com/company/blueprint-eg/"],"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"areaServed":["EG","SA","AE"],"knowsAbout":["Primavera P6","Planning and scheduling","Earned value management","Cost control","Delay analysis","Extension of Time claims","FIDIC","Construction software"],"founder":{"@type":"Person","name":"Ahmed Abd El-Basset AbuOkail","sameAs":["https://www.linkedin.com/in/ahmed-abd-al-basset"]}}
 </script>
 </head>
 <body data-page="home">
 
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html"><img class="logo-img" src="assets/logo-mark.png" alt="Blueprint logo" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a>
@@ -38,7 +39,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="h-hero">
     <div class="wrap h-hero-grid">
       <div class="h-hero-copy">
@@ -69,6 +70,8 @@
       <h2 class="h-title" data-i="capT"></h2>
       <p class="h-intro" data-i="capP"></p>
       <div class="h-caps" id="caps"></div>
+      <div class="h-about-more"><div><h3 data-i="visT"></h3><p data-i="vis"></p></div><div><h3 data-i="misT"></h3><p data-i="mis"></p></div></div>
+      <a class="h-link h-about-link" href="about.html" data-i="aboutGo"></a>
     </div>
   </section>
 
@@ -155,14 +158,14 @@
 <footer class="site-foot">
   <div class="wrap ft-grid">
     <div class="ft-brand"><a class="brand" href="index.html"><img class="logo-img" src="assets/logo-mark.png" alt="" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a><p data-i="ftTag"></p></div>
-    <nav><h4 data-i="ftCo"></h4><a href="index.html#services" data-i="ftSvc"></a><a href="index.html#experience" data-i="ftExp"></a><a href="index.html#contact" data-i="ftCon"></a></nav>
+    <nav><h4 data-i="ftCo"></h4><a href="about.html" data-i="ftAbout"></a><a href="index.html#services" data-i="ftSvc"></a><a href="index.html#experience" data-i="ftExp"></a><a href="index.html#contact" data-i="ftCon"></a></nav>
     <nav><h4 data-i="ftProd"></h4><a href="app.html" data-i="ftApp"></a><a href="https://injaz.blueprintegypt.com/pricing" data-i="ftPrice"></a><a href="index.html#tools" data-i="ftTools"></a><a href="articles.html" data-i="ftIns"></a></nav>
     <nav><h4 data-i="ftReach"></h4><a href="mailto:info@blueprintegypt.com">info@blueprintegypt.com</a><a href="mailto:sales@blueprintegypt.com">sales@blueprintegypt.com</a><a href="https://www.linkedin.com/company/blueprint-eg/" target="_blank" rel="noopener">LinkedIn</a><span data-i="ftLoc"></span></nav>
   </div>
   <div class="wrap ft-base"><span>© <span id="yr">2026</span> Blueprint</span><span data-i="tagline"></span></div>
 </footer>
 
-<script src="assets/site.js?v=25"></script>
+<script src="assets/site.js?v=26"></script>
 <script>
 (function(){
 "use strict";
@@ -177,6 +180,7 @@ en:{
  months:['M1','M2','M3','M4','M5'],
  prog:[['Tender schedule',0,1.3,1],['Baseline in P6',1,1.4,1],['Progress control',1.9,2.6,0],['Delay analysis',2.6,1.5,0],['Management reports',1.4,3.6,0]],
  capT:'One partner for project performance',
+ visT:'Our vision', vis:'A leading engineering technology firm transforming how construction projects are managed.', misT:'Our mission', mis:'Practical engineering and intelligent technology that improve project performance and decisions.', aboutGo:'Who we are, our values and strategy',
  capP:'Three capabilities that work together, so planning, site data and management reporting tell the same story.',
  caps:[['Engineering solutions','Planning, project controls, delay analysis and management reporting, delivered by planning engineers who have run them on live projects.'],
        ['Technology products','Software designed around how sites, planners and management actually work, starting with Injaz for site progress.'],
@@ -227,6 +231,7 @@ ar:{
  months:['ش1','ش2','ش3','ش4','ش5'],
  prog:[['برنامج المناقصة',0,1.3,1],['البرنامج الأساسي',1,1.4,1],['متابعة التقدم',1.9,2.6,0],['تحليل التأخير',2.6,1.5,0],['تقارير الإدارة',1.4,3.6,0]],
  capT:'شريك واحد لأداء المشروع',
+ visT:'رؤيتنا', vis:'شركة رائدة في التكنولوجيا الهندسية تغيّر طريقة إدارة مشروعات الإنشاءات.', misT:'رسالتنا', mis:'حلول هندسية عملية وتقنيات ذكية تحسّن أداء المشروعات والقرارات.', aboutGo:'من نحن وقيمنا واستراتيجيتنا',
  capP:'ثلاث قدرات تعمل معًا، حتى يحكي التخطيط وبيانات الموقع وتقارير الإدارة القصة نفسها.',
  caps:[['حلول هندسية','التخطيط ومراقبة المشروعات وتحليل التأخير وتقارير الإدارة، ينفذها مهندسو تخطيط عملوا بها في مشروعات قائمة.'],
        ['منتجات تقنية','برمجيات مصممة حول طريقة عمل المواقع والمخططين والإدارة فعليًا، بدايةً من إنجاز لمتابعة تقدم الموقع.'],

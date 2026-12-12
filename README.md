@@ -6,6 +6,7 @@ A static, bilingual (English / Arabic RTL) site with light/dark mode. No build s
 
 | Page | What it has |
 |---|---|
+| `about.html` | About: who we are, vision, mission, promise, identity, 7 values, strategy, markets |
 | `index.html` | Company homepage: hero schedule, capabilities, services, Injaz, process, project experience, free tools, insights, contact form. Home styles in `assets/home.css` |
 | `evm.html` | Earned value lab: sliders drive an S-curve, SPI/CPI/EAC |
 | `delay.html` | Delay analysis lab: insert a delay, see the critical path and EOT entitlement |

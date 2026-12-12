@@ -889,3 +889,11 @@ footer.site-foot nav span{color:#8fa3bf;font-size:.95rem}
 .ft-base{grid-template-columns:1fr auto;gap:12px;border-top:1px solid #1d3357;padding-top:18px;padding-bottom:22px;font-size:.88rem;color:#8fa3bf}
 @media (max-width:760px){.ft-grid{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}.ft-base{grid-template-columns:1fr}}
 nav.links a.cur{color:var(--ink);background:var(--surface-2)}
+
+/* accessibility: skip link, visible keyboard focus, gentle hover feedback */
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:#2563EB;color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:10px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #38BDF8;outline-offset:2px;border-radius:6px}
+nav.links a,footer.site-foot nav a,.h-link,.h-tool h3,.h-art h3{transition:color .2s ease,background-color .2s ease}
+nav.links a{min-height:40px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
