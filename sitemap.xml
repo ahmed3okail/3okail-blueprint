@@ -1,17 +1,311 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://blueprintegypt.com/</loc><lastmod>2026-12-12</lastmod><priority>1.0</priority></url>
-  <url><loc>https://blueprintegypt.com/about.html</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
-  <url><loc>https://blueprintegypt.com/app.html</loc><lastmod>2026-11-18</lastmod><priority>0.8</priority></url>
-  <url><loc>https://blueprintegypt.com/articles.html</loc><lastmod>2026-11-18</lastmod><priority>0.8</priority></url>
-  <url><loc>https://blueprintegypt.com/article-tia.html</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
-  <url><loc>https://blueprintegypt.com/article-evm.html</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
-  <url><loc>https://blueprintegypt.com/article-boq.html</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
-  <url><loc>https://blueprintegypt.com/tender.html</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
-  <url><loc>https://blueprintegypt.com/evm.html</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
-  <url><loc>https://blueprintegypt.com/delay.html</loc><lastmod>2026-11-18</lastmod><priority>0.7</priority></url>
-  <url><loc>https://blueprintegypt.com/logic.html</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority></url>
-  <url><loc>https://blueprintegypt.com/article-logic.html</loc><lastmod>2026-11-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://blueprintegypt.com/article-tender.html</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://blueprintegypt.com/interview.html</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://blueprintegypt.com/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/about.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/about.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/app.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/app.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/app.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/app.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/app.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/app.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/app.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/app.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/articles.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/articles.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/articles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/articles.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/articles.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/articles.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/articles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/articles.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/resources.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/resources.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/resources.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/resources.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/planning-scheduling.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/planning-scheduling.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/planning-scheduling.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/planning-scheduling.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/planning-scheduling.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/planning-scheduling.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/planning-scheduling.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/planning-scheduling.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/progress-reporting.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/progress-reporting.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/progress-reporting.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/progress-reporting.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/progress-reporting.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/progress-reporting.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/progress-reporting.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/progress-reporting.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/cost-control.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/cost-control.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/cost-control.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/cost-control.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/cost-control.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/cost-control.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/cost-control.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/cost-control.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/delay-claims.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/delay-claims.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/delay-claims.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/delay-claims.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/delay-claims.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/delay-claims.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/delay-claims.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/delay-claims.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/dashboards.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/dashboards.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/dashboards.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/dashboards.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/dashboards.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/dashboards.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/dashboards.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/dashboards.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/planning-training.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/planning-training.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/planning-training.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/planning-training.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/planning-training.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/planning-training.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/planning-training.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/planning-training.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/article-tender.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/article-tender.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/article-tender.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/article-tender.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/article-tender.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/article-tender.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/article-tender.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/article-tender.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/article-boq.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/article-boq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/article-boq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/article-boq.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/article-boq.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/article-boq.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/article-boq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/article-boq.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/article-tia.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/article-tia.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/article-tia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/article-tia.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/article-tia.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/article-tia.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/article-tia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/article-tia.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/article-evm.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/article-evm.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/article-evm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/article-evm.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/article-evm.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/article-evm.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/article-evm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/article-evm.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/article-logic.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/article-logic.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/article-logic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/article-logic.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/article-logic.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/article-logic.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/article-logic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/article-logic.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/privacy.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/privacy.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/terms.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/terms.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/terms.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/terms.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/evm.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/evm.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/evm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/evm.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/evm.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/evm.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/evm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/evm.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/delay.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/delay.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/delay.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/delay.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/delay.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/delay.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/delay.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/delay.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/tender.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/tender.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/tender.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/tender.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/tender.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/tender.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/tender.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/tender.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/logic.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/logic.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/logic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/logic.html"/>
+  </url>
+  <url>
+    <loc>https://blueprintegypt.com/ar/logic.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blueprintegypt.com/logic.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://blueprintegypt.com/ar/logic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blueprintegypt.com/logic.html"/>
+  </url>
 </urlset>

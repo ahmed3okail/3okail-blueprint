@@ -178,3 +178,38 @@ body[data-page="home"]{background-image:none}
 .h-about-more p{margin:0;font-size:1.1rem;font-weight:500}
 .h-about-link{margin-top:24px;display:inline-block}
 @media (max-width:760px){.h-about-more{grid-template-columns:1fr}}
+
+/* service links, consent note */
+.h-svc dt a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s ease,color .2s ease}
+.h-svc dt a:hover,.h-svc dt a:focus-visible{color:var(--accent);background-size:100% 1px}
+.h-consent{margin:0;font-size:.85rem;color:#334155}
+.h-consent a{color:inherit;font-weight:600}
+/* service pages */
+.s-hero .h-cta{margin-top:28px}
+.s-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+.s-list li{position:relative;padding-inline-start:26px;line-height:1.6}
+.s-list li::before{content:"";position:absolute;inset-inline-start:0;top:.5em;width:12px;height:12px;border-radius:3px;background:var(--accent);box-shadow:inset 0 0 0 3px var(--accent-soft)}
+.s-when{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.s-when li{padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface);line-height:1.55}
+.s-faq{display:grid;gap:12px;max-width:860px}
+.s-faq details{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 18px}
+.s-faq summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.s-faq summary::-webkit-details-marker{display:none}
+.s-faq summary::after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1}
+.s-faq details[open] summary::after{content:"\2212"}
+.s-faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.s-faq p{margin:0 0 16px;line-height:1.65;color:var(--muted)}
+.s-rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.s-rel a{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;background:var(--surface);transition:border-color .2s ease,color .2s ease}
+.s-rel a:hover,.s-rel a:focus-visible{border-color:var(--accent);color:var(--accent)}
+.s-tool{display:inline-block;margin-top:28px}
+@media (max-width:760px){.s-list,.s-rel{grid-template-columns:1fr}}
+/* legal pages */
+.l-body h2{font-size:1.15rem;margin:32px 0 10px}
+.l-body h2:first-child{margin-top:0}
+.l-body p,.l-body li{line-height:1.7}
+.l-updated{color:var(--muted);font-size:.9rem;margin-top:12px}
+.h-svc dt a::after{content:"\2192";display:inline-block;margin-inline-start:8px;color:var(--accent);transition:transform .2s ease}
+[dir="rtl"] .h-svc dt a::after{content:"\2190"}
+.h-svc dt a:hover::after{transform:translateX(3px)}
+[dir="rtl"] .h-svc dt a:hover::after{transform:translateX(-3px)}
