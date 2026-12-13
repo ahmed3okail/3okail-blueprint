@@ -208,8 +208,21 @@ body[data-page="home"]{background-image:none}
 .l-body h2{font-size:1.15rem;margin:32px 0 10px}
 .l-body h2:first-child{margin-top:0}
 .l-body p,.l-body li{line-height:1.7}
-.l-updated{color:var(--muted);font-size:.9rem;margin-top:12px}
+.l-updated{color:#a9bad3;font-size:.9rem;margin-top:12px}
 .h-svc dt a::after{content:"\2192";display:inline-block;margin-inline-start:8px;color:var(--accent);transition:transform .2s ease}
 [dir="rtl"] .h-svc dt a::after{content:"\2190"}
 .h-svc dt a:hover::after{transform:translateX(3px)}
 [dir="rtl"] .h-svc dt a:hover::after{transform:translateX(-3px)}
+/* legal pages: contents and numbered sections */
+.l-toc{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:20px 24px;margin:0 0 40px}
+.l-toc p{margin:0 0 10px;font-weight:700}
+.l-toc ol{margin:0;padding-inline-start:20px;columns:2;column-gap:40px}
+.l-toc li{margin:0 0 6px;break-inside:avoid;line-height:1.5}
+.l-toc a{color:var(--accent);text-decoration:none}
+.l-toc a:hover{text-decoration:underline}
+.l-body section{scroll-margin-top:90px;padding:0;margin:0;border:0;background:none}
+.l-body h2 span{color:var(--accent);margin-inline-end:4px}
+.l-body ul{padding-inline-start:22px}
+.l-body li{margin-bottom:8px}
+@media (max-width:760px){.l-toc ol{columns:1}}
+.l-body{max-width:860px}.l-body p{max-width:none}
