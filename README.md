@@ -24,6 +24,8 @@ Shared styles and behaviour live in `assets/site.css` and `assets/site.js`.
 ## Preview locally
 Run `python3 -m http.server` and visit http://localhost:8000 (English) or http://localhost:8000/ar/ (Arabic).
 
+Internal links use clean addresses (`about`, not `about.html`). GitHub Pages serves them from the `.html` files; `python3 -m http.server` does not, so open pages by their full file name there. Old `.html` addresses still work and switch to the clean form in the address bar.
+
 ## Publish on GitHub Pages
 Settings → Pages → Source: *Deploy from a branch* → Branch `main`, folder `/ (root)`.
 

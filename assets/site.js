@@ -10,16 +10,17 @@ function $(id){return document.getElementById(id)}
 var AR_PATH=/\/ar\//.test(location.pathname);
 var NF=document.body&&document.body.getAttribute('data-page')==='nf';
 var BASE=AR_PATH&&!NF?'../':'';
-function file(){return location.pathname.split('/').pop()||'index.html'}
+/* page name without .html; '' for the homepage */
+function file(){var f=location.pathname.split('/').pop().replace(/\.html$/,'');return f==='index'?'':f}
 /* Company details shown in the footer and contact block. Leave a value empty to hide it. */
 var CO={phone:'',addr:{en:'Cairo, Egypt',ar:'القاهرة، مصر'},cr:'',tax:''};
 /* Service pages: [file, English name, Arabic name] */
-var SVCS=[['planning-scheduling.html','Planning and scheduling','التخطيط والجدولة'],
- ['progress-reporting.html','Progress monitoring and reporting','متابعة التقدم والتقارير'],
- ['cost-control.html','Cost control and earned value','مراقبة التكاليف والقيمة المكتسبة'],
- ['delay-claims.html','Delay analysis and EOT claims','تحليل التأخير ومطالبات تمديد المدة'],
- ['dashboards.html','Dashboards and management reporting','لوحات المتابعة وتقارير الإدارة'],
- ['planning-training.html','Planning procedures and training','إجراءات التخطيط والتدريب']];
+var SVCS=[['planning-scheduling','Planning and scheduling','التخطيط والجدولة'],
+ ['progress-reporting','Progress monitoring and reporting','متابعة التقدم والتقارير'],
+ ['cost-control','Cost control and earned value','مراقبة التكاليف والقيمة المكتسبة'],
+ ['delay-claims','Delay analysis and EOT claims','تحليل التأخير ومطالبات تمديد المدة'],
+ ['dashboards','Dashboards and management reporting','لوحات المتابعة وتقارير الإدارة'],
+ ['planning-training','Planning procedures and training','إجراءات التخطيط والتدريب']];
 
 var C={
  en:{coT:'Where our founder has worked',toolT:'Tools we use',langBtn:'العربية',nav:['Services','Injaz','Pricing','About us','Resources','Insights','Contact'],fullName:'Ahmed Abd El-Basset AbuOkail',tagline:'Engineering Meets Technology',titleSfx:'Engineering Meets Technology',home:'← Home',
@@ -28,7 +29,7 @@ var C={
    ftTag:'تخطيط ومراقبة مشروعات وبرمجيات إنشاءات لمصر والخليج.',skip:'تخطَّ إلى المحتوى',ftCo:'الشركة',ftAbout:'من نحن',ftSvc:'الخدمات',ftCon:'تواصل',ftProd:'المنتجات',ftApp:'إنجاز',ftPrice:'باقات وأسعار إنجاز',ftTools:'الموارد والأدوات المجانية',ftIns:'مقالات',ftReach:'تواصل معنا',ftLoc:'القاهرة، مصر',ftPriv:'سياسة الخصوصية',ftTerms:'شروط الاستخدام',ftSvcs:'الخدمات',ftPhone:'الهاتف',ftCR:'السجل التجاري',ftTax:'الرقم الضريبي'}
 };
 var NO_AR={PROFILE:'الملف الشخصي',ABOUT:'من نحن',FOUNDER:'المؤسس',PRODUCTS:'المنتجات','TRACK RECORD':'سابقة الأعمال',SERVICES:'الخدمات',PROJECTS:'المشروعات',TOOLS:'الأدوات',CONTACT:'تواصل',PROBLEM:'المشكلة',FEATURES:'المميزات',SCREENS:'الشاشات',STACK:'التقنيات',SCHEDULE:'الجدول الزمني',WBS:'هيكل تجزئة العمل',TRAINING:'التدريب',NOTES:'ملاحظات','NOT FOUND':'غير موجودة','END OF DRAWING SET':'نهاية الصفحة',DWG:'لوحة',REV:'إصدار'};
-var NAV=[['index.html#services','service'],['app.html','app'],['https://injaz.blueprintegypt.com/pricing',''],['about.html','about'],['resources.html','resources evm delay tender logic'],['articles.html','articles'],['index.html#contact','']];
+var NAV=[['./#services','service'],['app','app'],['https://injaz.blueprintegypt.com/pricing',''],['about','about'],['resources','resources evm delay tender logic'],['articles','articles'],['./#contact','']];
 var page=null, lang='en';
 
 var TOOLS=[['p6','Primavera P6'],['excel','Excel'],['powerbi','Power BI'],['autocad','AutoCAD'],['word','Word'],['powerpoint','PowerPoint'],['ai',{en:'AI tools',ar:'أدوات AI'}]];
@@ -50,10 +51,10 @@ var Site={
  base:BASE, svcs:SVCS, co:CO,
  /* free planning tools, shown on the homepage and the resources page */
  tools:function(){var ar=lang==='ar';return [
-   ['evm.html',ar?'حاسبة القيمة المكتسبة':'Earned value calculator',ar?'أدخل الميزانية والقيم المخططة والمكتسبة والفعلية واحصل على SPI و CPI والانحرافات والتوقعات.':'Enter budget, planned, earned and actual values and get SPI, CPI, variances and forecasts.'],
-   ['delay.html',ar?'أداة تحليل التأخير':'Delay analysis lab',ar?'أضف تأخيرًا كـ Fragnet وشاهد هل يحرك المسار الحرج ويستحق تمديد مدة.':'Insert a delay as a fragnet and see whether it moves the critical path and earns an EOT.'],
-   ['tender.html',ar?'أداة برنامج المناقصة':'Tender schedule lab',ar?'حوّل جدول كميات بسيطًا إلى برنامج زمني بمسار حرج ومنحنى S وتدفق نقدي شهري.':'Turn a simple BOQ into a schedule with critical path, S-curve and monthly cash flow.'],
-   ['logic.html',ar?'مكتبة العلاقات بين الأنشطة':'Activity relationships library',ar?'الأنشطة السابقة واللاحقة ونوع العلاقة والـ Lag للأنشطة الشائعة، مع تصدير إلى P6.':'Predecessors, successors, relationship types and lags for common activities, with a P6 export.']]},
+   ['evm',ar?'حاسبة القيمة المكتسبة':'Earned value calculator',ar?'أدخل الميزانية والقيم المخططة والمكتسبة والفعلية واحصل على SPI و CPI والانحرافات والتوقعات.':'Enter budget, planned, earned and actual values and get SPI, CPI, variances and forecasts.'],
+   ['delay',ar?'أداة تحليل التأخير':'Delay analysis lab',ar?'أضف تأخيرًا كـ Fragnet وشاهد هل يحرك المسار الحرج ويستحق تمديد مدة.':'Insert a delay as a fragnet and see whether it moves the critical path and earns an EOT.'],
+   ['tender',ar?'أداة برنامج المناقصة':'Tender schedule lab',ar?'حوّل جدول كميات بسيطًا إلى برنامج زمني بمسار حرج ومنحنى S وتدفق نقدي شهري.':'Turn a simple BOQ into a schedule with critical path, S-curve and monthly cash flow.'],
+   ['logic',ar?'مكتبة العلاقات بين الأنشطة':'Activity relationships library',ar?'الأنشطة السابقة واللاحقة ونوع العلاقة والـ Lag للأنشطة الشائعة، مع تصدير إلى P6.':'Predecessors, successors, relationship types and lags for common activities, with a P6 export.']]},
  foot:function(){
    var f=$('foot'); if(!f)return; var t=Site.t, ar=lang==='ar';
    function a(h,k,ext){return '<a href="'+h+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(k)+'</a>'}
@@ -62,11 +63,11 @@ var Site={
      a('https://www.linkedin.com/company/blueprint-eg/','LinkedIn',1)+'<span>'+esc(tr(CO.addr))+'</span>';
    var legal=[CO.cr?t('ftCR')+' '+CO.cr:'',CO.tax?t('ftTax')+' '+CO.tax:''].filter(Boolean).map(function(x){return '<span>'+esc(x)+'</span>'}).join('');
    f.innerHTML='<div class="wrap ft-grid">'+
-     '<div class="ft-brand"><a class="brand" href="index.html"><img class="logo-img" src="'+BASE+'assets/logo-mark.png" alt="" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a><p>'+esc(t('ftTag'))+'</p></div>'+
+     '<div class="ft-brand"><a class="brand" href="./"><img class="logo-img" src="'+BASE+'assets/logo-mark.png" alt="" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a><p>'+esc(t('ftTag'))+'</p></div>'+
      '<nav><h4>'+esc(t('ftSvcs'))+'</h4>'+SVCS.map(function(s){return a(s[0],ar?s[2]:s[1])}).join('')+'</nav>'+
-     '<nav><h4>'+esc(t('ftCo'))+'</h4>'+a('about.html',t('ftAbout'))+a('app.html',t('ftApp'))+a('https://injaz.blueprintegypt.com/pricing',t('ftPrice'))+a('resources.html',t('ftTools'))+a('articles.html',t('ftIns'))+'</nav>'+
+     '<nav><h4>'+esc(t('ftCo'))+'</h4>'+a('about',t('ftAbout'))+a('app',t('ftApp'))+a('https://injaz.blueprintegypt.com/pricing',t('ftPrice'))+a('resources',t('ftTools'))+a('articles',t('ftIns'))+'</nav>'+
      '<nav><h4>'+esc(t('ftReach'))+'</h4>'+reach+'</nav>'+
-     '</div><div class="wrap ft-base"><span>© '+new Date().getFullYear()+' Blueprint</span>'+legal+'<span class="ft-legal">'+a('privacy.html',t('ftPriv'))+a('terms.html',t('ftTerms'))+'</span><span>'+esc(t('tagline'))+'</span></div>';
+     '</div><div class="wrap ft-base"><span>© '+new Date().getFullYear()+' Blueprint</span>'+legal+'<span class="ft-legal">'+a('privacy',t('ftPriv'))+a('terms',t('ftTerms'))+'</span><span>'+esc(t('tagline'))+'</span></div>';
  },
  t:function(k){var P=page&&page.T||{};
    if(P[lang]&&P[lang][k]!==undefined)return P[lang][k];
@@ -93,6 +94,8 @@ var Site={
    var th=store('theme'); if(th==='dark'||th==='light')root.setAttribute('data-theme',th);
    $('themeBtn').onclick=function(){var c=root.getAttribute('data-theme'),dark=c?c==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';root.setAttribute('data-theme',n);store('theme',n)};
    var mb=$('menuBtn'),nv=$('nav');mb.onclick=function(){var o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)};nv.addEventListener('click',function(e){if(e.target.closest('a')){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+   /* show the clean address (/about, not /about.html) */
+   if(!NF&&/\.html$/.test(location.pathname)&&history.replaceState){var cp=location.pathname.replace(/(index)?\.html$/,'');history.replaceState(null,'',cp+location.search+location.hash)}
    var forced=window.__BP_LANG, q=new URLSearchParams(location.search).get('lang');
    /* old links used ?lang=ar: send them to the Arabic page */
    if(!forced&&!NF&&!AR_PATH&&q==='ar'){location.replace('ar/'+file()+location.hash);return}

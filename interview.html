@@ -26,7 +26,7 @@
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><img class="logo-img" src="assets/logo-mark.png" alt="Blueprint logo" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a>
+    <a class="brand" href="./"><img class="logo-img" src="assets/logo-mark.png" alt="Blueprint logo" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a>
     <nav class="links" id="nav"></nav>
     <div class="controls">
       <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -38,7 +38,7 @@
 
 <main id="main">
   <div class="subhero"><div class="wrap">
-    <a class="crumb" href="index.html" data-i="home"></a>
+    <a class="crumb" href="./" data-i="home"></a>
     <h1 data-i="pT"></h1><p data-i="pP"></p>
   </div></div>
 
@@ -66,14 +66,14 @@
 
       <div class="panel iv-res" id="res"></div>
 
-      <div class="nextlinks"><a class="btn btn-primary" href="logic.html" data-i="goLogic"></a><a class="btn btn-line" href="evm.html" data-i="goEvm"></a><a class="btn btn-line" href="delay.html" data-i="goDelay"></a></div>
+      <div class="nextlinks"><a class="btn btn-primary" href="logic" data-i="goLogic"></a><a class="btn btn-line" href="evm" data-i="goEvm"></a><a class="btn btn-line" href="delay" data-i="goDelay"></a></div>
     </div>
   </section>
 </main>
 
 <footer class="site-foot" id="foot"></footer>
 
-<script src="assets/site.js?v=28"></script>
+<script src="assets/site.js?v=30"></script>
 <script>
 (function(){
 "use strict";
@@ -144,12 +144,12 @@ ar:{pT:'تقييم مقابلات مهندسي التخطيط',
 
 /* study links per topic */
 var STUDY={
- basics:[['logic.html',{en:'Activity relationships library',ar:'مكتبة العلاقات بين الأنشطة'}],['article-logic.html',{en:'Article: activity relationships',ar:'مقال: العلاقات بين الأنشطة'}]],
- p6:[['logic.html',{en:'Fragnet builder and P6 XER',ar:'بناء Fragnet وملف P6 XER'}],['article-tender.html',{en:'Article: preparing a tender schedule',ar:'مقال: إعداد برنامج المناقصة'}]],
- update:[['app.html',{en:'Injaz progress tracking app',ar:'تطبيق إنجاز لمتابعة التقدم'}],['evm.html',{en:'Earned value lab',ar:'أداة القيمة المكتسبة'}]],
- evm:[['evm.html',{en:'Earned value lab',ar:'أداة القيمة المكتسبة'}],['article-evm.html',{en:'Article: SPI and CPI',ar:'مقال: SPI و CPI'}],['tender.html',{en:'Tender lab: S-curve and cash flow',ar:'أداة المناقصة: منحنى S والتدفق النقدي'}]],
- delay:[['delay.html',{en:'Delay analysis lab',ar:'أداة تحليل التأخير'}],['article-tia.html',{en:'Article: time impact analysis',ar:'مقال: تحليل الأثر الزمني'}]],
- lead:[['article-boq.html',{en:'Article: BOQ to tender schedule',ar:'مقال: من جدول الكميات للبرنامج'}],['tender.html',{en:'Tender schedule lab',ar:'أداة برنامج المناقصة'}]]
+ basics:[['logic',{en:'Activity relationships library',ar:'مكتبة العلاقات بين الأنشطة'}],['article-logic',{en:'Article: activity relationships',ar:'مقال: العلاقات بين الأنشطة'}]],
+ p6:[['logic',{en:'Fragnet builder and P6 XER',ar:'بناء Fragnet وملف P6 XER'}],['article-tender',{en:'Article: preparing a tender schedule',ar:'مقال: إعداد برنامج المناقصة'}]],
+ update:[['app',{en:'Injaz progress tracking app',ar:'تطبيق إنجاز لمتابعة التقدم'}],['evm',{en:'Earned value lab',ar:'أداة القيمة المكتسبة'}]],
+ evm:[['evm',{en:'Earned value lab',ar:'أداة القيمة المكتسبة'}],['article-evm',{en:'Article: SPI and CPI',ar:'مقال: SPI و CPI'}],['tender',{en:'Tender lab: S-curve and cash flow',ar:'أداة المناقصة: منحنى S والتدفق النقدي'}]],
+ delay:[['delay',{en:'Delay analysis lab',ar:'أداة تحليل التأخير'}],['article-tia',{en:'Article: time impact analysis',ar:'مقال: تحليل الأثر الزمني'}]],
+ lead:[['article-boq',{en:'Article: BOQ to tender schedule',ar:'مقال: من جدول الكميات للبرنامج'}],['tender',{en:'Tender schedule lab',ar:'أداة برنامج المناقصة'}]]
 };
 
 /* ---------- question bank: [topic, question EN, question AR, answer EN, answer AR] ---------- */

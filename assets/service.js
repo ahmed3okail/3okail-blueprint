@@ -13,7 +13,7 @@ ar:{kick:'خدمة',ctaMain:'احجز استشارة',ctaMail:'راسل المب
 
 /* need: index of the matching option in the homepage request form */
 var SV={
-planning:{need:0,tool:['tender.html',{en:'Tender schedule lab',ar:'أداة برنامج المناقصة'}],
+planning:{need:0,tool:['tender',{en:'Tender schedule lab',ar:'أداة برنامج المناقصة'}],
  en:{h1:'Planning and scheduling',
   lead:'Tender schedules built from the BOQ and drawings, and Primavera P6 baselines that the engineer can approve and your site team can actually follow.',
   get:['Tender schedule with method statement, key dates and histograms','Primavera P6 baseline: WBS, activities, logic, calendars and constraints','Resource and cost loading tied to the BOQ','Cash-flow and S-curve forecasts for the contract period','Narrative report that explains assumptions and the critical path','Schedule submittal ready for the consultant review cycle'],
@@ -49,7 +49,7 @@ progress:{need:1,tool:null,
        ['هل يمكنكم استلام التحديثات لمشروع قائم؟','نعم. نبدأ بمراجعة البرنامج الحالي وآخر التحديثات، ونصلح ما يلزم، ثم نستكمل الدورة الشهرية.'],
        ['ما الصيغ التي يمكن أن يتبعها التقرير؟','يمكننا اتباع نموذج العميل أو جهة التمويل، أو استخدام تقريرنا القياسي بملخص تنفيذي ومنحنيات S والمراحل الرئيسية والمخاطر.']]}},
 
-cost:{need:1,tool:['evm.html',{en:'Earned value calculator',ar:'حاسبة القيمة المكتسبة'}],
+cost:{need:1,tool:['evm',{en:'Earned value calculator',ar:'حاسبة القيمة المكتسبة'}],
  en:{h1:'Cost control and earned value',
   lead:'Cost loading, earned value and cash-flow forecasts that show where the money is going and what the project will cost at completion.',
   get:['Cost-loaded schedule linked to the BOQ and the budget','Earned value reporting: PV, EV, AC, SPI, CPI and variances','Estimate at completion and cost-to-complete forecasts','Monthly cash-flow forecast for the contractor or the developer','Purchase order and subcontract review against the BOQ','Cost report with the main drivers of overrun explained'],
@@ -67,7 +67,7 @@ cost:{need:1,tool:['evm.html',{en:'Earned value calculator',ar:'حاسبة ال�
        ['من أين تأتي التكلفة الفعلية؟','من الحسابات أو نظام ERP لديكم. نتفق مع الإدارة المالية على مستخرج شهري بسيط حتى تكون الأرقام متسقة.'],
        ['هل الخدمة مفيدة للمطورين كما للمقاولين؟','نعم. يستخدمها المطورون لمتابعة تقدم المقاول مقابل المدفوعات وتوقع التمويل الذي يحتاجونه.']]}},
 
-delay:{need:2,tool:['delay.html',{en:'Delay analysis lab',ar:'أداة تحليل التأخير'}],
+delay:{need:2,tool:['delay',{en:'Delay analysis lab',ar:'أداة تحليل التأخير'}],
  en:{h1:'Delay analysis and EOT claims',
   lead:'Delay registers, fragnets and Time Impact Analysis prepared under FIDIC and backed by site records, so an extension of time request can stand up to review.',
   get:['Delay register with events, dates, causes and responsibility','Notices and supporting letters in line with the contract clauses','Fragnets and Time Impact Analysis on the approved schedule','Concurrent delay review and entitlement assessment','EOT claim report with the records that support each event','Support in meetings with the engineer and in responses to comments'],
@@ -103,7 +103,7 @@ dash:{need:1,tool:null,
        ['أين تُحفظ بياناتنا؟','في بيئتكم: مساحة Power BI أو SharePoint أو خادم الملفات لديكم. لا نحتفظ بنسخ بعد التسليم.'],
        ['هل يمكن أن تقرأ لوحة المتابعة من إنجاز؟','نعم. لعملاء إنجاز نربط لوحة المتابعة ببيانات التقدم المعتمدة فيه.']]}},
 
-training:{need:0,tool:['logic.html',{en:'Activity relationships library',ar:'مكتبة العلاقات بين الأنشطة'}],
+training:{need:0,tool:['logic',{en:'Activity relationships library',ar:'مكتبة العلاقات بين الأنشطة'}],
  en:{h1:'Planning procedures and training',
   lead:'P6 standards, planning procedures and hands-on training that help your planning team produce consistent schedules on every project.',
   get:['Planning procedure: baseline, updates, revisions and reporting','P6 standards for WBS, coding, calendars and activity naming','Templates for schedules, reports and delay registers','Recovery schedule approach for projects behind programme','Hands-on P6 training on your own projects','Schedule quality reviews against the agreed standards'],
@@ -136,7 +136,7 @@ function render(l){
   $('sRel').innerHTML=S.svcs.filter(function(s,i){return i!==me}).slice(0,6).map(function(s){return '<a href="'+s[0]+'">'+esc(ar?s[2]:s[1])+'</a>'}).join('');
   var tl=$('sTool');
   if(D.tool){tl.hidden=false;tl.href=D.tool[0];tl.textContent=t('toolGo')+': '+D.tool[1][l]}else tl.hidden=true;
-  document.querySelectorAll('.s-book').forEach(function(a){a.href='index.html?need='+D.need+'#contact'});
+  document.querySelectorAll('.s-book').forEach(function(a){a.href='./?need='+D.need+'#contact'});
 }
 S.init({T:T,title:{en:D.en.h1,ar:D.ar.h1},render:render});
 })();

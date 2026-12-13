@@ -53,7 +53,8 @@ function serve() {
     const srv = http.createServer((req, rsp) => {
       let p = decodeURIComponent(req.url.split('?')[0]);
       if (p.endsWith('/')) p += 'index.html';
-      const f = path.join(ROOT, p);
+      let f = path.join(ROOT, p);
+      if (!path.extname(f) && fs.existsSync(f + '.html')) f += '.html';
       if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rsp.writeHead(404); return rsp.end(); }
       rsp.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' });
       fs.createReadStream(f).pipe(rsp);
@@ -61,7 +62,8 @@ function serve() {
   });
 }
 
-const urlFor = (file, lang) => SITE + (lang === 'ar' ? 'ar/' : '') + (file === 'index.html' ? '' : file);
+/* clean addresses: GitHub Pages serves /about from about.html */
+const urlFor = (file, lang) => SITE + (lang === 'ar' ? 'ar/' : '') + (file === 'index.html' ? '' : file.replace(/\.html$/, ''));
 const ogName = (file, lang) => file.replace(/\.html$/, '') + '-' + lang + '.jpg';
 
 /* runs inside the page: copy the rendered text into a parsed copy of the source HTML */
