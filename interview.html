@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Interview assessment · Blueprint</title>
 <meta name="description" content="Planning engineer interview questions with model answers for Engineer, Senior and Section Head levels, in English and Arabic. Rate yourself or score a candidate. By Ahmed AbuOkail.">
 <meta property="og:title" content="Planning interview self-assessment · Blueprint">
@@ -18,14 +19,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=27">
+<link rel="stylesheet" href="assets/site.css?v=28">
 </head>
 <body data-page="interview">
 
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><img class="logo-img" src="assets/logo-mark.png" alt="Blueprint logo" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a>
+    <a class="brand" href="./"><img class="logo-img" src="assets/logo-mark.png" alt="Blueprint logo" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a>
     <nav class="links" id="nav"></nav>
     <div class="controls">
       <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -37,7 +38,7 @@
 
 <main id="main">
   <div class="subhero"><div class="wrap">
-    <a class="crumb" href="index.html" data-i="home"></a>
+    <a class="crumb" href="./" data-i="home"></a>
     <h1 data-i="pT"></h1><p data-i="pP"></p>
   </div></div>
 
@@ -65,22 +66,14 @@
 
       <div class="panel iv-res" id="res"></div>
 
-      <div class="nextlinks"><a class="btn btn-primary" href="logic.html" data-i="goLogic"></a><a class="btn btn-line" href="evm.html" data-i="goEvm"></a><a class="btn btn-line" href="delay.html" data-i="goDelay"></a></div>
+      <div class="nextlinks"><a class="btn btn-primary" href="logic" data-i="goLogic"></a><a class="btn btn-line" href="evm" data-i="goEvm"></a><a class="btn btn-line" href="delay" data-i="goDelay"></a></div>
     </div>
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap ft-grid">
-    <div class="ft-brand"><a class="brand" href="index.html"><img class="logo-img" src="assets/logo-mark.png" alt="" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a><p data-i="ftTag"></p></div>
-    <nav><h4 data-i="ftCo"></h4><a href="about.html" data-i="ftAbout"></a><a href="index.html#services" data-i="ftSvc"></a><a href="index.html#contact" data-i="ftCon"></a></nav>
-    <nav><h4 data-i="ftProd"></h4><a href="app.html" data-i="ftApp"></a><a href="https://injaz.blueprintegypt.com/pricing" data-i="ftPrice"></a><a href="index.html#tools" data-i="ftTools"></a><a href="articles.html" data-i="ftIns"></a></nav>
-    <nav><h4 data-i="ftReach"></h4><a href="mailto:info@blueprintegypt.com">info@blueprintegypt.com</a><a href="mailto:sales@blueprintegypt.com">sales@blueprintegypt.com</a><a href="https://www.linkedin.com/company/blueprint-eg/" target="_blank" rel="noopener">LinkedIn</a><span data-i="ftLoc"></span></nav>
-  </div>
-  <div class="wrap ft-base"><span>© <span id="yr">2026</span> Blueprint</span><span data-i="tagline"></span></div>
-</footer>
+<footer class="site-foot" id="foot"></footer>
 
-<script src="assets/site.js?v=27"></script>
+<script src="assets/site.js?v=30"></script>
 <script>
 (function(){
 "use strict";
@@ -151,12 +144,12 @@ ar:{pT:'تقييم مقابلات مهندسي التخطيط',
 
 /* study links per topic */
 var STUDY={
- basics:[['logic.html',{en:'Activity relationships library',ar:'مكتبة العلاقات بين الأنشطة'}],['article-logic.html',{en:'Article: activity relationships',ar:'مقال: العلاقات بين الأنشطة'}]],
- p6:[['logic.html',{en:'Fragnet builder and P6 XER',ar:'بناء Fragnet وملف P6 XER'}],['article-tender.html',{en:'Article: preparing a tender schedule',ar:'مقال: إعداد برنامج المناقصة'}]],
- update:[['app.html',{en:'Injaz progress tracking app',ar:'تطبيق إنجاز لمتابعة التقدم'}],['evm.html',{en:'Earned value lab',ar:'أداة القيمة المكتسبة'}]],
- evm:[['evm.html',{en:'Earned value lab',ar:'أداة القيمة المكتسبة'}],['article-evm.html',{en:'Article: SPI and CPI',ar:'مقال: SPI و CPI'}],['tender.html',{en:'Tender lab: S-curve and cash flow',ar:'أداة المناقصة: منحنى S والتدفق النقدي'}]],
- delay:[['delay.html',{en:'Delay analysis lab',ar:'أداة تحليل التأخير'}],['article-tia.html',{en:'Article: time impact analysis',ar:'مقال: تحليل الأثر الزمني'}]],
- lead:[['article-boq.html',{en:'Article: BOQ to tender schedule',ar:'مقال: من جدول الكميات للبرنامج'}],['tender.html',{en:'Tender schedule lab',ar:'أداة برنامج المناقصة'}]]
+ basics:[['logic',{en:'Activity relationships library',ar:'مكتبة العلاقات بين الأنشطة'}],['article-logic',{en:'Article: activity relationships',ar:'مقال: العلاقات بين الأنشطة'}]],
+ p6:[['logic',{en:'Fragnet builder and P6 XER',ar:'بناء Fragnet وملف P6 XER'}],['article-tender',{en:'Article: preparing a tender schedule',ar:'مقال: إعداد برنامج المناقصة'}]],
+ update:[['app',{en:'Injaz progress tracking app',ar:'تطبيق إنجاز لمتابعة التقدم'}],['evm',{en:'Earned value lab',ar:'أداة القيمة المكتسبة'}]],
+ evm:[['evm',{en:'Earned value lab',ar:'أداة القيمة المكتسبة'}],['article-evm',{en:'Article: SPI and CPI',ar:'مقال: SPI و CPI'}],['tender',{en:'Tender lab: S-curve and cash flow',ar:'أداة المناقصة: منحنى S والتدفق النقدي'}]],
+ delay:[['delay',{en:'Delay analysis lab',ar:'أداة تحليل التأخير'}],['article-tia',{en:'Article: time impact analysis',ar:'مقال: تحليل الأثر الزمني'}]],
+ lead:[['article-boq',{en:'Article: BOQ to tender schedule',ar:'مقال: من جدول الكميات للبرنامج'}],['tender',{en:'Tender schedule lab',ar:'أداة برنامج المناقصة'}]]
 };
 
 /* ---------- question bank: [topic, question EN, question AR, answer EN, answer AR] ---------- */
