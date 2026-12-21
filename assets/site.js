@@ -116,3 +116,53 @@ var Site={
 };
 window.Site=Site;
 })();
+
+/* Colour letters on big headings + faint torch. Mouse only; off for reduced motion.
+   Latin text is split per letter, Arabic per word so letters stay joined. */
+(function(){
+ if(!matchMedia('(pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var PAL=['#3B9BFF','#38BDF8','#60A5FA','#7DD3FC','#2563EB','#93C5FD'];
+ function split(h){
+  if(h.dataset.lt)return;h.dataset.lt='1';
+  var w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),ns=[],n;while((n=w.nextNode()))ns.push(n);
+  ns.forEach(function(t){
+   var ar=/[\u0600-\u06FF]/.test(t.data),parts=ar?t.data.split(/(\s+)/):Array.from(t.data),f=document.createDocumentFragment();
+   parts.forEach(function(c){if(!c.trim()){f.appendChild(document.createTextNode(c));return}var s=document.createElement('span');s.className='lt';s.setAttribute('aria-hidden','true');s.textContent=c;f.appendChild(s)});
+   t.parentNode.replaceChild(f,t)});
+  if(!h.getAttribute('aria-label'))h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());
+ }
+ function init(){
+  var t=document.createElement('div');t.id='torch';t.setAttribute('aria-hidden','true');document.body.appendChild(t);
+  var raf=0,x=0,y=0;
+  addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(function(){raf=0;t.style.setProperty('--tx',x+'px');t.style.setProperty('--ty',y+'px');t.classList.add('on')})},{passive:true});
+  document.documentElement.addEventListener('pointerleave',function(){t.classList.remove('on')});
+  // split on first hover, so text set later by the page scripts is picked up too
+  document.addEventListener('pointerover',function(e){
+   var h=e.target.closest&&e.target.closest('h1,h2');
+   if(h&&!h.dataset.lt&&parseFloat(getComputedStyle(h).fontSize)>=26&&!h.querySelector('img,svg,input,button'))split(h);
+   var s=e.target.closest&&e.target.closest('.lt');if(!s)return;
+   s.style.transition='none';s.style.color=PAL[Math.random()*PAL.length|0];s.getBoundingClientRect();
+   clearTimeout(s._t);s._t=setTimeout(function(){s.style.transition='';s.style.color=''},350)});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+/* Drawing sheet: frame with zone marks, and a title block at the end of each section with a heading */
+(function(){
+ function init(){
+  var ar=document.documentElement.lang==='ar',f=document.createElement('div');f.id='sheet';f.setAttribute('aria-hidden','true');
+  var h='',n=8,L='ABCDEF';
+  for(var i=1;i<n;i++)h+='<i class="zt" style="left:'+(i*100/n)+'%"><b>'+(i)+'</b></i>';
+  for(var j=1;j<L.length;j++)h+='<i class="zs" style="top:'+(j*100/L.length)+'%"><b>'+L[j-1]+'</b></i>';
+  f.innerHTML=h;document.body.appendChild(f);
+  var page=(document.body.getAttribute('data-page')||'page').toUpperCase().slice(0,3),k=0;
+  [].forEach.call(document.querySelectorAll('main section'),function(s){
+   var hd=s.querySelector('h2');if(!hd||s.querySelector('.tb'))return;k++;
+   var w=document.createElement('div'),tb=document.createElement('div');w.className='wrap tbw';tb.className='tb';tb.setAttribute('aria-hidden','true');
+   var name=(hd.getAttribute('aria-label')||hd.textContent).trim();if(name.length>34)name=name.slice(0,33)+'…';
+   tb.innerHTML='<span><small>'+(ar?'المشروع':'Project')+'</small>Blueprint</span><span><small>'+(ar?'العنوان':'Title')+'</small>'+S2(name)+'</span><span><small>'+(ar?'لوحة':'Sheet')+'</small>'+page+'-'+(k<10?'0':'')+k+'</span><span><small>'+(ar?'المقياس':'Scale')+'</small>'+(ar?'بدون':'NTS')+'</span>';
+   w.appendChild(tb);s.appendChild(w)});
+ }
+ function S2(x){return x.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
