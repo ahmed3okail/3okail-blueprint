@@ -117,21 +117,32 @@ var Site={
 window.Site=Site;
 })();
 
-/* Soft light on big headings + faint torch. Mouse only; off for reduced motion */
+/* Colour letters on big headings + faint torch. Mouse only; off for reduced motion.
+   Latin text is split per letter, Arabic per word so letters stay joined. */
 (function(){
  if(!matchMedia('(pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var PAL=['#3B9BFF','#38BDF8','#60A5FA','#7DD3FC','#2563EB','#93C5FD'];
+ function split(h){
+  if(h.dataset.lt)return;h.dataset.lt='1';
+  var w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),ns=[],n;while((n=w.nextNode()))ns.push(n);
+  ns.forEach(function(t){
+   var ar=/[\u0600-\u06FF]/.test(t.data),parts=ar?t.data.split(/(\s+)/):Array.from(t.data),f=document.createDocumentFragment();
+   parts.forEach(function(c){if(!c.trim()){f.appendChild(document.createTextNode(c));return}var s=document.createElement('span');s.className='lt';s.setAttribute('aria-hidden','true');s.textContent=c;f.appendChild(s)});
+   t.parentNode.replaceChild(f,t)});
+  if(!h.getAttribute('aria-label'))h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());
+ }
  function init(){
   var t=document.createElement('div');t.id='torch';t.setAttribute('aria-hidden','true');document.body.appendChild(t);
   var raf=0,x=0,y=0;
   addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(function(){raf=0;t.style.setProperty('--tx',x+'px');t.style.setProperty('--ty',y+'px');t.classList.add('on')})},{passive:true});
   document.documentElement.addEventListener('pointerleave',function(){t.classList.remove('on')});
-  [].forEach.call(document.querySelectorAll('h1,h2'),function(h){
-   if(parseFloat(getComputedStyle(h).fontSize)<26||h.querySelector('img,svg'))return;
-   var set=function(){h.style.setProperty('--hc',getComputedStyle(h).color)};
-   h.addEventListener('pointerenter',function(){set();h.classList.add('hl-on');requestAnimationFrame(function(){h.classList.add('hl-in')})});
-   h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();h.style.setProperty('--hx',(e.clientX-r.left)+'px');h.style.setProperty('--hy',(e.clientY-r.top)+'px')});
-   h.addEventListener('pointerleave',function(){h.classList.remove('hl-in')});
-  });
+  // split on first hover, so text set later by the page scripts is picked up too
+  document.addEventListener('pointerover',function(e){
+   var h=e.target.closest&&e.target.closest('h1,h2');
+   if(h&&!h.dataset.lt&&parseFloat(getComputedStyle(h).fontSize)>=26&&!h.querySelector('img,svg,input,button'))split(h);
+   var s=e.target.closest&&e.target.closest('.lt');if(!s)return;
+   s.style.transition='none';s.style.color=PAL[Math.random()*PAL.length|0];s.getBoundingClientRect();
+   clearTimeout(s._t);s._t=setTimeout(function(){s.style.transition='';s.style.color=''},350)});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
