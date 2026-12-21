@@ -259,3 +259,5 @@
 .h-svc dt{font-size:1.15rem}
 .h-sx{grid-template-columns:1fr 1fr 200px}
 @media (max-width:900px){.h-sx{grid-template-columns:1fr}}
+.h-navy .h-intro{color:#aab9cf}
+.h-reach li[hidden]{display:none}
