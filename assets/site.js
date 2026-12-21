@@ -146,3 +146,23 @@ window.Site=Site;
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* Drawing sheet: frame with zone marks, and a title block at the end of each section with a heading */
+(function(){
+ function init(){
+  var ar=document.documentElement.lang==='ar',f=document.createElement('div');f.id='sheet';f.setAttribute('aria-hidden','true');
+  var h='',n=8,L='ABCDEF';
+  for(var i=1;i<n;i++)h+='<i class="zt" style="left:'+(i*100/n)+'%"><b>'+(i)+'</b></i>';
+  for(var j=1;j<L.length;j++)h+='<i class="zs" style="top:'+(j*100/L.length)+'%"><b>'+L[j-1]+'</b></i>';
+  f.innerHTML=h;document.body.appendChild(f);
+  var page=(document.body.getAttribute('data-page')||'page').toUpperCase().slice(0,3),k=0;
+  [].forEach.call(document.querySelectorAll('main section'),function(s){
+   var hd=s.querySelector('h2');if(!hd||s.querySelector('.tb'))return;k++;
+   var w=document.createElement('div'),tb=document.createElement('div');w.className='wrap tbw';tb.className='tb';tb.setAttribute('aria-hidden','true');
+   var name=(hd.getAttribute('aria-label')||hd.textContent).trim();if(name.length>34)name=name.slice(0,33)+'…';
+   tb.innerHTML='<span><small>'+(ar?'المشروع':'Project')+'</small>Blueprint</span><span><small>'+(ar?'العنوان':'Title')+'</small>'+S2(name)+'</span><span><small>'+(ar?'لوحة':'Sheet')+'</small>'+page+'-'+(k<10?'0':'')+k+'</span><span><small>'+(ar?'المقياس':'Scale')+'</small>'+(ar?'بدون':'NTS')+'</span>';
+   w.appendChild(tb);s.appendChild(w)});
+ }
+ function S2(x){return x.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
