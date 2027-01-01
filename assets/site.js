@@ -1,4 +1,4 @@
-/* Blueprint · shared behaviour: language, theme, header, footer, reveal */
+/* Blueprint · shared behaviour: language, header, footer, reveal */
 (function(){
 "use strict";
 var root=document.documentElement;
@@ -63,7 +63,7 @@ var Site={
      a('https://www.linkedin.com/company/blueprint-eg/','LinkedIn',1)+'<span>'+esc(tr(CO.addr))+'</span>';
    var legal=[CO.cr?t('ftCR')+' '+CO.cr:'',CO.tax?t('ftTax')+' '+CO.tax:''].filter(Boolean).map(function(x){return '<span>'+esc(x)+'</span>'}).join('');
    f.innerHTML='<div class="wrap ft-grid">'+
-     '<div class="ft-brand"><a class="brand" href="./"><img class="logo-img" src="'+BASE+'assets/logo-mark.png" alt="" width="34" height="34"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a><p>'+esc(t('ftTag'))+'</p></div>'+
+     '<div class="ft-brand"><a class="brand" href="./"><img class="logo-img" src="'+BASE+'assets/print/logo.svg" alt="" width="40" height="41"><span class="bt">BLUE<span class="bt-b">PRINT</span></span></a><p>'+esc(t('ftTag'))+'</p></div>'+
      '<nav><h4>'+esc(t('ftSvcs'))+'</h4>'+SVCS.map(function(s){return a(s[0],ar?s[2]:s[1])}).join('')+'</nav>'+
      '<nav><h4>'+esc(t('ftCo'))+'</h4>'+a('about',t('ftAbout'))+a('app',t('ftApp'))+a('https://injaz.blueprintegypt.com/pricing',t('ftPrice'))+a('resources',t('ftTools'))+a('articles',t('ftIns'))+'</nav>'+
      '<nav><h4>'+esc(t('ftReach'))+'</h4>'+reach+'</nav>'+
@@ -91,8 +91,9 @@ var Site={
  },
  init:function(p){
    page=p||{};
-   var th=store('theme'); if(th==='dark'||th==='light')root.setAttribute('data-theme',th);
-   $('themeBtn').onclick=function(){var c=root.getAttribute('data-theme'),dark=c?c==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';root.setAttribute('data-theme',n);store('theme',n)};
+   /* one colour scheme site-wide; only the unlisted interview page still has a light/dark button */
+   var tb=$('themeBtn'),th=store('theme');if(tb){if(th==='dark'||th==='light')root.setAttribute('data-theme',th);
+     tb.onclick=function(){var c=root.getAttribute('data-theme'),dark=c?c==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';root.setAttribute('data-theme',n);store('theme',n)}}
    var mb=$('menuBtn'),nv=$('nav');mb.onclick=function(){var o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)};nv.addEventListener('click',function(e){if(e.target.closest('a')){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
    /* show the clean address (/about, not /about.html) */
    if(!NF&&/\.html$/.test(location.pathname)&&history.replaceState){var cp=location.pathname.replace(/(index)?\.html$/,'');history.replaceState(null,'',cp+location.search+location.hash)}
@@ -121,7 +122,7 @@ window.Site=Site;
    Latin text is split per letter, Arabic per word so letters stay joined. */
 (function(){
  if(!matchMedia('(pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- var PAL=['#3B9BFF','#38BDF8','#60A5FA','#7DD3FC','#2563EB','#93C5FD'];
+ var PAL=['#9CCBFF','#7CC4FF','#7FE0FF','#C6DBFF'],INK=['#2563EB','#3B9BFF','#0284C7'];   /* INK: on white paper */
  function split(h){
   if(h.dataset.lt)return;h.dataset.lt='1';
   var w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),ns=[],n;while((n=w.nextNode()))ns.push(n);
@@ -141,28 +142,8 @@ window.Site=Site;
    var h=e.target.closest&&e.target.closest('h1,h2');
    if(h&&!h.dataset.lt&&parseFloat(getComputedStyle(h).fontSize)>=26&&!h.querySelector('img,svg,input,button'))split(h);
    var s=e.target.closest&&e.target.closest('.lt');if(!s)return;
-   s.style.transition='none';s.style.color=PAL[Math.random()*PAL.length|0];s.getBoundingClientRect();
+   s.style.transition='none';var P=s.closest('.b-white,.article,.l-body')?INK:PAL;s.style.color=P[Math.random()*P.length|0];s.getBoundingClientRect();
    clearTimeout(s._t);s._t=setTimeout(function(){s.style.transition='';s.style.color=''},350)});
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-
-/* Drawing sheet: frame with zone marks, and a title block at the end of each section with a heading */
-(function(){
- function init(){
-  var ar=document.documentElement.lang==='ar',f=document.createElement('div');f.id='sheet';f.setAttribute('aria-hidden','true');
-  var h='',n=8,L='ABCDEF';
-  for(var i=1;i<n;i++)h+='<i class="zt" style="left:'+(i*100/n)+'%"><b>'+(i)+'</b></i>';
-  for(var j=1;j<L.length;j++)h+='<i class="zs" style="top:'+(j*100/L.length)+'%"><b>'+L[j-1]+'</b></i>';
-  f.innerHTML=h;document.body.appendChild(f);
-  var page=(document.body.getAttribute('data-page')||'page').toUpperCase().slice(0,3),k=0;
-  [].forEach.call(document.querySelectorAll('main section'),function(s){
-   var hd=s.querySelector('h2');if(!hd||s.querySelector('.tb'))return;k++;
-   var w=document.createElement('div'),tb=document.createElement('div');w.className='wrap tbw';tb.className='tb';tb.setAttribute('aria-hidden','true');
-   var name=(hd.getAttribute('aria-label')||hd.textContent).trim();if(name.length>34)name=name.slice(0,33)+'…';
-   tb.innerHTML='<span><small>'+(ar?'المشروع':'Project')+'</small>Blueprint</span><span><small>'+(ar?'العنوان':'Title')+'</small>'+S2(name)+'</span><span><small>'+(ar?'لوحة':'Sheet')+'</small>'+page+'-'+(k<10?'0':'')+k+'</span><span><small>'+(ar?'المقياس':'Scale')+'</small>'+(ar?'بدون':'NTS')+'</span>';
-   w.appendChild(tb);s.appendChild(w)});
- }
- function S2(x){return x.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

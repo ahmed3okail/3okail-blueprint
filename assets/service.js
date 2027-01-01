@@ -133,10 +133,13 @@ function render(l){
   $('sSteps').innerHTML=t('steps').map(function(s){return '<li><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></li>'}).join('');
   $('sFaq').innerHTML=t('faq').map(function(q){return '<details><summary>'+esc(q[0])+'</summary><p>'+esc(q[1])+'</p></details>'}).join('');
   var me=ORDER.indexOf(id);
+  art(l,me);
   $('sRel').innerHTML=S.svcs.filter(function(s,i){return i!==me}).slice(0,6).map(function(s){return '<a href="'+s[0]+'">'+esc(ar?s[2]:s[1])+'</a>'}).join('');
   var tl=$('sTool');
   if(D.tool){tl.hidden=false;tl.href=D.tool[0];tl.textContent=t('toolGo')+': '+D.tool[1][l]}else tl.hidden=true;
   document.querySelectorAll('.s-book').forEach(function(a){a.href='./?need='+D.need+'#contact'});
 }
+/* drawings come from drawings.js and stay out of the prerendered HTML */
+function art(l,me){if(window.__BP_LANG)return;var a=document.querySelector('.p-scene'),b=document.querySelector('.p-smp');a.innerHTML=BPD.sceneBig(l,me);b.innerHTML=BPD.sample(l,me);BPD.watch(a.parentNode);BPD.watch(b)}
 S.init({T:T,title:{en:D.en.h1,ar:D.ar.h1},render:render});
 })();

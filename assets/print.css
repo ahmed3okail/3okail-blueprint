@@ -1,0 +1,91 @@
+/* Blueprint look for every page: white pen lines on blue print paper.
+   Loaded after site.css / home.css, it sets the palette, the paper, the hand-lettered headings and the
+   drawings' behaviour. Long texts (articles, legal) sit on white paper with blue ink, which is easier to read. */
+:root,:root[data-theme]{
+  --bg:#213E92;--surface:#1B3480;--surface-2:#1A3380;--ink:#EDF3FF;--muted:#C9D7F7;--dim:#C9D7F7;--line:rgba(226,236,255,.5);
+  --grid:transparent;--grid-major:transparent;--accent:#A9D1FF;--accent-2:#9CCBFF;--accent-soft:rgba(226,236,255,.14);--on-accent:#16286F;
+  --crit:#FFB4B4;--crit-soft:rgba(190,40,60,.45);--good:#8FF0C4;--good-soft:rgba(10,110,85,.5);--warn:#FFD479;
+  --shadow:none;--r:2px;--hand:"Architects Daughter";--hs:1;color-scheme:dark}
+:root[lang="ar"]{--hand:"Playpen Sans Arabic";--hs:.94}
+body{background:#213E92 url(print/paper.jpg)}
+.h-navy,.h-hero:not(.p-sheet),.h-blue,footer.site-foot{background:#132368 url(print/paper-deep.jpg);color:var(--ink)}
+.h-tint{background:none}
+::selection{background:#EDF3FF;color:#16286F}
+
+/* lettering */
+h1,main h2,.h-title{font-family:var(--hand),cursive;font-weight:400!important;letter-spacing:0!important;line-height:1.35!important;text-wrap:balance}
+[lang=en] h1,[lang=en] main h2,[lang=en] .h-title{line-height:1.22!important}
+.a-vm p,.a-promise p{letter-spacing:0;font-weight:400}.a-promise p{font-family:var(--hand),cursive;line-height:1.35}
+.h-where,.h-where a{color:var(--dim)}.h-lead,.h-navy .h-intro,.h-blue .h-body,.a-light,.a-val p,.h-steps p,.l-updated{color:var(--dim)}
+
+/* small headings inside texts and lists stay in the reading font */
+main .article h2,main .l-body h2,main #list h2,main .a-vm h2{font-family:var(--font);font-weight:600!important}
+
+/* header */
+header.top{background:#16296F;border-bottom:1.5px solid var(--line);backdrop-filter:none}
+.logo-img{border-radius:0;width:40px;height:41px;object-fit:contain}
+.brand .bt .bt-b,:root[data-theme="dark"] .brand .bt .bt-b,.ft-brand .bt .bt-b{color:#9CCBFF}
+nav.links a{color:var(--ink);border-radius:2px}
+nav.links a:hover,nav.links a.cur{background:rgba(226,236,255,.14)}
+.icon-btn{background:none;border-radius:2px;min-height:40px}.icon-btn:hover{background:rgba(226,236,255,.14)}
+.skip{background:#EDF3FF;color:#16286F;border-radius:2px}
+
+/* buttons and boxes */
+.h-btn,.btn{border-radius:2px}
+.h-btn-main,.a-btn-white{background:#EDF3FF;color:#16286F}.h-btn-main:hover,.a-btn-white:hover{background:#fff}
+.h-btn-ghost{border-color:var(--line)}.h-btn-ghost:hover{border-color:#fff}
+.panel,.s-when li,.s-faq details,.s-rel a,.a-diff>div,.l-toc,.h-shot{border-radius:2px}
+.a-diff>div{border:1.5px solid var(--line)}
+.h-cap,.h-art,.a-val,.a-val:nth-child(even),.h-steps li{border-color:var(--line)!important}
+.h-steps li::before,.a-mkt li::before{background:#16296F;border:1.5px solid var(--ink);color:var(--ink);border-radius:50%}
+.s-list li::before{width:11px;height:0;top:.78em;border:0;border-top:1.5px solid;border-radius:0;background:none;box-shadow:none}
+
+/* each section is a sheet: pen lines at the sides, a double line between sheets */
+.h-sec,main>.h-hero{position:relative}
+.h-sec::before,main>.h-hero::before{content:"";position:absolute;inset:0 clamp(7px,2.4vw,38px);border:solid var(--line);border-width:0 1.5px;pointer-events:none}
+.h-sec::after{content:"";position:absolute;top:0;inset-inline:clamp(7px,2.4vw,38px);height:5px;border:solid var(--line);border-width:1.5px 0 1px;pointer-events:none}
+[data-page=legal] .h-sec::before,[data-page=legal] .h-sec::after{display:none}
+
+/* about: the big sheet behind the title */
+.p-sheet{background:none}
+.p-sheet::after{content:"";position:absolute;z-index:0;inset-block:0;inset-inline-end:0;width:62%;background:url(print/sheet-wide-en.jpg) 20% 60%/cover;pointer-events:none;-webkit-mask:linear-gradient(to right,transparent,#000 45%);mask:linear-gradient(to right,transparent,#000 45%)}
+[lang=ar] .p-sheet::after{background-image:url(print/sheet-wide-ar.jpg);-webkit-mask:linear-gradient(to left,transparent,#000 45%);mask:linear-gradient(to left,transparent,#000 45%)}
+.p-sheet .wrap{position:relative;z-index:1}.p-sheet h1{max-width:13ch}.p-sheet .h-lead{max-width:40ch}
+
+/* service pages: what the service does, and a sample of what it delivers */
+.p-scene{position:absolute;inset:0;margin-inline:auto;pointer-events:none}
+.p-scene .b-draw,.p-scene>svg,.p-scene>div{position:absolute;inset-inline-end:20px;top:50%;transform:translateY(-50%);width:min(43%,470px)}
+.s-hero h1{max-width:13ch}.s-hero .h-lead{max-width:44ch}
+.p-smp{margin:36px 0 0;max-width:620px;border:1.5px solid var(--line);padding:20px 22px}
+
+/* drawings */
+.b-draw svg,.p-smp svg,.p-scene svg{display:block;width:100%;overflow:visible;font-family:var(--hand),"Playpen Sans Arabic","Architects Daughter",cursive}
+svg .tx{fill:currentColor;stroke:none}
+.b-draw .ln{stroke-dasharray:1 1;stroke-dashoffset:1}.b-draw .tx,.b-draw .da{opacity:0}
+.b-draw.b-on .ln{stroke-dashoffset:0;transition:stroke-dashoffset .9s ease-out var(--d,0s)}
+.b-draw.b-on .tx,.b-draw.b-on .da{opacity:.95;transition:opacity .7s .8s}
+
+/* white paper for long texts */
+.article.panel,[data-page=legal] .h-sec{
+  --ink:#1B2F6E;--muted:#3D4F80;--line:rgba(28,58,140,.3);--accent:#1D4FC4;--surface:#fff;--surface-2:#EEF3FC;--accent-soft:#E3ECFC;--on-accent:#fff;
+  --crit:#B42318;--crit-soft:#FDE8E8;--good:#04694A;--good-soft:#DCF5EA;--warn:#92400E;
+  background:#F7F9FD;color:var(--ink);color-scheme:light}
+.article.panel{border:0;box-shadow:0 0 0 1.5px #EDF3FF,0 0 0 7px #213E92,0 0 0 8px rgba(226,236,255,.6)}
+.article h2,.l-body h2{color:#1C3A8C}
+
+footer.site-foot{border-top:1.5px solid var(--line)}
+footer.site-foot nav a,.ft-brand p,footer.site-foot nav span,.ft-base,.ft-base .ft-legal a{color:var(--dim)}
+footer.site-foot nav a:hover,.ft-base .ft-legal a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.ft-base{border-color:var(--line)}
+#torch{background:radial-gradient(320px circle at var(--tx,50%) var(--ty,50%),rgba(190,215,255,.12),transparent)}
+
+@media(max-width:900px){
+  .p-sheet{padding-top:0!important}
+  .p-sheet::after,[lang=ar] .p-sheet::after{position:relative;display:block;width:100%;height:min(52vw,360px);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+  .p-sheet{display:flex;flex-direction:column}.p-sheet::after{order:-1}.p-sheet .wrap{width:100%}
+  .p-scene{position:static}.p-scene .b-draw,.p-scene>div{position:static;transform:none;width:min(100%,360px);margin:0 0 34px}
+}
+@media(max-width:420px){.brand .bt{display:inline;font-size:.95rem}}
+@media print{body,.h-sec,.h-hero{background:#fff!important}:root{--ink:#111;--muted:#333;--line:#999}}
+.lg-crit,.iv-rate button.on.lo{color:#132368}
+input::placeholder,textarea::placeholder{color:currentColor;opacity:.62}
