@@ -222,7 +222,7 @@ function lastmod(files) {
       let html = out.html;
       if (lang === 'ar') {
         /* the Arabic copy lives one folder down */
-        html = html.replace(/(\s(?:src|href|poster|data-src)=")(assets\/|favicon\.ico)/g, '$1../$2');
+        html = html.replace(/(\s(?:src|srcset|href|poster|data-src)=")(assets\/|favicon\.ico)/g, '$1../$2');
         fs.writeFileSync(path.join(ROOT, 'ar', pg.file), html);
       } else {
         fs.writeFileSync(path.join(ROOT, pg.file), html);

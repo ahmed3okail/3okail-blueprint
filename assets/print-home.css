@@ -1,0 +1,110 @@
+/* Blueprint homepage: sections of one large print. Shared colours and type are in print.css */
+.bp :where(h1,h2,h3,h4,p,ul,ol,dl,dt,dd,figure){margin:0;padding:0;list-style:none}
+.bp a{color:inherit}
+.bp{line-height:1.65}
+[lang=ar] .bp{line-height:1.85;font-size:17px}.bp{font-size:17px}
+.bp h1,.bp h2,.bp h3{font-family:var(--hand),cursive;font-weight:400;line-height:1.4;text-wrap:balance}
+.bp h1{font-size:calc(clamp(34px,4.3vw,62px)*var(--hs))}
+.bp h2{font-size:calc(clamp(29px,3.2vw,44px)*var(--hs))}
+.bp h3{font-size:calc(23px*var(--hs))}
+.bp .b-sub{color:var(--dim);max-width:62ch;margin-top:10px}
+.bp svg{display:block;width:100%;overflow:visible;font-family:var(--hand),"Playpen Sans Arabic","Architects Daughter",cursive}
+.bp svg .tx{fill:currentColor;stroke:none}
+.bp .b-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--ink);color:#16286F;font:600 17px/1.2 inherit;font-family:inherit;font-weight:600;font-size:17px;border:0;text-decoration:none;cursor:pointer;border-radius:2px;transition:background .2s}
+.bp .b-btn:hover{background:#fff}
+.bp .b-lnk{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:6px;text-decoration-thickness:1px}
+.bp .b-lnk:hover{text-decoration-thickness:2px}
+.bp .b-go{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:26px}
+
+
+.bp .b-hero{position:relative;padding-top:0!important}
+.bp .b-hero img{display:block;width:100%;height:min(66vh,51vw);min-height:380px;object-fit:cover;object-position:30% 62%;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+.bp .b-hero .b-in{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 60px;padding:14px clamp(18px,6vw,96px) 54px;align-items:start}
+.bp .b-lead{color:var(--ink);max-width:60ch}
+.bp .b-hero .b-go{margin-top:20px}
+
+/* every section is a sheet with a drawn border */
+.bp .b-sheet{position:relative;padding:clamp(56px,7vw,100px) clamp(18px,6vw,96px)}
+.bp .b-sheet:before{content:"";position:absolute;inset:0 clamp(7px,2.4vw,38px);border:solid var(--line);border-width:0 1.5px;pointer-events:none}
+.bp .b-sheet+.b-sheet:not(.b-deep){border-top:0}
+.bp .b-sheet:after{content:"";position:absolute;top:0;inset-inline:clamp(7px,2.4vw,38px);height:5px;border:solid var(--line);border-width:1.5px 0 1px;pointer-events:none}
+.bp .b-deep{background:#132368 url(print/paper-deep.jpg)}
+
+.bp .b-plain{display:grid;grid-template-columns:repeat(3,1fr)}
+.bp .b-plain>div{padding:6px 34px;border-inline-start:1.5px solid var(--line)}.bp .b-plain>div:first-child{border:0;padding-inline-start:0}
+.bp .b-plain dt{font-family:var(--hand),cursive;font-size:calc(28px*var(--hs));line-height:1.3;margin-bottom:8px}
+
+.bp .b-svc{display:grid;grid-template-columns:1.25fr 1fr;gap:54px;margin-top:38px;align-items:start}
+.bp .b-plan{position:relative}
+.bp .b-plan button{position:absolute;z-index:0;background:none;border:0;color:inherit;font-family:var(--hand),"Architects Daughter",cursive;font-size:calc(clamp(18px,1.75vw,24px)*var(--hs));line-height:1.15;cursor:pointer;padding:3.2% 4% 0;display:flex;justify-content:center;align-items:flex-start;text-align:center;transition:background .25s}
+.bp .b-plan button:hover{background:rgba(255,255,255,.08)}
+.bp .b-plan button[aria-pressed=true]{background:rgba(237,243,255,.93);color:#17307F}
+.bp .b-plan .b-fur{position:absolute;z-index:1;pointer-events:none;color:var(--ink);transition:color .25s}.bp .b-plan button[aria-pressed=true]+.b-fur{color:#17307F}
+.bp #room h3{font-size:calc(31px*var(--hs))}.bp #room>p{margin-top:8px}
+.bp #room .b-nr{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:20px}
+.bp #room h4{font-weight:600;font-size:16px;margin-bottom:4px}
+.bp #room li{position:relative;padding-inline-start:20px;font-size:16px;line-height:1.6;margin-top:7px}
+.bp #room li:before,.bp #pts li:before,.bp #who li:before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:11px;border-top:1.5px solid}
+.bp .b-smp{margin-top:22px;border:1.5px solid var(--line);padding:14px 16px 12px}
+.bp .b-smp figcaption{font-size:14px;color:var(--dim);margin-bottom:8px}
+
+.bp .b-strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px}
+.bp .b-strip>*{display:flex;flex-direction:column}
+.bp .b-strip .b-tx2{padding:20px 14px 0;max-width:36ch}
+.bp .b-strip h3{line-height:1.4}.bp .b-strip p{margin-top:10px;color:var(--ink)}
+.bp .b-strip b{display:block;font-weight:600}
+.bp #whyL h3{min-height:5.8em}
+
+.bp .b-white{background:#F4F7FC;color:#1C3A8C;padding:clamp(60px,7vw,104px) clamp(18px,6vw,96px);position:relative}
+.bp .b-white .b-sub{color:#33457A;max-width:70ch}.bp .b-white .b-btn{background:#1C3A8C;color:#fff}.bp .b-white .b-btn:hover{background:#132368}
+.bp .b-white :focus-visible{outline-color:#1C3A8C}
+.bp .b-flow{margin:34px 0 40px;max-width:1000px}
+.bp .b-two{display:grid;grid-template-columns:1.5fr 1fr;gap:50px;align-items:center}
+.bp .b-two img{display:block;width:100%;height:auto;border:1.5px solid #1C3A8C;padding:8px;background:#fff}
+.bp figcaption{font-size:14px}.bp .b-two figcaption{margin-top:8px;color:#33457A}
+.bp #pts li,.bp #who li{position:relative;padding-inline-start:22px;margin-top:12px}
+
+.bp .b-vm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:50px}.bp .b-vm h2{font-size:calc(31px*var(--hs))}.bp .b-vm p{margin-top:8px}.bp .b-vm #who li{margin-top:6px}
+.bp .b-fq{display:grid;grid-template-columns:1fr 1.9fr;gap:24px 60px}.bp .b-tl{margin-top:80px}
+.bp details{border-bottom:1.5px solid var(--line)}.bp details:first-child{border-top:1.5px solid var(--line)}
+.bp summary{cursor:pointer;padding:16px 0;font-weight:500;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}.bp summary::-webkit-details-marker{display:none}
+.bp summary:after{content:"+";font:400 26px/1 "Architects Daughter",cursive}.bp details[open] summary:after{content:"\2212"}
+.bp details p{padding:0 0 20px;color:var(--dim);max-width:65ch}
+
+.bp .b-tb{border:2.5px solid var(--ink);display:grid;grid-template-columns:1fr 1.25fr}
+.bp .b-c1,.bp form{padding:clamp(22px,3.4vw,48px)}.bp .b-c1{border-inline-end:1.5px solid var(--ink)}
+.bp .b-c1>p{margin-top:12px}.bp .b-ml{margin-top:22px!important}.bp .b-ml span{display:block;font-size:15px;color:var(--dim)}.bp .b-ml a{font:500 clamp(18px,1.8vw,24px)/1.5 Inter,sans-serif;text-underline-offset:6px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.bp form{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;align-content:start}.bp .b-w{grid-column:1/-1}
+.bp label span{display:block;font-size:15px;font-weight:500;margin-bottom:5px}
+.bp input,.bp select,.bp textarea{width:100%;min-height:50px;padding:10px 13px;background:#EFF4FF;color:#10206A;border:0;font:inherit;font-size:16px;border-radius:2px;color-scheme:light}.bp textarea{resize:vertical}
+.bp form .b-btn{justify-self:start}.bp #fStatus{grid-column:1/-1}.bp #fStatus:empty{display:none}
+.bp #tbL{grid-column:1/-1;display:grid;grid-template-columns:1fr 2fr 1fr 1.5fr;border-top:1.5px solid var(--ink)}
+.bp #tbL div{padding:12px 18px;border-inline-start:1.5px solid var(--ink)}.bp #tbL div:first-child{border:0}.bp #tbL dt{font-size:13px;color:var(--dim)}.bp #tbL dd{font-family:var(--hand),"Architects Daughter",cursive;font-size:calc(18px*var(--hs));line-height:1.35;overflow-wrap:anywhere}
+
+/* lines draw themselves once when a drawing comes into view */
+.b-draw .ln{stroke-dasharray:1 1;stroke-dashoffset:1}.b-draw .tx,.b-draw .da{opacity:0}
+.b-draw.b-on .ln{stroke-dashoffset:0;transition:stroke-dashoffset .9s ease-out var(--d,0s)}.b-draw.b-on .tx,.b-draw.b-on .da{opacity:.95;transition:opacity .7s .8s}
+
+@media(max-width:1000px){.bp .b-svc,.bp .b-two,.bp .b-fq,.bp .b-tb,.bp .b-hero .b-in{grid-template-columns:minmax(0,1fr)}.bp .b-strip{grid-template-columns:1fr 1fr;row-gap:44px}.bp #whyL h3{min-height:0}.bp .b-c1{border:0;border-bottom:1.5px solid var(--ink)}.bp #tbL{grid-template-columns:1fr 1fr}.bp #tbL div:nth-child(3){border-inline-start:0}.bp #tbL div:nth-child(n+3){border-top:1.5px solid var(--ink)}.bp .b-svc{gap:34px}}
+@media(max-width:700px){
+ .bp .b-hero img{height:min(50vh,104vw);min-height:300px;object-position:50% 60%}.bp .b-hero .b-in{padding:6px 22px 44px}
+ .bp .b-sheet{padding:56px 22px}.bp .b-white{padding:60px 22px}
+ .bp #stepsL svg{max-width:320px;margin-inline:auto}.bp #stepsL .b-tx2{padding-top:10px}
+ .bp .b-plain,.bp .b-vm{grid-template-columns:minmax(0,1fr);gap:26px}.bp .b-plain>div{padding:0;border:0}
+ .bp .b-strip{grid-template-columns:minmax(0,1fr);row-gap:38px}.bp .b-strip .b-tx2{padding:14px 0 0;max-width:none}.bp .b-strip h3{min-height:0}
+ .bp form{grid-template-columns:minmax(0,1fr)}.bp .b-tl{margin-top:60px}.bp .b-hero .b-go .b-btn,.bp form .b-btn{flex:1;justify-content:center;justify-self:stretch}
+ .bp .b-plan button{padding-top:7%;font-size:calc(18px*var(--hs));white-space:nowrap}[lang=en] .bp .b-plan button{font-size:16px}
+ .bp .b-hero .b-btn{padding:0 14px;white-space:nowrap}.bp .b-hero .b-go{gap:12px 18px}
+ .bp #tbL{grid-template-columns:minmax(0,1fr)}.bp #tbL div{border-inline-start:0!important}.bp #tbL div+div{border-top:1.5px solid var(--ink)}
+}
+
+.bp .b-list a{display:grid;grid-template-columns:1fr 1.5fr;gap:4px 30px;padding:16px 0;border-bottom:1.5px solid var(--line);text-decoration:none}
+.bp .b-list a:first-child{border-top:1.5px solid var(--line)}
+.bp .b-list b{font-weight:500;font-size:18px}.bp .b-list span{color:var(--dim);font-size:16px}
+.bp .b-list a:hover b{text-decoration:underline;text-underline-offset:6px}
+.bp .b-send{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.bp .b-consent{font-size:15px;color:var(--dim)}
+.bp .b-svc #room{scroll-margin-top:84px}
+.bp #lPhone[hidden]{display:none}
+@media(max-width:700px){.bp .b-list a{grid-template-columns:minmax(0,1fr)}}
+.hp{display:none}
