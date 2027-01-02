@@ -23,6 +23,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://blueprintegypt.com/';
+const OG_V = 2;   /* raise it when the share images change, so LinkedIn and others fetch them again */
 
 /* snap: also save the HTML that page scripts generate (cards, lists). Off for the interactive tools,
    whose markup is rebuilt from their own state. */
@@ -89,7 +90,7 @@ function fill(a) {
     if (!src) return;
     const always = el.id === 'nav' || el.id === 'foot' || el.id === 'langBtn';
     if (!always && !a.snap) return;
-    if ((el.innerHTML.trim() === '' || el.hasAttribute('data-pre')) && src.innerHTML.trim() !== '') {
+    if ((always || el.innerHTML.trim() === '' || el.hasAttribute('data-pre')) && src.innerHTML.trim() !== '') {
       el.innerHTML = src.innerHTML;
       if (!always) el.setAttribute('data-pre', '');
     }
@@ -100,6 +101,9 @@ function fill(a) {
   });
   if (a.snap) {
     const l = live.querySelectorAll('a.s-book');
+    const q = live.querySelectorAll('.s-rep');
+    doc.querySelectorAll('.s-rep').forEach((el, i) => { if (q[i]) el.setAttribute('href', q[i].getAttribute('href')); });
+    doc.querySelectorAll('img[id]').forEach(el => { const m = live.getElementById(el.id); if (m && m.getAttribute('src')) { el.setAttribute('src', m.getAttribute('src')); el.alt = m.alt; } });
     doc.querySelectorAll('a.s-book').forEach((el, i) => { if (l[i]) el.setAttribute('href', l[i].getAttribute('href')); });
   }
   /* drawing-style labels (.no) carry their English text in data-en */
@@ -156,33 +160,41 @@ function fill(a) {
   return { html: '<!doctype html>\n' + doc.documentElement.outerHTML + '\n', title, h1: h1.trim(), page };
 }
 
+/* share image: the page title on a blueprint sheet, next to the drawing that explains that page.
+   DRAW: page -> drawing in assets/drawings.js. Pages not listed (home, about, legal) show the site's main sheet. */
+const DRAW = {
+  'planning-scheduling': ['scene', 0], 'progress-reporting': ['scene', 1], 'cost-control': ['scene', 2], 'delay-claims': ['scene', 3], 'dashboards': ['scene', 4], 'planning-training': ['scene', 5],
+  'evm': ['sample', 1], 'article-evm': ['sample', 1], 'delay': ['sample', 3], 'article-tia': ['sample', 3], 'tender': ['sample', 0], 'article-tender': ['scene', 0], 'article-boq': ['step', 2],
+  'logic': ['sample', 0], 'article-logic': ['sample', 0], 'app': ['flow', 0], 'resources': ['scene', 4], 'articles': ['problem', 3]
+};
+/* fuller titles where the page title is a single word */
+const OG_TITLE = {
+  app: { en: 'Injaz: from site progress to management report', ar: 'إنجاز: من تقدم الموقع إلى تقرير الإدارة' },
+  resources: { en: 'Free tools and guides for planning teams', ar: 'أدوات وأدلة مجانية لفرق التخطيط' },
+  articles: { en: 'Practical notes on planning and project controls', ar: 'مقالات عملية في التخطيط ومراقبة المشروعات' }
+};
+const FLOW = { en: ['Site engineer', 'Construction manager', 'Planning', 'Report'], ar: ['مهندس الموقع', 'مدير الإنشاءات', 'التخطيط', 'التقرير'] };
 function ogHtml(o) {
   const ar = o.lang === 'ar';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const size = o.title.length > 70 ? 52 : o.title.length > 45 ? 60 : 68;
-  return `<!doctype html><html lang="${o.lang}" dir="${ar ? 'rtl' : 'ltr'}"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Montserrat:wght@800&family=IBM+Plex+Sans+Arabic:wght@500;700&display=block" rel="stylesheet">
+  o.title = (OG_TITLE[o.page] || {})[o.lang] || o.title;
+  const d = DRAW[o.page], size = (o.title.length > 62 ? 46 : o.title.length > 38 ? 54 : 64) * (ar ? .94 : 1);
+  return `<!doctype html><html lang="${o.lang}" dir="${ar ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><base href="${o.base}">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Montserrat:wght@800&family=IBM+Plex+Sans+Arabic:wght@500;600&family=Playpen+Sans+Arabic:wght@400&family=Architects+Daughter&display=block" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-html{overflow:hidden}
-.c{position:absolute;inset:0;overflow:hidden}
-body{width:1200px;height:630px;background:#081426;color:#fff;font-family:${ar ? "'IBM Plex Sans Arabic'," : ''}Inter,sans-serif;position:relative;overflow:hidden}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(56,189,248,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.08) 1px,transparent 1px);background-size:40px 40px}
-.glow{position:absolute;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.35),transparent 65%);top:-260px;${ar ? 'left' : 'right'}:-240px}
-.in{position:absolute;inset:72px 80px;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:16px;direction:ltr;${ar ? 'align-self:flex-end' : ''}}
-.brand img{width:64px;height:64px}
-.bt{font-family:Montserrat,sans-serif;font-weight:800;font-size:34px;letter-spacing:.04em}.bt b{color:#3B9BFF}
-.k{margin-top:auto;color:#38BDF8;font-weight:700;font-size:26px;letter-spacing:${ar ? '0' : '.02em'}}
-h1{margin-top:18px;font-size:${size}px;line-height:1.12;font-weight:700;letter-spacing:${ar ? '0' : '-.02em'};max-width:960px}
-.f{margin-top:40px;display:flex;justify-content:space-between;align-items:center;color:#8fa3bf;font-size:24px;border-top:2px solid #1d3357;padding-top:22px}
-.f span:first-child{direction:ltr}
-.bar{position:absolute;bottom:0;left:0;right:0;height:10px;background:linear-gradient(90deg,#2563EB,#38BDF8)}
-</style></head><body><div class="c"><div class="grid"></div><div class="glow"></div>
-<div class="in"><div class="brand"><img src="${o.logo}"><span class="bt">BLUE<b>PRINT</b></span></div>
-<div class="k">${esc(o.kick)}</div><h1>${esc(o.title)}</h1>
-<div class="f"><span>blueprintegypt.com</span><span>${ar ? 'الهندسة تلتقي بالتكنولوجيا' : 'Engineering Meets Technology'}</span></div></div>
-<div class="bar"></div></div></body></html>`;
+body{width:1200px;height:630px;overflow:hidden;position:relative;color:#EDF3FF;background:#213E92 url(assets/print/paper.jpg);font-family:${ar ? "'IBM Plex Sans Arabic'," : ''}Inter,sans-serif}
+.sheet{position:absolute;inset:0;background:url(assets/print/sheet-wide-${o.lang}.jpg) ${ar ? '0% 42%' : '12% 42%'}/1500px auto;-webkit-mask:linear-gradient(#000 26%,transparent 56%)}
+.fr{position:absolute;inset:22px;border:2.5px solid #EDF3FF}.fr:before{content:"";position:absolute;inset:-9px;border:1px solid rgba(226,236,255,.55)}
+.tx{position:absolute;inset-inline-start:72px;width:${d ? 590 : 1050}px;${d ? 'top:62px;bottom:118px;display:flex;align-items:center' : 'bottom:124px'}}
+h1{font:400 ${d ? size : 60}px/1.34 ${ar ? "'Playpen Sans Arabic'" : "'Architects Daughter'"},cursive;text-wrap:balance}
+.dr{position:absolute;inset-inline-end:72px;top:60px;bottom:118px;width:430px;display:flex;align-items:center}
+.dr>*{width:100%}.dr svg{display:block;width:100%;overflow:visible;font-family:'Architects Daughter','Playpen Sans Arabic',cursive}${d && d[0] === 'step' ? '.dr svg{overflow:hidden!important}' : ''}.dr svg .tx{position:static;fill:currentColor;stroke:none}
+.ti{position:absolute;inset-inline:22px;bottom:22px;height:78px;border-top:2.5px solid #EDF3FF;display:flex;align-items:center;justify-content:space-between;padding:0 32px;font-weight:600;font-size:23px}
+.br{display:flex;align-items:center;gap:13px;direction:ltr;font:800 28px Montserrat,sans-serif;letter-spacing:.04em}.br img{height:48px}.br b{font-weight:800;color:#9CCBFF}
+</style></head><body>${d ? '' : '<div class="sheet"></div>'}<div class="fr"></div><div class="tx"><h1>${esc(o.title)}</h1></div>${d ? '<div class="dr" id="dr"></div>' : ''}
+<div class="ti"><div class="br"><img src="assets/print/logo.svg"><span>BLUE<b>PRINT</b></span></div><span>${esc(o.kick)}</span><span dir="ltr">blueprintegypt.com</span></div>
+<script src="assets/drawings.js"></script><script>${d ? `document.getElementById('dr').innerHTML=BPD.${d[0]}('${o.lang}',${d[0] === 'flow' ? JSON.stringify(FLOW[o.lang]) + ',true' : d[1]})${d[0] === 'step' ? ".replace('0 0 300 212','0 0 300 172')" : ''}` : ''}</script></body></html>`;
 }
 
 function lastmod(files) {
@@ -216,7 +228,7 @@ function lastmod(files) {
       const out = await page.evaluate(fill, {
         raw, lang, snap: pg.snap, file: pg.file, enOnly: !!pg.enOnly,
         url: { en: urlFor(pg.file, 'en'), ar: urlFor(pg.file, 'ar') },
-        ogImg: SITE + 'assets/og/' + ogName(pg.file, lang)
+        ogImg: SITE + 'assets/og/' + ogName(pg.file, lang) + '?v=' + OG_V
       });
       await ctx.close();
       let html = out.html;
@@ -228,19 +240,20 @@ function lastmod(files) {
         fs.writeFileSync(path.join(ROOT, pg.file), html);
       }
       const title = pg.file === 'index.html' ? out.h1 : out.title.split(' · ')[0];
-      og.push({ name: ogName(pg.file, lang), lang, title, kick: (KICK[out.page] || KICK.home)[lang] });
+      og.push({ name: ogName(pg.file, lang), page: pg.file.replace(/\.html$/, ''), lang, title, kick: (KICK[out.page] || KICK.home)[lang] });
       console.log('built', (lang === 'ar' ? 'ar/' : '') + pg.file);
     }
   }
 
   /* share images */
-  const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'assets/logo-mark.png')).toString('base64');
   const ctx = await browser.newContext({ viewport: { width: 1200, height: 630 } });
   const p = await ctx.newPage();
   for (const o of og) {
-    await p.setContent(ogHtml({ ...o, logo }), { waitUntil: 'networkidle' });
+    await p.goto(base + '404.html');                    /* same origin, so the sheet and drawings load */
+    await p.setContent(ogHtml({ ...o, base }), { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({ path: path.join(ROOT, 'assets/og', o.name), type: 'jpeg', quality: 86 });
+    if (o.name === 'index-en.jpg') fs.copyFileSync(path.join(ROOT, 'assets/og', o.name), path.join(ROOT, 'assets/og.jpg'));
   }
   await ctx.close();
   console.log('share images:', og.length);

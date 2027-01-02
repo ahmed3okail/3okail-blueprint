@@ -5,9 +5,9 @@ var S=window.Site, $=S.$, esc=S.esc, t=S.t;
 var id=document.body.getAttribute('data-svc');
 
 var COMMON={
-en:{kick:'Service',ctaMain:'Book a consultation',ctaMail:'Email sales',getT:'What you get',whenT:'When teams call us',howT:'How it works',faqT:'Questions we get',relT:'Other services',toolGo:'Try the free tool',
+en:{kick:'Service',ctaMain:'Book a consultation',ctaMail:'Email sales',getT:'What you get',whenT:'When teams call us',howT:'How it works',faqT:'Questions we get',relT:'Other services',repGo:'See a sample weekly report with demo data (PDF)',toolGo:'Try the free tool',
     endT:'Tell us about your project',endP:'Send us the project type, its stage and what you need. We reply within one working day.'},
-ar:{kick:'خدمة',ctaMain:'احجز استشارة',ctaMail:'راسل المبيعات',getT:'ما الذي تحصل عليه',whenT:'متى يتواصل معنا العملاء',howT:'طريقة العمل',faqT:'أسئلة شائعة',relT:'خدمات أخرى',toolGo:'جرّب الأداة المجانية',
+ar:{kick:'خدمة',ctaMain:'احجز استشارة',ctaMail:'راسل المبيعات',getT:'ما الذي تحصل عليه',whenT:'متى يتواصل معنا العملاء',howT:'طريقة العمل',faqT:'أسئلة شائعة',relT:'خدمات أخرى',repGo:'شاهد نموذج تقرير أسبوعي ببيانات تجريبية (PDF)',toolGo:'جرّب الأداة المجانية',
     endT:'حدثنا عن مشروعك',endP:'أرسل لنا نوع المشروع ومرحلته وما تحتاجه. نرد خلال يوم عمل واحد.'}
 };
 
@@ -137,6 +137,7 @@ function render(l){
   $('sRel').innerHTML=S.svcs.filter(function(s,i){return i!==me}).slice(0,6).map(function(s){return '<a href="'+s[0]+'">'+esc(ar?s[2]:s[1])+'</a>'}).join('');
   var tl=$('sTool');
   if(D.tool){tl.hidden=false;tl.href=D.tool[0];tl.textContent=t('toolGo')+': '+D.tool[1][l]}else tl.hidden=true;
+  document.querySelectorAll('.s-rep').forEach(function(a){a.href=S.base+'assets/report/blueprint-weekly-report-sample-'+l+'.pdf'});
   document.querySelectorAll('.s-book').forEach(function(a){a.href='./?need='+D.need+'#contact'});
 }
 /* drawings come from drawings.js and stay out of the prerendered HTML */

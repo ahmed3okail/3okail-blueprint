@@ -55,4 +55,14 @@ node tools/build.cjs
 
 It needs Node 18+ and Playwright with Chromium. It rewrites the root pages with their English text filled in, regenerates `ar/`, the share images in `assets/og/` and `sitemap.xml` (with hreflang links). Running it twice gives the same files. Commit everything it changes.
 
+Share images use the drawings in `assets/drawings.js`. After changing their look, raise `OG_V` in the script so LinkedIn and others fetch them again.
+
+The sample weekly report (`assets/report/`, two A4 pages in English and Arabic, demo data only) is made by:
+
+```
+node tools/report.cjs
+```
+
+Its text and figures are at the top of that script.
+
 The contact form posts to Web3Forms (key in `index.html`), which forwards requests to the company mailbox. Visits are counted with GoatCounter (no cookies).
