@@ -22,6 +22,11 @@
 .bp .b-hero .b-in{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 60px;padding:14px clamp(18px,6vw,96px) 54px;align-items:start}
 .bp .b-lead{color:var(--ink);max-width:60ch}
 .bp .b-hero .b-go{margin-top:20px}
+.bp .b-hero .b-tags{margin-top:22px;font:500 13px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+[lang=ar] .bp .b-hero .b-tags{font:500 15px/1.7 inherit;font-family:inherit;letter-spacing:0}
+.bp .b-today{position:absolute;z-index:1;transform:translate(-50%,-50%) rotate(-6deg);padding:5px 14px;font:400 20px/1.2 var(--hand),"Playpen Sans Arabic",cursive;letter-spacing:.1em;color:#16286F;background:var(--ink);border-radius:2px;box-shadow:0 0 0 2px rgba(255,255,255,.3);pointer-events:none;white-space:nowrap}
+[lang=ar] .bp .b-today{letter-spacing:0}
+.bp .b-today[hidden]{display:none}
 
 /* every section is a sheet with a drawn border */
 .bp .b-sheet{position:relative;padding:clamp(56px,7vw,100px) clamp(18px,6vw,96px)}
