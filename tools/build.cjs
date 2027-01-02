@@ -101,8 +101,6 @@ function fill(a) {
   });
   if (a.snap) {
     const l = live.querySelectorAll('a.s-book');
-    const q = live.querySelectorAll('.s-rep');
-    doc.querySelectorAll('.s-rep').forEach((el, i) => { if (q[i]) el.setAttribute('href', q[i].getAttribute('href')); });
     doc.querySelectorAll('img[id]').forEach(el => { const m = live.getElementById(el.id); if (m && m.getAttribute('src')) { el.setAttribute('src', m.getAttribute('src')); el.alt = m.alt; } });
     doc.querySelectorAll('a.s-book').forEach((el, i) => { if (l[i]) el.setAttribute('href', l[i].getAttribute('href')); });
   }
